@@ -7,6 +7,9 @@ f = os.path.join(ROOT, 'public', 'natal.html')
 s = open(f, encoding='utf-8').read()
 s = re.sub(r'<!--nx:(\w+)-->.*?<!--/nx:\1-->', '', s, flags=re.S)
 blk = lambda n, h: f'<!--nx:{n}-->{h}<!--/nx:{n}-->'
+what = '<h2 class="r-sub" style="margin-top:64px">Что такое натальная карта</h2>'
+i = s.index(what)
+s = s[:i] + blk('howto', X.HOWTO) + s[i:]
 anchor = '<h2 class="r-sub" style="margin-top:64px">Как читать натальную карту</h2>'
 i = s.index(anchor)
 s = s[:i] + blk('planets', X.PLANETS) + blk('houses', X.HOUSES_HTML) + blk('aspects', X.ASPECTS) + s[i:]
