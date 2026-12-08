@@ -149,6 +149,7 @@ THANKS = '''<main>
 <h1 class="list" id="h">Спасибо за заказ</h1>
 <div class="doc glass" style="max-width:760px">
 <p id="msg">Оплата прошла. Составляем ваш личный прогноз на 2027 год: это занимает 1-2 минуты, не закрывайте страницу.</p>
+<div id="pb" style="margin:6px 0 18px"><div style="display:flex;justify-content:space-between;font-size:14px;color:#5E5675;margin-bottom:6px"><span id="pst">Рассчитываем натальную карту и транзиты 2027 года</span><b id="pct" style="color:#5B44BD">5%</b></div><div style="height:12px;border-radius:999px;background:rgba(110,86,207,.15);overflow:hidden"><div id="pbar" style="height:100%;width:5%;border-radius:999px;background:linear-gradient(90deg,#6E56CF,#9A6BF0 60%,#F2768A);transition:width .8s ease"></div></div></div>
 <p id="dl" hidden><a id="dla" class="btn" href="#" style="display:inline-block;padding:16px 28px;border-radius:999px;background:linear-gradient(135deg,#6E56CF,#9A6BF0 60%,#F2768A);color:#fff;font-weight:700;text-decoration:none">Скачать прогноз (PDF)</a></p>
 <p id="note">Сохраните файл себе на телефон или компьютер. Копию мы также отправим на почту, которую вы указали.</p>
 <p>Если что-то пошло не так, напишите нам на <a href="mailto:info@lunarius.ru">info@lunarius.ru</a>: укажите почту и время оплаты, мы пришлем прогноз.</p>
@@ -162,23 +163,35 @@ THANKS = '''<main>
     else q = JSON.parse(sessionStorage.getItem('lunPay') || '{}');
   } catch (e) {}
   if (history.replaceState && location.search) history.replaceState(null, '', location.pathname);
-  if (!q.InvId || !q.SignatureValue) { $('msg').textContent = 'Если оплата прошла, прогноз уже готовится.'; return; }
-  var n = 0;
+  if (!q.InvId || !q.SignatureValue) { $('msg').textContent = 'Если оплата прошла, прогноз уже готовится.'; $('pb').hidden = true; return; }
+  var n = 0, shown = 5, server = 5, t0 = Date.now();
+  var stages = [[15, 'Рассчитываем натальную карту и транзиты 2027 года'], [53, 'Пишем главные темы года'], [91, 'Пишем прогноз по месяцам'], [100, 'Собираем PDF']];
+  function draw(p) {
+    shown = Math.max(shown, Math.min(99, Math.round(p)));
+    $('pct').textContent = shown + '%'; $('pbar').style.width = shown + '%';
+    for (var i = 0; i < stages.length; i++) if (shown < stages[i][0]) { $('pst').textContent = stages[i][1]; break; }
+  }
+  // плавно двигаем полосу между ответами сервера: текст ИИ пишется около минуты
+  var tick = setInterval(function () { var est = 5 + (Date.now() - t0) / 700; draw(Math.min(server + 30, est, 94)); }, 700);
   function poll() {
     fetch('/api/prognoz-file', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(q) })
       .then(function (r) { return r.json(); })
       .then(function (j) {
+        if (j.elapsed && n === 0) t0 = Date.now() - j.elapsed * 1000;
+        if (j.progress) { server = j.progress; draw(j.progress); }
         if (j.status === 'ready') {
+          clearInterval(tick); shown = 100; $('pct').textContent = '100%'; $('pbar').style.width = '100%'; $('pst').textContent = 'Готово';
           $('h').textContent = 'Ваш прогноз готов';
           $('msg').textContent = 'Нажмите кнопку, чтобы скачать личный прогноз на 2027 год.';
           $('dla').href = '/api/prognoz-file?' + new URLSearchParams(q).toString();
           $('dl').hidden = false;
         } else if (j.status === 'denied') {
+          clearInterval(tick); $('pb').hidden = true;
           $('msg').textContent = 'Не удалось проверить оплату. Напишите нам на info@lunarius.ru, мы пришлем прогноз.';
-        } else if (++n < 60) setTimeout(poll, 5000);
-        else $('msg').textContent = 'Прогноз готовится дольше обычного. Обновите страницу через пару минут или напишите нам на info@lunarius.ru.';
+        } else if (++n < 90) setTimeout(poll, 3000);
+        else { clearInterval(tick); $('msg').textContent = 'Прогноз готовится дольше обычного. Обновите страницу через пару минут или напишите нам на info@lunarius.ru.'; }
       })
-      .catch(function () { if (++n < 60) setTimeout(poll, 5000); });
+      .catch(function () { if (++n < 90) setTimeout(poll, 3000); });
   }
   poll();
 })();

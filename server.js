@@ -120,7 +120,8 @@ app.post('/api/prognoz-file', (req, res) => {
   if (!r) { orders.logEvent('success-bad-sign', String((req.body || {}).InvId || ''), ''); return res.status(403).json({ status: 'denied' }); }
   let st = orders.fileStatus(r.inv);
   if (st === 'none' || st === 'error') { orders.handlePaid(r, cities).catch(() => {}); st = 'pending'; }
-  res.json({ status: st });
+  const pr = orders.fileProgress(r.inv);
+  res.json({ status: st, progress: st === 'ready' ? 100 : pr.progress, elapsed: pr.startedAt ? Math.round((Date.now() - pr.startedAt) / 1000) : 0 });
 });
 app.get('/api/prognoz-file', (req, res) => {
   const r = paidFrom(req.query);
