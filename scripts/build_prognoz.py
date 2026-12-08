@@ -156,7 +156,12 @@ THANKS = '''<main>
     document.getElementById('h').textContent = 'Оплата не прошла';
     document.getElementById('msg').textContent = 'Платеж отменен или не завершен, деньги не списаны. Можно попробовать еще раз.';
     document.getElementById('info').hidden = true; document.getElementById('again').hidden = false;
-  } else { try { if (window.ym) ym(114224190, 'reachGoal', 'prognoz_paid'); } catch (e) {} }
+  } else {
+    try { if (window.ym) ym(114224190, 'reachGoal', 'prognoz_paid'); } catch (e) {}
+    var q = {}; new URLSearchParams(location.search).forEach(function (v, k) { q[k] = v; });
+    if (q.InvId && q.SignatureValue) fetch('/api/robokassa-success', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(q) }).catch(function () {});
+    if (history.replaceState) history.replaceState(null, '', location.pathname);
+  }
 })();
 </script>
 </main>'''

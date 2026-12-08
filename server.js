@@ -103,10 +103,24 @@ function robokassaResult(req, res) {
   const q = { ...(req.query || {}), ...(req.body || {}) };
   if (!orders.enabled()) return res.status(503).type('text/plain').send('disabled');
   const r = orders.checkResult(q);
-  if (!r.ok) { console.log('Robokassa: неверная подпись', r.inv); return res.status(400).type('text/plain').send('bad sign'); }
+  if (!r.ok) { console.log('Robokassa: неверная подпись', r.inv); orders.logEvent('result-bad-sign', r.inv, ''); return res.status(400).type('text/plain').send('bad sign'); }
+  orders.logEvent('result-ok', r.inv, '');
   res.type('text/plain').send('OK' + r.inv);
   orders.handlePaid(r, cities).catch(() => {});
 }
+// страница «спасибо» передает параметры возврата из Robokassa: подпись Паролем #1; повторная обработка исключена
+app.post('/api/robokassa-success', (req, res) => {
+  if (!orders.enabled()) return res.json({ ok: false });
+  const r = orders.checkSuccess(req.body || {});
+  orders.logEvent(r.ok ? 'success-ok' : 'success-bad-sign', r.inv, '');
+  if (!r.ok) return res.json({ ok: false });
+  res.json({ ok: true });
+  orders.handlePaid(r, cities).catch(() => {});
+});
+// состояние приема оплаты (без персональных данных)
+app.get('/api/robokassa-status', (req, res) => {
+  res.json({ enabled: orders.enabled(), test: process.env.ROBOKASSA_TEST === '1', smtp: Boolean(process.env.SMTP_PASS), ai: Boolean(process.env.AI_API_KEY), events: orders.events });
+});
 app.post('/api/robokassa', express.urlencoded({ extended: false, limit: '20kb' }), robokassaResult);
 app.get('/api/robokassa', robokassaResult);
 // служебное: повторная отправка и пример PDF (ключ ADMIN_KEY)
