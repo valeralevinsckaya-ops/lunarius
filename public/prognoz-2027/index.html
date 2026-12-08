@@ -128,6 +128,7 @@ ym(114224190, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLa
 <label for="em">Почта для прогноза</label><input type="email" id="em" autocomplete="email" placeholder="name@example.ru">
 <label class="ck"><input type="checkbox" id="ok1"><span>Я принимаю условия <a href="/oferta" target="_blank">публичной оферты</a></span></label>
 <label class="ck"><input type="checkbox" id="ok2"><span>Я соглашаюсь с <a href="/privacy#policy" target="_blank">Политикой конфиденциальности</a> и даю <a href="/privacy#consent" target="_blank">согласие на обработку персональных данных</a></span></label>
+<label class="ck"><input type="checkbox" id="ok3"><span>Хочу получать на почту новости, полезные материалы и предложения Lunarius и даю <a href="/privacy#marketing" target="_blank">согласие на получение рассылок</a> (по желанию, отписаться можно в любой момент)</span></label>
 <button type="submit" id="go">Оплатить 290 ₽</button>
 <p class="err" id="err" role="alert"></p>
 <ul class="trust"><li>Разовая оплата, без подписок</li><li>PDF через 1-2 минуты на странице и копия на почту</li><li>Вернем деньги, если прогноз не придет за сутки</li><li>Оплата картой или СБП через Robokassa, чек от самозанятой</li></ul>
@@ -174,7 +175,7 @@ ym(114224190, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLa
     if (!$('ok1').checked || !$('ok2').checked) { $('err').textContent = 'Отметьте согласие с офертой и на обработку данных'; return; }
     $('go').disabled = true;
     try { if (window.ym) ym(114224190, 'reachGoal', 'prognoz_order'); } catch (er) {}
-    fetch('/api/order', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ consent: true, offer: true, email: em, person: { name: $('nm').value.trim(), date: d, time: tm || null, cityId: city } }) })
+    fetch('/api/order', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ consent: true, offer: true, marketing: $('ok3').checked, email: em, person: { name: $('nm').value.trim(), date: d, time: tm || null, cityId: city } }) })
       .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || 'Ошибка, попробуйте еще раз'); return j; }); })
       .then(function (j) { location.href = j.url; })
       .catch(function (er) { $('err').textContent = er.message; $('go').disabled = false; });
