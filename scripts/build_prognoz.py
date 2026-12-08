@@ -162,6 +162,15 @@ THANKS = '''<main>
 </main>'''
 page('prognoz-2027/spasibo.html', 'Оплата прогноза | Lunarius', 'Статус оплаты личного прогноза на 2027 год.', '/prognoz-2027/spasibo', THANKS, CSS, noindex=True)
 
+FAIL = '''<main>
+<p class="crumbs"><a href="/">Главная</a> · <a href="/prognoz-2027">Прогноз на 2027 год</a> · Оплата</p>
+<h1 class="list">Оплата не прошла</h1>
+<div class="doc glass" style="max-width:760px"><p>Платеж отменен или не завершен, деньги не списаны. Можно попробовать еще раз: данные в форме нужно будет ввести заново.</p>
+<p><a href="/prognoz-2027">Вернуться к заказу</a></p>
+<p>Если деньги списались, а вы видите эту страницу, напишите нам на <a href="mailto:info@lunarius.ru">info@lunarius.ru</a>: укажите почту и время оплаты, мы проверим платеж.</p></div>
+</main>'''
+page('prognoz-2027/oshibka.html', 'Оплата не прошла | Lunarius', 'Оплата личного прогноза на 2027 год не завершена.', '/prognoz-2027/oshibka', FAIL, CSS, noindex=True)
+
 # --- оферта
 OFERTA = [
     ('1. Общие положения', [
