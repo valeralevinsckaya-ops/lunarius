@@ -119,21 +119,40 @@ ym(114224190, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLa
 </header><main>
 <p class="crumbs"><a href="/">Главная</a> · <a href="/prognoz-2027">Прогноз на 2027 год</a> · Оплата</p>
 <h1 class="list" id="h">Спасибо за заказ</h1>
-<div class="doc glass" style="max-width:760px"><p id="msg">Оплата прошла, мы уже составляем ваш прогноз на 2027 год.</p>
-<p id="info">Прогноз придет на почту, которую вы указали, файлом PDF. Как правило, это занимает до 15 минут. Если письма нет, проверьте папку «Спам», а если и там нет, напишите нам на <a href="mailto:info@lunarius.ru">info@lunarius.ru</a>: укажите почту и время оплаты.</p>
-<p id="again" hidden><a href="/prognoz-2027">Вернуться к заказу</a></p></div>
+<div class="doc glass" style="max-width:760px">
+<p id="msg">Оплата прошла. Составляем ваш личный прогноз на 2027 год: это занимает 1-2 минуты, не закрывайте страницу.</p>
+<p id="dl" hidden><a id="dla" class="btn" href="#" style="display:inline-block;padding:16px 28px;border-radius:999px;background:linear-gradient(135deg,#6E56CF,#9A6BF0 60%,#F2768A);color:#fff;font-weight:700;text-decoration:none">Скачать прогноз (PDF)</a></p>
+<p id="note">Сохраните файл себе на телефон или компьютер. Копию мы также отправим на почту, которую вы указали.</p>
+<p>Если что-то пошло не так, напишите нам на <a href="mailto:info@lunarius.ru">info@lunarius.ru</a>: укажите почту и время оплаты, мы пришлем прогноз.</p>
+</div>
 <script>
 (function () {
-  if (new URLSearchParams(location.search).get('fail')) {
-    document.getElementById('h').textContent = 'Оплата не прошла';
-    document.getElementById('msg').textContent = 'Платеж отменен или не завершен, деньги не списаны. Можно попробовать еще раз.';
-    document.getElementById('info').hidden = true; document.getElementById('again').hidden = false;
-  } else {
-    try { if (window.ym) ym(114224190, 'reachGoal', 'prognoz_paid'); } catch (e) {}
-    var q = {}; new URLSearchParams(location.search).forEach(function (v, k) { q[k] = v; });
-    if (q.InvId && q.SignatureValue) fetch('/api/robokassa-success', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(q) }).catch(function () {});
-    if (history.replaceState) history.replaceState(null, '', location.pathname);
+  var $ = function (i) { return document.getElementById(i); };
+  var q = {}; new URLSearchParams(location.search).forEach(function (v, k) { q[k] = v; });
+  try {
+    if (q.InvId && q.SignatureValue) { sessionStorage.setItem('lunPay', JSON.stringify(q)); try { if (window.ym) ym(114224190, 'reachGoal', 'prognoz_paid'); } catch (e) {} }
+    else q = JSON.parse(sessionStorage.getItem('lunPay') || '{}');
+  } catch (e) {}
+  if (history.replaceState && location.search) history.replaceState(null, '', location.pathname);
+  if (!q.InvId || !q.SignatureValue) { $('msg').textContent = 'Если оплата прошла, прогноз уже готовится.'; return; }
+  var n = 0;
+  function poll() {
+    fetch('/api/prognoz-file', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(q) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (j.status === 'ready') {
+          $('h').textContent = 'Ваш прогноз готов';
+          $('msg').textContent = 'Нажмите кнопку, чтобы скачать личный прогноз на 2027 год.';
+          $('dla').href = '/api/prognoz-file?' + new URLSearchParams(q).toString();
+          $('dl').hidden = false;
+        } else if (j.status === 'denied') {
+          $('msg').textContent = 'Не удалось проверить оплату. Напишите нам на info@lunarius.ru, мы пришлем прогноз.';
+        } else if (++n < 60) setTimeout(poll, 5000);
+        else $('msg').textContent = 'Прогноз готовится дольше обычного. Обновите страницу через пару минут или напишите нам на info@lunarius.ru.';
+      })
+      .catch(function () { if (++n < 60) setTimeout(poll, 5000); });
   }
+  poll();
 })();
 </script>
 </main><footer><span>© 2026 Lunarius.ru · <a href="mailto:info@lunarius.ru">info@lunarius.ru</a> · <a href="/privacy">Документы</a> · <a href="/vidzhet">Виджет для сайта</a> · <a href="/prognoz-2027">Прогноз на 2027 год</a> · <a href="/oferta">Оферта</a></span><span>Сайт носит развлекательный характер и не заменяет консультацию специалиста</span></footer>

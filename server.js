@@ -108,14 +108,28 @@ function robokassaResult(req, res) {
   res.type('text/plain').send('OK' + r.inv);
   orders.handlePaid(r, cities).catch(() => {});
 }
-// страница «спасибо» передает параметры возврата из Robokassa: подпись Паролем #1; повторная обработка исключена
-app.post('/api/robokassa-success', (req, res) => {
-  if (!orders.enabled()) return res.json({ ok: false });
-  const r = orders.checkSuccess(req.body || {});
-  orders.logEvent(r.ok ? 'success-ok' : 'success-bad-sign', r.inv, '');
-  if (!r.ok) return res.json({ ok: false });
-  res.json({ ok: true });
-  orders.handlePaid(r, cities).catch(() => {});
+// страница «спасибо»: параметры возврата Robokassa с подписью Паролем #1.
+// POST /api/prognoz-file — статус (и запуск составления, если уведомление не пришло), GET — сам PDF.
+function paidFrom(q) {
+  if (!orders.enabled()) return null;
+  const r = orders.checkSuccess(q || {});
+  return r.ok ? r : null;
+}
+app.post('/api/prognoz-file', (req, res) => {
+  const r = paidFrom(req.body);
+  if (!r) { orders.logEvent('success-bad-sign', String((req.body || {}).InvId || ''), ''); return res.status(403).json({ status: 'denied' }); }
+  let st = orders.fileStatus(r.inv);
+  if (st === 'none' || st === 'error') { orders.handlePaid(r, cities).catch(() => {}); st = 'pending'; }
+  res.json({ status: st });
+});
+app.get('/api/prognoz-file', (req, res) => {
+  const r = paidFrom(req.query);
+  if (!r) return res.status(403).type('text/plain').send('Ссылка недействительна');
+  const pdf = orders.fileData(r.inv);
+  if (!pdf) return res.status(404).type('text/plain').send('Прогноз еще готовится, обновите страницу через минуту');
+  res.set('Content-Disposition', `attachment; filename="Lunarius-prognoz-2027.pdf"; filename*=UTF-8''${encodeURIComponent('Прогноз-2027-Lunarius.pdf')}`);
+  res.set('Cache-Control', 'private, no-store');
+  res.type('application/pdf').send(pdf);
 });
 // состояние приема оплаты (без персональных данных)
 app.get('/api/robokassa-status', async (req, res) => {
