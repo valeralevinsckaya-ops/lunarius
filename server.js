@@ -135,7 +135,7 @@ app.get('/api/prognoz-file', (req, res) => {
 // состояние приема оплаты (без персональных данных)
 let mailTestAt = 0;
 app.get('/api/robokassa-status', async (req, res) => {
-  const out = { enabled: orders.enabled(), test: process.env.ROBOKASSA_TEST === '1', smtp: Boolean(process.env.SMTP_PASS), unisender: Boolean(process.env.UNISENDER_KEY), ai: Boolean(process.env.AI_API_KEY), events: orders.events };
+  const out = { enabled: orders.enabled(), test: process.env.ROBOKASSA_TEST === '1', smtp: Boolean(process.env.SMTP_PASS), unisender: Boolean(process.env.UNISENDER_KEY), marketingList: Boolean(process.env.UNISENDER_MARKETING_LIST), ai: Boolean(process.env.AI_API_KEY), events: orders.events };
   if (req.query.smtp === '1') out.ports = await require('./lib/mailer').probe();
   // пробное письмо только на адрес владелицы, не чаще раза в 10 минут
   if (req.query.mail === '1') {
