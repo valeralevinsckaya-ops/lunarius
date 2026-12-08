@@ -77,6 +77,55 @@ app.post('/api/natal', (req, res) => {
   }
 });
 
+// --- годовой прогноз: заказ, оплата ЮKassa, отправка PDF
+const orders = require('./lib/orders');
+const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;
+app.post('/api/order', async (req, res) => {
+  if (limited(req.ip)) return res.status(429).json({ error: 'Слишком много запросов, попробуйте через минуту' });
+  const b = req.body || {};
+  if (b.consent !== true || b.offer !== true) return res.status(400).json({ error: 'Нужно согласие с офертой и на обработку персональных данных' });
+  const email = String(b.email || '').trim().toLowerCase();
+  if (!EMAIL_RE.test(email)) return res.status(400).json({ error: 'Проверьте адрес электронной почты' });
+  let person;
+  try { person = readPerson(b.person); } catch (e) { return res.status(400).json({ error: e.message }); }
+  const c = cities[Number(b.person.cityId)];
+  const cityName = [c.n, c.r, c.c].filter(Boolean).join(', ');
+  if (!orders.enabled()) return res.status(503).json({ error: 'Прием оплаты подключается. Напишите нам на info@lunarius.ru, и мы сообщим, когда можно будет оформить заказ.' });
+  try {
+    res.json(await orders.createOrder({ person, cityId: Number(b.person.cityId), cityName, email }));
+  } catch (e) {
+    console.log('Ошибка создания платежа:', e.message || e);
+    res.status(502).json({ error: 'Не получилось создать платеж. Попробуйте еще раз через минуту.' });
+  }
+});
+app.get('/api/order/:oid', async (req, res) => {
+  if (!orders.enabled()) return res.json({ status: 'unknown' });
+  try { res.json(await orders.orderStatus(String(req.params.oid))); } catch (e) { res.json({ status: 'unknown' }); }
+});
+// уведомления ЮKassa: статус платежа всегда перепроверяем запросом к API
+app.post('/api/yookassa', (req, res) => {
+  res.sendStatus(200);
+  const ev = req.body || {};
+  if (ev.event === 'payment.succeeded' && ev.object && ev.object.id && orders.enabled()) {
+    orders.handlePayment(String(ev.object.id), cities).catch(() => {});
+  }
+});
+// служебное: повторная отправка и пример PDF (ключ ADMIN_KEY)
+const adminOk = (req) => process.env.ADMIN_KEY && req.query.key === process.env.ADMIN_KEY;
+app.get('/api/admin/prognoz', async (req, res) => {
+  if (!adminOk(req)) return res.status(404).json({ error: 'Не найдено' });
+  try { res.json(await orders.handlePayment(String(req.query.payment || ''), cities, { force: true })); } catch (e) { res.status(500).json({ error: String(e.message || e) }); }
+});
+app.get('/api/admin/sample', async (req, res) => {
+  if (!adminOk(req)) return res.status(404).json({ error: 'Не найдено' });
+  try {
+    const person = readPerson({ name: req.query.name || '', date: req.query.date || '1990-05-14', time: req.query.time || '', cityId: req.query.city || 20 });
+    const c = cities[Number(req.query.city || 20)];
+    const r = await require('./lib/prognoz').makePrognoz(person, [c.n, c.r, c.c].filter(Boolean).join(', '));
+    res.set('X-Used-AI', r.usedAI ? 'yes' : 'no: ' + encodeURIComponent(r.error || '')).type('application/pdf').send(r.pdf);
+  } catch (e) { res.status(500).json({ error: String(e.message || e) }); }
+});
+
 app.get('/api/indexnow-status', (req, res) => res.json(lastIndexNow || { status: 'еще не отправлялось' }));
 app.use(stripSlash); // до маршрутов /natal и /privacy, чтобы /natal/ тоже уходил на /natal
 app.use(require('./lib/static-gzip')(path.join(__dirname, 'public'), { maxAge: 3600 })); // сжатые HTML, JS, XML
