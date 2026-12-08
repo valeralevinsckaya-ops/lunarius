@@ -133,9 +133,19 @@ app.get('/api/prognoz-file', (req, res) => {
   res.type('application/pdf').send(pdf);
 });
 // состояние приема оплаты (без персональных данных)
+let mailTestAt = 0;
 app.get('/api/robokassa-status', async (req, res) => {
-  const out = { enabled: orders.enabled(), test: process.env.ROBOKASSA_TEST === '1', smtp: Boolean(process.env.SMTP_PASS), ai: Boolean(process.env.AI_API_KEY), events: orders.events };
+  const out = { enabled: orders.enabled(), test: process.env.ROBOKASSA_TEST === '1', smtp: Boolean(process.env.SMTP_PASS), unisender: Boolean(process.env.UNISENDER_KEY), ai: Boolean(process.env.AI_API_KEY), events: orders.events };
   if (req.query.smtp === '1') out.ports = await require('./lib/mailer').probe();
+  // пробное письмо только на адрес владелицы, не чаще раза в 10 минут
+  if (req.query.mail === '1') {
+    if (Date.now() - mailTestAt < 600_000) out.mail = 'подождите 10 минут';
+    else {
+      mailTestAt = Date.now();
+      out.mail = await require('./lib/mailer').sendMail({ to: process.env.ORDER_COPY_TO ? process.env.ORDER_COPY_TO.split(',')[0].trim() : 'info@lunarius.ru', subject: 'Lunarius: проверка отправки писем', text: 'Пробное письмо с сайта lunarius.ru. Если вы его видите, отправка писем работает.' })
+        .then((r) => 'ok ' + r).catch((e) => 'error ' + String(e.message || e).slice(0, 300));
+    }
+  }
   res.json(out);
 });
 app.post('/api/robokassa', express.urlencoded({ extended: false, limit: '20kb' }), robokassaResult);
