@@ -118,8 +118,10 @@ app.post('/api/robokassa-success', (req, res) => {
   orders.handlePaid(r, cities).catch(() => {});
 });
 // состояние приема оплаты (без персональных данных)
-app.get('/api/robokassa-status', (req, res) => {
-  res.json({ enabled: orders.enabled(), test: process.env.ROBOKASSA_TEST === '1', smtp: Boolean(process.env.SMTP_PASS), ai: Boolean(process.env.AI_API_KEY), events: orders.events });
+app.get('/api/robokassa-status', async (req, res) => {
+  const out = { enabled: orders.enabled(), test: process.env.ROBOKASSA_TEST === '1', smtp: Boolean(process.env.SMTP_PASS), ai: Boolean(process.env.AI_API_KEY), events: orders.events };
+  if (req.query.smtp === '1') out.ports = await require('./lib/mailer').probe();
+  res.json(out);
 });
 app.post('/api/robokassa', express.urlencoded({ extended: false, limit: '20kb' }), robokassaResult);
 app.get('/api/robokassa', robokassaResult);
