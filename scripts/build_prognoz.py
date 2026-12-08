@@ -46,33 +46,65 @@ CSS = (
     '.of .note{font-size:12.5px;color:#6B6380;margin:12px 0 0}'
     '.seller{font-size:13px;color:#6B6380;margin:28px 0 0}'
     '.doc{padding:36px 44px;font-size:15.5px}.doc h2{font-size:26px;margin:28px 0 10px}.doc h2:first-child{margin-top:0}.doc p{margin:0 0 10px}'
-    '@media (max-width:980px){.pz{grid-template-columns:1fr}}'
-    '@media (max-width:640px){.of,.pz .inc,.doc{padding:22px 20px;border-radius:24px}.of .two{grid-template-columns:1fr}.price b{font-size:44px}}'
+    '.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:-12px 0 36px}'
+    '.btn-buy{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 32px;border-radius:999px;background:linear-gradient(135deg,#6E56CF,#9A6BF0 60%,#F2768A);color:#fff;font:700 17px Manrope,sans-serif;text-decoration:none;box-shadow:0 12px 28px rgba(110,86,207,.35);border:0;cursor:pointer}'
+    '.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.7);font-size:13px;font-weight:700;color:#4A4166}'
+    '.pz .inc ul.ben{list-style:none;padding:0}.pz .inc ul.ben li{position:relative;padding-left:30px;margin:0 0 12px}'
+    '.pz .inc ul.ben li:before{content:"";position:absolute;left:0;top:5px;width:18px;height:18px;border-radius:50%;background:linear-gradient(135deg,#6E56CF,#F2768A)}'
+    '.pz .inc ul.ben li:after{content:"";position:absolute;left:6px;top:9px;width:5px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}'
+    '.pz .inc ul.ben b{color:#2A2340}'
+    '.astro{margin:4px 0 18px;font-size:14px;color:#5E5675}.astro summary{cursor:pointer;font-weight:700;color:#5B44BD}.astro ul{margin:10px 0 0;padding-left:20px;font-size:14px}'
+    '.cmp{margin:8px 0 0;font-size:14px;color:#6B6380}'
+    '.trust{list-style:none;padding:0;margin:14px 0 0;font-size:13.5px;color:#4A4166}.trust li{position:relative;padding-left:24px;margin:0 0 6px}'
+    '.trust li:before{content:"";position:absolute;left:3px;top:4px;width:5px;height:9px;border:solid #2E9E6B;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}'
+    '.sample{padding:32px 36px}.sample .pages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:0 0 20px}'
+    '.sample .pages a{display:block;border-radius:14px;overflow:hidden;box-shadow:0 14px 34px rgba(62,44,143,.18);background:#fff}'
+    '.sample .pages img{display:block;width:100%;height:auto;aspect-ratio:595/842}'
+    '.sample .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px}.sample .foot p{margin:0;font-size:14px;color:#5E5675;max-width:620px}'
+    '.btn-line{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:999px;border:2px solid #6E56CF;color:#5B44BD;font-weight:700;text-decoration:none;background:rgba(255,255,255,.6)}'
+    '.gift{margin:28px 0 0;padding:30px 34px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:center}'
+    '.gift h2{margin:0 0 8px;font-size:32px}.gift p{margin:0;font-size:15.5px;color:#4A4166}'
+    '.sticky{display:none}'
+    '@media (max-width:980px){.pz{grid-template-columns:1fr}.gift{grid-template-columns:1fr}}'
+    '@media (max-width:640px){.of,.pz .inc,.doc,.sample,.gift{padding:22px 20px;border-radius:24px}.of .two{grid-template-columns:1fr}.price b{font-size:44px}'
+    '.hero-cta{margin:-16px 0 28px}.hero-cta .btn-buy{width:100%}'
+    '.sample .pages{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px 18px;padding:4px 20px 14px}.sample .pages a{flex:0 0 72%;scroll-snap-align:center}'
+    '.gift h2{font-size:26px}.gift .btn-buy{width:100%}'
+    '.sticky{display:block;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;transform:translateY(140%);transition:transform .25s ease}.sticky.on{transform:none}.sticky .btn-buy{width:100%;min-height:54px}'
+    'footer{padding-bottom:84px}}'
 )
 
+BENEFITS = [
+    '<b>Главные темы вашего года:</b> где ждать роста, а где придется потрудиться',
+    '<b>Любовь и отношения:</b> в какие месяцы легче знакомиться и сближаться, а когда не стоит выяснять отношения',
+    '<b>Работа и деньги:</b> удачные периоды для смены работы, переговоров и крупных покупок',
+    '<b>Прогноз на каждый из 12 месяцев</b> с конкретными датами',
+    '<b>Даты, когда лучше не спешить:</b> ретроградный Меркурий и затмения 2027 года',
+    '<b>Ваша натальная карта</b> с расшифровкой Солнца, Луны, Меркурия, Венеры, Марса и Асцендента',
+    '<b>Календарь транзитов 2027 года</b>, который можно сохранить или распечатать',
+]
+
+# подробности для тех, кто знаком с астрологией
 INCLUDES = [
-    'Ваша натальная карта: планеты в знаках и домах с расшифровкой Солнца, Луны, Меркурия, Венеры, Марса и Асцендента',
-    'Главные темы вашего 2027 года по транзитам Юпитера, Сатурна, Урана, Нептуна и Плутона к вашей карте',
-    'Любовь и отношения, работа и деньги, дом и семья, энергия и ритм года',
-    'Прогноз по каждому из 12 месяцев с датами и астрологическим фоном месяца',
-    'Благоприятные периоды и даты, когда лучше не спешить',
-    'Ретроградные периоды и затмения 2027 года применительно к вашей карте',
-    'Если указано время рождения: в какие сферы жизни (дома гороскопа) придут Юпитер и Сатурн',
-    'Календарь всех значимых транзитов 2027 года к вашей карте',
+    'Транзиты Юпитера, Сатурна, Урана, Нептуна и Плутона к планетам вашей натальной карты с датами точного аспекта',
+    'Если указано время рождения: в какие дома гороскопа придут Юпитер и Сатурн',
+    'Ретроградные периоды Меркурия, Венеры и Марса и затмения 2027 года применительно к вашей карте',
+    'Транзиты Марса по месяцам',
+    'Расчет по астрономическим эфемеридам с учетом часового пояса места рождения',
 ]
 
 FAQ = [
     ('Чем личный прогноз отличается от гороскопа по знаку?', 'Гороскоп по знаку один на всех людей с таким Солнцем, а это двенадцатая часть всех людей. Личный прогноз строится по вашей натальной карте: по положению Луны, Меркурия, Венеры, Марса, Асцендента и домов в минуту вашего рождения. Поэтому даты и темы в нем свои, у двух людей одного знака прогнозы будут разными.'),
+    ('Можно ли заказать прогноз в подарок?', 'Да, это хороший новогодний подарок. Укажите данные рождения того, кому дарите, его имя для обложки и свою почту. PDF придет вам: его можно переслать или распечатать. Указывая чужие данные, вы подтверждаете, что человек согласен на их обработку.'),
     ('Как быстро я получу прогноз?', 'Через 1-2 минуты после оплаты: на странице появится кнопка «Скачать прогноз (PDF)». Копию мы также отправляем на почту, которую вы указали. Если что-то пошло не так, напишите нам на info@lunarius.ru.'),
     ('Что делать, если я не знаю время рождения?', 'Прогноз все равно будет: транзиты к Солнцу, Луне и планетам считаются по дате. Без времени в прогнозе не будет Асцендента и домов гороскопа, а положение Луны будет приблизительным. Время рождения можно найти в свидетельстве о рождении.'),
-    ('Как составляется прогноз?', 'Программа рассчитывает положения планет на каждый день 2027 года по астрономическим эфемеридам и находит аспекты к вашей натальной карте. По этим расчетам текст прогноза пишет нейросеть по правилам, которые мы для нее составили: без запугивания и без выдуманных дат.'),
-    ('Можно ли заказать прогноз в подарок?', 'Да. Укажите данные рождения того, кому дарите, и свою почту, а потом перешлите письмо с PDF. Указывая чужие данные, вы подтверждаете, что человек согласен на их обработку.'),
+    ('Как составляется прогноз?', 'Программа рассчитывает положения планет на каждый день 2027 года по астрономическим эфемеридам и находит аспекты к вашей натальной карте. По этим расчетам текст прогноза пишет нейросеть по правилам, которые мы для нее составили: только по рассчитанным датам, без запугивания и без выдуманных событий.'),
     ('Можно ли вернуть деньги?', 'Если прогноз не стал доступен в течение суток, вернем деньги полностью. Если в прогнозе ошибка из-за неверно указанных данных, один раз бесплатно пересчитаем в течение 7 дней. Подробно об этом в <a href="/oferta">оферте</a>.'),
 ]
 
 FORM = f'''<form class="of glass" id="of" novalidate>
-<h2>Заказать прогноз</h2>
-<label for="nm">Имя <span style="font-weight:400">(будет в прогнозе, можно не указывать)</span></label><input type="text" id="nm" maxlength="40" autocomplete="given-name">
+<h2 id="order">Заказать прогноз</h2>
+<label for="nm" id="nml">Имя <span style="font-weight:400">(будет в прогнозе, можно не указывать)</span></label><input type="text" id="nm" maxlength="40" autocomplete="given-name">
 <div class="two"><div><label for="dt">Дата рождения</label><input type="date" id="dt" min="1900-01-01" max="2026-12-31" required></div>
 <div><label for="tm">Время рождения</label><input type="time" id="tm"></div></div>
 <label class="tu"><input type="checkbox" id="tu"> Не знаю точного времени</label>
@@ -83,7 +115,7 @@ FORM = f'''<form class="of glass" id="of" novalidate>
 <label class="ck"><input type="checkbox" id="ok2"><span>Я соглашаюсь с <a href="/privacy#policy" target="_blank">Политикой конфиденциальности</a> и даю <a href="/privacy#consent" target="_blank">согласие на обработку персональных данных</a></span></label>
 <button type="submit" id="go">Оплатить {PRICE} ₽</button>
 <p class="err" id="err" role="alert"></p>
-<p class="note">Оплата картой или через СБП в сервисе Robokassa. После оплаты прогноз будет готов через 1-2 минуты: PDF можно скачать на странице, копия придет на почту.</p>
+<ul class="trust"><li>Разовая оплата, без подписок</li><li>PDF через 1-2 минуты на странице и копия на почту</li><li>Вернем деньги, если прогноз не придет за сутки</li><li>Оплата картой или СБП через Robokassa, чек от самозанятой</li></ul>
 </form>'''
 
 JS = '''<script>
@@ -100,6 +132,24 @@ JS = '''<script>
       }).catch(function () {});
     }, 200);
   });
+  var goal = function (g) { try { if (window.ym) ym(114224190, 'reachGoal', g); } catch (er) {} };
+  var started = false;
+  $('of').addEventListener('focusin', function () { if (!started) { started = true; goal('prognoz_form_start'); } });
+  [].forEach.call(document.querySelectorAll('[data-goal]'), function (a) { a.addEventListener('click', function () { goal(a.getAttribute('data-goal')); }); });
+  [].forEach.call(document.querySelectorAll('a[href="#order"]'), function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (a.hasAttribute('data-gift')) { $('nml').innerHTML = 'Имя того, кому дарите <span style="font-weight:400">(будет на обложке)</span>'; $('em').previousElementSibling.textContent = 'Ваша почта: пришлем PDF вам'; }
+      $('of').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(function () { try { $(a.hasAttribute('data-gift') ? 'nm' : 'dt').focus({ preventScroll: true }); } catch (er) {} }, 500);
+    });
+  });
+  var st = $('sticky');
+  if (st && 'IntersectionObserver' in window) {
+    var vis = {};
+    var io = new IntersectionObserver(function (es) { es.forEach(function (x) { vis[x.target.id] = x.isIntersecting; }); st.classList.toggle('on', !vis.hc && !vis.of); }, { threshold: 0 });
+    io.observe($('hc')); io.observe($('of'));
+  }
   $('tu').addEventListener('change', function () { $('tm').disabled = this.checked; if (this.checked) $('tm').value = ''; });
   $('of').addEventListener('submit', function (e) {
     e.preventDefault(); $('err').textContent = '';
@@ -119,30 +169,49 @@ JS = '''<script>
 })();
 </script>''' % MOSCOW
 
+SAMPLE = os.path.exists(os.path.join(P, 'prognoz-2027', 'primer.pdf'))
+sample_html = ''
+if SAMPLE:
+    sample_html = (
+        '<h2>Как выглядит <em>прогноз</em></h2><div class="sample glass"><div class="pages">'
+        + ''.join(f'<a href="/prognoz-2027/primer.pdf" target="_blank" data-goal="prognoz_sample"><img src="/prognoz-2027/primer-{i}.webp" alt="Пример прогноза на 2027 год, страница {i}" width="595" height="842" loading="lazy"></a>' for i in (1, 2, 3)) +
+        '</div><div class="foot"><p>Пример для вымышленной Анны, родившейся 14 марта 1992 года в Москве. Ваш прогноз рассчитывается по вашим данным, поэтому темы и даты в нем будут свои.</p>'
+        '<a class="btn-line" href="/prognoz-2027/primer.pdf" target="_blank" data-goal="prognoz_sample">Открыть пример целиком (PDF)</a></div></div>'
+    )
+
 body = (
     '<main>\n<p class="crumbs"><a href="/">Главная</a> · Прогноз на 2027 год</p>'
-    '<h1 class="list">Личный прогноз <em style="font-style:normal;color:#6E56CF">на 2027 год</em></h1>'
-    '<p class="lead">Прогноз на год по вашей натальной карте, а не по знаку зодиака. Мы рассчитываем, как планеты 2027 года пройдут по вашей карте рождения, и собираем из этого понятный текст: главные темы года, любовь, работа и деньги, прогноз по месяцам и даты, которые стоит отметить в календаре.</p>'
-    '<div class="pz"><div class="inc glass"><h2 style="margin:0 0 14px;font-size:28px">Что внутри</h2><ul>'
+    '<h1 class="list">Личный прогноз на 2027 год <em style="font-style:normal;color:#6E56CF">по дате рождения</em></h1>'
+    '<p class="lead">Узнайте, какие месяцы 2027 года лучше для любви, работы и денег, а когда не стоит спешить. Это расчет по вашей натальной карте, а не гороскоп по знаку зодиака: у двух людей одного знака прогнозы будут разными.</p>'
+    f'<div class="hero-cta" id="hc"><a class="btn-buy" href="#order" data-goal="prognoz_cta">Получить прогноз за {PRICE} ₽</a>'
+    '<div class="chips"><span>PDF через 2 минуты</span><span>12-14 страниц</span><span>Разовая оплата</span><span>Можно в подарок</span></div></div>'
+    '<div class="pz"><div class="inc glass"><h2 style="margin:0 0 16px;font-size:28px">Что вы узнаете</h2><ul class="ben">'
+    + ''.join(f'<li>{x}</li>' for x in BENEFITS) +
+    '</ul><details class="astro"><summary>Для тех, кто разбирается в астрологии</summary><ul>'
     + ''.join(f'<li>{x}</li>' for x in INCLUDES) +
-    f'</ul><div class="price"><b>{PRICE} ₽</b><span>PDF сразу после оплаты, 10-15 страниц</span></div>'
-    '<p style="margin:8px 0 0;font-size:14px;color:#6B6380">Расчет по астрономическим эфемеридам с учетом часового пояса места рождения.</p></div>'
+    f'</ul></details><div class="price"><b>{PRICE} ₽</b><span>PDF, 12-14 страниц, сразу после оплаты</span></div>'
+    '<p class="cmp">Разбор года на личной консультации у астролога стоит в разы дороже.</p></div>'
     + FORM + '</div>'
+    + sample_html +
+    '<div class="gift glass"><div><h2>Прогноз на 2027 год <em>в подарок</em></h2>'
+    '<p>Личный подарок к Новому году для мамы, подруги или партнера. Укажите данные рождения того, кому дарите, и его имя для обложки. PDF придет на вашу почту: его можно переслать или распечатать.</p></div>'
+    '<a class="btn-buy" href="#order" data-gift data-goal="prognoz_gift">Заказать в подарок</a></div>'
     '<h2>Как это <em>работает</em></h2><div class="sec glass">'
     '<div><h3>1. Данные рождения</h3><p>Укажите дату, время и город рождения. По ним строится натальная карта: где стояли Солнце, Луна и планеты в минуту вашего рождения.</p></div>'
     '<div><h3>2. Расчет года</h3><p>Программа проходит по каждому дню 2027 года и находит, когда Юпитер, Сатурн и дальние планеты образуют аспекты к вашим планетам, когда ретроградны Меркурий и Марс и куда попадают затмения.</p></div>'
-    '<div><h3>3. Текст прогноза</h3><p>По найденным датам нейросеть пишет прогноз по нашим правилам: конкретно, с периодами и советами, без запугивания. Сложные транзиты описаны как задачи, гармоничные как возможности.</p></div>'
+    '<div><h3>3. Текст прогноза</h3><p>По найденным датам собирается понятный текст: конкретно, с периодами и советами, без запугивания. Сложные периоды описаны как задачи, гармоничные как возможности.</p></div>'
     '<div><h3>4. PDF сразу после оплаты</h3><p>Готовый прогноз можно скачать файлом PDF прямо на сайте, копия придет на почту. Его удобно читать с телефона, распечатать или переслать, если это подарок.</p></div>'
     '</div>'
     '<h2>Частые <em>вопросы</em></h2><section id="faq" class="sec glass">'
     + ''.join(f'<div class="wide"><h3>{q}</h3><p>{a}</p></div>' for q, a in FAQ) +
     '</section>'
-    '<div class="cta"><b>Сначала посмотреть свою карту бесплатно</b><a href="/natal">Натальная карта</a></div>'
-    f'<p class="seller">Исполнитель: {SELLER}, плательщик налога на профессиональный доход (самозанятая), ИНН {INN}. Почта: <a href="mailto:info@lunarius.ru">info@lunarius.ru</a>. Услуга оказывается по <a href="/oferta">публичной оферте</a>. Прогноз носит развлекательный и информационный характер.</p>'
+    f'<div class="cta"><b>Ваш 2027 год за {PRICE} ₽</b><a href="#order" data-goal="prognoz_cta">Получить прогноз</a></div>'
+    f'<p class="seller">Исполнитель: {SELLER}, плательщик налога на профессиональный доход (самозанятая), ИНН {INN}. Почта: <a href="mailto:info@lunarius.ru">info@lunarius.ru</a>. Услуга оказывается по <a href="/oferta">публичной оферте</a>. Прогноз носит развлекательный и информационный характер. Сначала можно бесплатно посмотреть <a href="/natal">свою натальную карту</a>.</p>'
+    f'<div class="sticky" id="sticky"><a class="btn-buy" href="#order" data-goal="prognoz_cta">Получить прогноз за {PRICE} ₽</a></div>'
     + JS + '</main>'
 )
-page('prognoz-2027/index.html', 'Личный прогноз на 2027 год по натальной карте | Lunarius',
-     'Персональный астрологический прогноз на 2027 год по дате, времени и месту рождения: главные темы года, любовь, работа, прогноз по месяцам. PDF сразу после оплаты, 290 рублей.',
+page('prognoz-2027/index.html', 'Прогноз на 2027 год по дате рождения: личный, по натальной карте | Lunarius',
+     'Личный астрологический прогноз на 2027 год по дате рождения: лучшие месяцы для любви, работы и денег, прогноз на каждый месяц и важные даты. PDF через 2 минуты, 290 рублей.',
      '/prognoz-2027', body, CSS)
 
 # --- после оплаты
