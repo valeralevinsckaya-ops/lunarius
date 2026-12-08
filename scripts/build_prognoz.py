@@ -81,7 +81,7 @@ FORM = f'''<form class="of glass" id="of" novalidate>
 <label class="ck"><input type="checkbox" id="ok2"><span>Я соглашаюсь с <a href="/privacy#policy" target="_blank">Политикой конфиденциальности</a> и даю <a href="/privacy#consent" target="_blank">согласие на обработку персональных данных</a></span></label>
 <button type="submit" id="go">Оплатить {PRICE} ₽</button>
 <p class="err" id="err" role="alert"></p>
-<p class="note">Оплата картой или через СБП в ЮKassa. После оплаты PDF с прогнозом придет на почту, как правило, в течение 15 минут.</p>
+<p class="note">Оплата картой или через СБП в сервисе Robokassa. После оплаты PDF с прогнозом придет на почту, как правило, в течение 15 минут.</p>
 </form>'''
 
 JS = '''<script>
@@ -146,27 +146,17 @@ page('prognoz-2027/index.html', 'Личный прогноз на 2027 год п
 # --- после оплаты
 THANKS = '''<main>
 <p class="crumbs"><a href="/">Главная</a> · <a href="/prognoz-2027">Прогноз на 2027 год</a> · Оплата</p>
-<h1 class="list" id="h">Проверяем оплату</h1>
-<div class="doc glass" style="max-width:760px"><p id="msg">Подождите несколько секунд, мы получаем подтверждение от платежной системы.</p>
-<p>Прогноз придет на почту, которую вы указали, файлом PDF. Как правило, это занимает до 15 минут. Если письма нет, проверьте папку «Спам», а если и там нет, напишите нам на <a href="mailto:info@lunarius.ru">info@lunarius.ru</a>: укажите почту и время оплаты.</p>
+<h1 class="list" id="h">Спасибо за заказ</h1>
+<div class="doc glass" style="max-width:760px"><p id="msg">Оплата прошла, мы уже составляем ваш прогноз на 2027 год.</p>
+<p id="info">Прогноз придет на почту, которую вы указали, файлом PDF. Как правило, это занимает до 15 минут. Если письма нет, проверьте папку «Спам», а если и там нет, напишите нам на <a href="mailto:info@lunarius.ru">info@lunarius.ru</a>: укажите почту и время оплаты.</p>
 <p id="again" hidden><a href="/prognoz-2027">Вернуться к заказу</a></p></div>
 <script>
 (function () {
-  var oid = new URLSearchParams(location.search).get('order'), n = 0;
-  var h = document.getElementById('h'), m = document.getElementById('msg'), a = document.getElementById('again');
-  function show(st) {
-    if (st === 'succeeded') { h.textContent = 'Оплата прошла'; m.textContent = 'Спасибо за заказ! Мы уже составляем ваш прогноз на 2027 год.'; try { if (window.ym) ym(114224190, 'reachGoal', 'prognoz_paid'); } catch (e) {} return true; }
-    if (st === 'canceled') { h.textContent = 'Оплата не прошла'; m.textContent = 'Платеж отменен или не завершен. Деньги не списаны. Можно попробовать еще раз.'; a.hidden = false; return true; }
-    if (st === 'unknown') { h.textContent = 'Спасибо за заказ'; m.textContent = 'Если оплата прошла, прогноз уже готовится.'; return true; }
-    return false;
-  }
-  function poll() {
-    if (!oid) return show('unknown');
-    fetch('/api/order/' + encodeURIComponent(oid)).then(function (r) { return r.json(); }).then(function (j) {
-      if (!show(j.status) && ++n < 24) setTimeout(poll, 5000); else if (n >= 24) show('unknown');
-    }).catch(function () { show('unknown'); });
-  }
-  poll();
+  if (new URLSearchParams(location.search).get('fail')) {
+    document.getElementById('h').textContent = 'Оплата не прошла';
+    document.getElementById('msg').textContent = 'Платеж отменен или не завершен, деньги не списаны. Можно попробовать еще раз.';
+    document.getElementById('info').hidden = true; document.getElementById('again').hidden = false;
+  } else { try { if (window.ym) ym(114224190, 'reachGoal', 'prognoz_paid'); } catch (e) {} }
 })();
 </script>
 </main>'''
@@ -186,8 +176,8 @@ OFERTA = [
     ]),
     ('3. Стоимость и порядок оплаты', [
         f'3.1. Стоимость услуги указана на странице заказа и составляет {PRICE} (двести девяносто) рублей. НДС не облагается в связи с применением Исполнителем налога на профессиональный доход.',
-        '3.2. Оплата производится полностью до оказания услуги через платежный сервис ЮKassa (ООО НКО «ЮМани») банковской картой, через СБП или другим доступным в сервисе способом.',
-        '3.3. Чек формируется Исполнителем в приложении «Мой налог» и направляется Заказчику на адрес электронной почты, указанный при заказе, в сроки, установленные законодательством для плательщиков налога на профессиональный доход.',
+        '3.2. Оплата производится полностью до оказания услуги через платежный сервис Robokassa (ООО «Робокасса») банковской картой, через СБП или другим доступным в сервисе способом.',
+        '3.3. Чек формируется в приложении «Мой налог» (в том числе автоматически через сервис Robokassa) и направляется Заказчику на адрес электронной почты, указанный при заказе, в сроки, установленные законодательством для плательщиков налога на профессиональный доход.',
     ]),
     ('4. Порядок оказания услуги', [
         '4.1. Прогноз направляется на почту Заказчика автоматически после поступления оплаты, как правило в течение 15 минут, но не позднее 24 часов с момента оплаты.',

@@ -77,7 +77,7 @@ app.post('/api/natal', (req, res) => {
   }
 });
 
-// --- годовой прогноз: заказ, оплата ЮKassa, отправка PDF
+// --- годовой прогноз: заказ, оплата Robokassa, отправка PDF
 const orders = require('./lib/orders');
 const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;
 app.post('/api/order', async (req, res) => {
@@ -92,29 +92,30 @@ app.post('/api/order', async (req, res) => {
   const cityName = [c.n, c.r, c.c].filter(Boolean).join(', ');
   if (!orders.enabled()) return res.status(503).json({ error: 'Прием оплаты подключается. Напишите нам на info@lunarius.ru, и мы сообщим, когда можно будет оформить заказ.' });
   try {
-    res.json(await orders.createOrder({ person, cityId: Number(b.person.cityId), cityName, email }));
+    res.json(orders.createOrder({ person, cityId: Number(b.person.cityId), cityName, email }));
   } catch (e) {
     console.log('Ошибка создания платежа:', e.message || e);
     res.status(502).json({ error: 'Не получилось создать платеж. Попробуйте еще раз через минуту.' });
   }
 });
-app.get('/api/order/:oid', async (req, res) => {
-  if (!orders.enabled()) return res.json({ status: 'unknown' });
-  try { res.json(await orders.orderStatus(String(req.params.oid))); } catch (e) { res.json({ status: 'unknown' }); }
-});
-// уведомления ЮKassa: статус платежа всегда перепроверяем запросом к API
-app.post('/api/yookassa', (req, res) => {
-  res.sendStatus(200);
-  const ev = req.body || {};
-  if (ev.event === 'payment.succeeded' && ev.object && ev.object.id && orders.enabled()) {
-    orders.handlePayment(String(ev.object.id), cities).catch(() => {});
-  }
-});
+// уведомление Robokassa (ResultURL), GET или POST: подпись Паролем #2, ответ OK<InvId>
+function robokassaResult(req, res) {
+  const q = { ...(req.query || {}), ...(req.body || {}) };
+  if (!orders.enabled()) return res.status(503).type('text/plain').send('disabled');
+  const r = orders.checkResult(q);
+  if (!r.ok) { console.log('Robokassa: неверная подпись', r.inv); return res.status(400).type('text/plain').send('bad sign'); }
+  res.type('text/plain').send('OK' + r.inv);
+  orders.handlePaid(r, cities).catch(() => {});
+}
+app.post('/api/robokassa', express.urlencoded({ extended: false, limit: '20kb' }), robokassaResult);
+app.get('/api/robokassa', robokassaResult);
 // служебное: повторная отправка и пример PDF (ключ ADMIN_KEY)
 const adminOk = (req) => process.env.ADMIN_KEY && req.query.key === process.env.ADMIN_KEY;
 app.get('/api/admin/prognoz', async (req, res) => {
   if (!adminOk(req)) return res.status(404).json({ error: 'Не найдено' });
-  try { res.json(await orders.handlePayment(String(req.query.payment || ''), cities, { force: true })); } catch (e) { res.status(500).json({ error: String(e.message || e) }); }
+  const q = req.query;
+  const shp = { Shp_email: String(q.email || ''), Shp_name: String(q.name || ''), Shp_date: String(q.date || ''), Shp_time: String(q.time || ''), Shp_city: String(q.city || '') };
+  try { res.json(await orders.handlePaid({ inv: String(q.inv || 'manual-' + Date.now()), sum: orders.PRICE, shp }, cities, { force: true })); } catch (e) { res.status(500).json({ error: String(e.message || e) }); }
 });
 app.get('/api/admin/sample', async (req, res) => {
   if (!adminOk(req)) return res.status(404).json({ error: 'Не найдено' });

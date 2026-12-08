@@ -107,7 +107,7 @@ ym(114224190, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLa
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://lunarius.ru/"}, {"@type": "ListItem", "position": 2, "name": "Проверяем оплату", "item": "https://lunarius.ru/prognoz-2027/spasibo"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://lunarius.ru/"}, {"@type": "ListItem", "position": 2, "name": "Спасибо за заказ", "item": "https://lunarius.ru/prognoz-2027/spasibo"}]}</script>
 <!--meta:end-->
 <!--fontfb:start--><style>@font-face{font-family:'Manrope Fallback';src:local('Arial'),local('Liberation Sans'),local('Roboto'),local('Helvetica Neue');font-weight:200 500;size-adjust:100.5%;ascent-override:106.1%;descent-override:29.9%;line-gap-override:0%}@font-face{font-family:'Manrope Fallback';src:local('Arial Bold'),local('Liberation Sans Bold'),local('Roboto Bold'),local('Helvetica Neue Bold');font-weight:600 800;size-adjust:98.5%;ascent-override:108.2%;descent-override:30.5%;line-gap-override:0%}@font-face{font-family:'Oswald Fallback';src:local('Arial'),local('Liberation Sans'),local('Roboto'),local('Helvetica Neue');font-weight:200 700;size-adjust:82%;ascent-override:145.5%;descent-override:35.2%;line-gap-override:0%}</style><!--fontfb:end-->
 </head>
@@ -115,33 +115,23 @@ ym(114224190, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLa
 <div class="wrap">
 <header>
 <a class="logo" href="/"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><path d="M3 19 A14 14 0 0 1 31 19" fill="none" stroke="#6E56CF" stroke-width="3" stroke-linecap="round"></path><line x1="17" y1="19" x2="25" y2="9" stroke="#2A2340" stroke-width="2.5" stroke-linecap="round"></line><circle cx="17" cy="19" r="2.5" fill="#2A2340"></circle></svg><span><b>Lunarius</b><span>Спидометр совместимости</span></span></a>
-<nav aria-label="Основное меню"><a href="/">Совместимость</a><a href="/natal">Натальная карта</a><a href="/ascendant">Асцендент</a><a href="/signs">Знаки</a><a href="/blog">Статьи</a></nav>
+<nav aria-label="Основное меню"><a href="/">Совместимость</a><a href="/natal">Натальная карта</a><a href="/prognoz-2027" style="color:#6E56CF">Прогноз на 2027</a><a href="/ascendant">Асцендент</a><a href="/signs">Знаки</a><a href="/blog">Статьи</a></nav>
 </header><main>
 <p class="crumbs"><a href="/">Главная</a> · <a href="/prognoz-2027">Прогноз на 2027 год</a> · Оплата</p>
-<h1 class="list" id="h">Проверяем оплату</h1>
-<div class="doc glass" style="max-width:760px"><p id="msg">Подождите несколько секунд, мы получаем подтверждение от платежной системы.</p>
-<p>Прогноз придет на почту, которую вы указали, файлом PDF. Как правило, это занимает до 15 минут. Если письма нет, проверьте папку «Спам», а если и там нет, напишите нам на <a href="mailto:info@lunarius.ru">info@lunarius.ru</a>: укажите почту и время оплаты.</p>
+<h1 class="list" id="h">Спасибо за заказ</h1>
+<div class="doc glass" style="max-width:760px"><p id="msg">Оплата прошла, мы уже составляем ваш прогноз на 2027 год.</p>
+<p id="info">Прогноз придет на почту, которую вы указали, файлом PDF. Как правило, это занимает до 15 минут. Если письма нет, проверьте папку «Спам», а если и там нет, напишите нам на <a href="mailto:info@lunarius.ru">info@lunarius.ru</a>: укажите почту и время оплаты.</p>
 <p id="again" hidden><a href="/prognoz-2027">Вернуться к заказу</a></p></div>
 <script>
 (function () {
-  var oid = new URLSearchParams(location.search).get('order'), n = 0;
-  var h = document.getElementById('h'), m = document.getElementById('msg'), a = document.getElementById('again');
-  function show(st) {
-    if (st === 'succeeded') { h.textContent = 'Оплата прошла'; m.textContent = 'Спасибо за заказ! Мы уже составляем ваш прогноз на 2027 год.'; try { if (window.ym) ym(114224190, 'reachGoal', 'prognoz_paid'); } catch (e) {} return true; }
-    if (st === 'canceled') { h.textContent = 'Оплата не прошла'; m.textContent = 'Платеж отменен или не завершен. Деньги не списаны. Можно попробовать еще раз.'; a.hidden = false; return true; }
-    if (st === 'unknown') { h.textContent = 'Спасибо за заказ'; m.textContent = 'Если оплата прошла, прогноз уже готовится.'; return true; }
-    return false;
-  }
-  function poll() {
-    if (!oid) return show('unknown');
-    fetch('/api/order/' + encodeURIComponent(oid)).then(function (r) { return r.json(); }).then(function (j) {
-      if (!show(j.status) && ++n < 24) setTimeout(poll, 5000); else if (n >= 24) show('unknown');
-    }).catch(function () { show('unknown'); });
-  }
-  poll();
+  if (new URLSearchParams(location.search).get('fail')) {
+    document.getElementById('h').textContent = 'Оплата не прошла';
+    document.getElementById('msg').textContent = 'Платеж отменен или не завершен, деньги не списаны. Можно попробовать еще раз.';
+    document.getElementById('info').hidden = true; document.getElementById('again').hidden = false;
+  } else { try { if (window.ym) ym(114224190, 'reachGoal', 'prognoz_paid'); } catch (e) {} }
 })();
 </script>
-</main><footer><span>© 2026 Lunarius.ru · <a href="mailto:info@lunarius.ru">info@lunarius.ru</a> · <a href="/privacy">Документы</a> · <a href="/vidzhet">Виджет для сайта</a></span><span>Сайт носит развлекательный характер и не заменяет консультацию специалиста</span></footer>
+</main><footer><span>© 2026 Lunarius.ru · <a href="mailto:info@lunarius.ru">info@lunarius.ru</a> · <a href="/privacy">Документы</a> · <a href="/vidzhet">Виджет для сайта</a> · <a href="/prognoz-2027">Прогноз на 2027 год</a> · <a href="/oferta">Оферта</a></span><span>Сайт носит развлекательный характер и не заменяет консультацию специалиста</span></footer>
 </div>
 </body>
 </html>
