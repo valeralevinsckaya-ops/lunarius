@@ -92,7 +92,7 @@ app.post('/api/order', async (req, res) => {
   const cityName = [c.n, c.r, c.c].filter(Boolean).join(', ');
   if (!orders.enabled()) return res.status(503).json({ error: 'Прием оплаты подключается. Напишите нам на info@lunarius.ru, и мы сообщим, когда можно будет оформить заказ.' });
   try {
-    res.json(orders.createOrder({ person, cityId: Number(b.person.cityId), cityName, email, marketing: b.marketing === true }));
+    res.json(orders.createOrder({ person, cityId: Number(b.person.cityId), cityName, email, marketing: b.marketing === true, gift: b.gift === true }));
   } catch (e) {
     console.log('Ошибка создания платежа:', e.message || e);
     res.status(502).json({ error: 'Не получилось создать платеж. Попробуйте еще раз через минуту.' });

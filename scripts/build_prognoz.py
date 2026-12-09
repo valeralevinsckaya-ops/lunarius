@@ -4,6 +4,7 @@ import os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = os.path.join(ROOT, 'public')
 PRICE = 290
+GIFT_PRICE = 290  # прогноз в подарок: цена не участвует в тесте цены
 SELLER = 'Левинская Валерия Геннадьевна'
 INN = '780435154510'
 MOSCOW = 20
@@ -114,7 +115,7 @@ FORM = f'''<form class="of glass" id="of" novalidate>
 <label class="ck"><input type="checkbox" id="ok1"><span>Я принимаю условия <a href="/oferta" target="_blank">публичной оферты</a></span></label>
 <label class="ck"><input type="checkbox" id="ok2"><span>Я соглашаюсь с <a href="/privacy#policy" target="_blank">Политикой конфиденциальности</a> и даю <a href="/privacy#consent" target="_blank">согласие на обработку персональных данных</a></span></label>
 <label class="ck"><input type="checkbox" id="ok3"><span>Хочу получать на почту новости, полезные материалы и предложения Lunarius и даю <a href="/privacy#marketing" target="_blank">согласие на получение рассылок</a> (по желанию, отписаться можно в любой момент)</span></label>
-<button type="submit" id="go">Оплатить {PRICE} ₽</button>
+<button type="submit" id="go" data-gp="Оплатить {GIFT_PRICE} ₽">Оплатить {PRICE} ₽</button>
 <p class="err" id="err" role="alert"></p>
 <ul class="trust"><li>Разовая оплата, без подписок</li><li>PDF через 1-2 минуты на странице и копия на почту</li><li>Вернем деньги, если прогноз не придет за сутки</li><li>Оплата картой или СБП через Robokassa, чек от самозанятой</li></ul>
 </form>'''
@@ -137,10 +138,18 @@ JS = '''<script>
   var started = false;
   $('of').addEventListener('focusin', function () { if (!started) { started = true; goal('prognoz_form_start'); } });
   [].forEach.call(document.querySelectorAll('[data-goal]'), function (a) { a.addEventListener('click', function () { goal(a.getAttribute('data-goal')); }); });
+  var gift = false;
+  function giftMode() {
+    gift = true;
+    $('nml').innerHTML = 'Имя того, кому дарите <span style="font-weight:400">(будет на обложке)</span>';
+    $('em').previousElementSibling.textContent = 'Ваша почта: пришлем PDF вам';
+    $('go').textContent = $('go').getAttribute('data-gp');
+  }
+  if (/[?&]gift=1(&|$)/.test(location.search) || location.hash === '#podarok') giftMode();
   [].forEach.call(document.querySelectorAll('a[href="#order"]'), function (a) {
     a.addEventListener('click', function (e) {
       e.preventDefault();
-      if (a.hasAttribute('data-gift')) { $('nml').innerHTML = 'Имя того, кому дарите <span style="font-weight:400">(будет на обложке)</span>'; $('em').previousElementSibling.textContent = 'Ваша почта: пришлем PDF вам'; }
+      if (a.hasAttribute('data-gift')) giftMode();
       $('of').scrollIntoView({ behavior: 'smooth', block: 'start' });
       setTimeout(function () { try { $(a.hasAttribute('data-gift') ? 'nm' : 'dt').focus({ preventScroll: true }); } catch (er) {} }, 500);
     });
@@ -162,7 +171,7 @@ JS = '''<script>
     if (!$('ok1').checked || !$('ok2').checked) { $('err').textContent = 'Отметьте согласие с офертой и на обработку данных'; return; }
     $('go').disabled = true;
     try { if (window.ym) ym(114224190, 'reachGoal', 'prognoz_order'); } catch (er) {}
-    fetch('/api/order', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ consent: true, offer: true, marketing: $('ok3').checked, email: em, person: { name: $('nm').value.trim(), date: d, time: tm || null, cityId: city } }) })
+    fetch('/api/order', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ consent: true, offer: true, gift: gift, marketing: $('ok3').checked, email: em, person: { name: $('nm').value.trim(), date: d, time: tm || null, cityId: city } }) })
       .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || 'Ошибка, попробуйте еще раз'); return j; }); })
       .then(function (j) { location.href = j.url; })
       .catch(function (er) { $('err').textContent = er.message; $('go').disabled = false; });
@@ -194,7 +203,7 @@ body = (
     '<p class="cmp">Разбор года на личной консультации у астролога стоит в разы дороже.</p></div>'
     + FORM + '</div>'
     + sample_html +
-    '<div class="gift glass"><div><h2>Прогноз на 2027 год <em>в подарок</em></h2>'
+    '<div class="gift glass" id="podarok"><div><h2>Прогноз на 2027 год <em>в подарок</em></h2>'
     '<p>Личный подарок к Новому году для мамы, подруги или партнера. Укажите данные рождения того, кому дарите, и его имя для обложки. PDF придет на вашу почту: его можно переслать или распечатать.</p></div>'
     '<a class="btn-buy" href="#order" data-gift data-goal="prognoz_gift">Заказать в подарок</a></div>'
     '<h2>Как это <em>работает</em></h2><div class="sec glass">'
