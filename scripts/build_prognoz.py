@@ -229,7 +229,7 @@ page('prognoz-2027/index.html', 'Прогноз на 2027 год по дате �
 THANKS = '''<main>
 <p class="crumbs"><a href="/">Главная</a> · <a href="/prognoz-2027">Прогноз на 2027 год</a> · Оплата</p>
 <h1 class="list" id="h">Спасибо за заказ</h1>
-<div class="doc glass" style="max-width:760px">
+<div class="doc glass" style="max-width:760px;margin-top:32px">
 <p id="msg">Оплата прошла. Составляем ваш личный прогноз на 2027 год: это занимает 1-2 минуты, не закрывайте страницу.</p>
 <div id="pb" style="margin:6px 0 18px"><div style="display:flex;justify-content:space-between;font-size:14px;color:#5E5675;margin-bottom:6px"><span id="pst">Рассчитываем натальную карту и транзиты 2027 года</span><b id="pct" style="color:#5B44BD">5%</b></div><div style="height:12px;border-radius:999px;background:rgba(110,86,207,.15);overflow:hidden"><div id="pbar" style="height:100%;width:5%;border-radius:999px;background:linear-gradient(90deg,#6E56CF,#9A6BF0 60%,#F2768A);transition:width .8s ease"></div></div></div>
 <p id="dl" hidden><a id="dla" class="btn" href="#" style="display:inline-block;padding:16px 28px;border-radius:999px;background:linear-gradient(135deg,#6E56CF,#9A6BF0 60%,#F2768A);color:#fff;font-weight:700;text-decoration:none">Скачать прогноз (PDF)</a></p>
@@ -291,7 +291,7 @@ page('prognoz-2027/spasibo.html', 'Оплата прогноза | Lunarius', '�
 FAIL = '''<main>
 <p class="crumbs"><a href="/">Главная</a> · <a href="/prognoz-2027">Прогноз на 2027 год</a> · Оплата</p>
 <h1 class="list">Оплата не прошла</h1>
-<div class="doc glass" style="max-width:760px"><p>Платеж отменен или не завершен, деньги не списаны. Можно попробовать еще раз: данные в форме нужно будет ввести заново.</p>
+<div class="doc glass" style="max-width:760px;margin-top:32px"><p>Платеж отменен или не завершен, деньги не списаны. Можно попробовать еще раз: данные в форме нужно будет ввести заново.</p>
 <p><a href="/prognoz-2027">Вернуться к заказу</a></p>
 <p>Если деньги списались, а вы видите эту страницу, напишите нам на <a href="mailto:info@lunarius.ru">info@lunarius.ru</a>: укажите почту и время оплаты, мы проверим платеж.</p></div>
 </main>'''
