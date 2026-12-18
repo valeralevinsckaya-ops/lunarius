@@ -133,6 +133,14 @@ def process(path):
         if pub:
             art['datePublished'] = pub + 'T12:00:00+03:00'
         ld.append(art)
+    if u == '/prognoz-2027':
+        pm = re.search(r'<div class="price"><b>(\d+) ₽</b>', s)
+        if pm:
+            ld.append({'@context': 'https://schema.org', '@type': 'Product', 'name': 'Личный прогноз на 2027 год по натальной карте',
+                       'description': desc, 'image': IMG, 'url': full, 'brand': {'@type': 'Brand', 'name': 'Lunarius'},
+                       'category': 'Астрологический прогноз (PDF)',
+                       'offers': {'@type': 'Offer', 'price': pm.group(1), 'priceCurrency': 'RUB', 'availability': 'https://schema.org/InStock',
+                                  'url': full, 'priceValidUntil': '2027-12-31', 'seller': {'@type': 'Organization', 'name': 'Lunarius'}}})
     if u in APPS:
         ld.append({'@context': 'https://schema.org', '@type': 'WebApplication', 'name': APPS[u][0], 'description': APPS[u][1], 'url': full,
                    'applicationCategory': 'LifestyleApplication', 'operatingSystem': 'Any', 'browserRequirements': 'Требуется JavaScript', 'inLanguage': 'ru',
@@ -207,3 +215,7 @@ for _p in _pages:
     structure(_p)
     asset_version(_p)
 print('meta:', n, 'pages')
+
+# блок со ссылкой на прогноз 2027 в статьях (повторный запуск безопасен)
+import runpy as _rp2
+_rp2.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'add_prognoz_cta.py'), run_name='__main__')
