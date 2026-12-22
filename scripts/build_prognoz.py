@@ -17,6 +17,17 @@ HEAD, rest = tpl.split('</header>', 1)
 FOOT = rest[rest.index('<footer'):]
 
 
+# Пиксель VK Рекламы (Top.Mail.Ru), кабинет «Валерия МТ», ID 3830857. Цели: prognoz_order (нажал «Оплатить»), prognoz_paid (оплата прошла).
+VK_PIXEL = (
+    '<script type="text/javascript">var _tmr=window._tmr||(window._tmr=[]);'
+    '_tmr.push({id:"3830857",type:"pageView",start:(new Date()).getTime()});'
+    '(function(d,w,id){if(d.getElementById(id))return;var ts=d.createElement("script");ts.type="text/javascript";ts.async=true;ts.id=id;'
+    'ts.src="https://top-fwz1.mail.ru/js/code.js";var f=function(){var s=d.getElementsByTagName("script")[0];s.parentNode.insertBefore(ts,s);};'
+    'if(w.opera=="[object Opera]"){d.addEventListener("DOMContentLoaded",f,false);}else{f();}})(document,window,"tmr-code");</script>'
+    '<noscript><div><img src="https://top-fwz1.mail.ru/counter?id=3830857;js=na" style="position:absolute;left:-9999px;" alt="Top.Mail.Ru"></div></noscript>\n'
+)
+
+
 def page(path, title, desc, canonical, body, css='', noindex=False):
     head = re.sub(r'<title>.*?</title>', f'<title>{title}</title>', HEAD, flags=re.S)
     head = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{desc}">', head)
@@ -25,6 +36,7 @@ def page(path, title, desc, canonical, body, css='', noindex=False):
         head = head.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex, nofollow">', 1)
     if css:
         head = head.replace('</head>', f'<style>{css}</style>\n</head>', 1)
+    head = head.replace('</head>', VK_PIXEL + '</head>', 1)
     full = os.path.join(P, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
     open(full, 'w', encoding='utf-8').write(head + '</header>' + body + FOOT)
@@ -139,7 +151,7 @@ JS = '''<script>
       }).catch(function () {});
     }, 200);
   });
-  var goal = function (g) { try { if (window.ym) ym(114224190, 'reachGoal', g); } catch (er) {} };
+  var goal = function (g) { try { if (window.ym) ym(114224190, 'reachGoal', g); } catch (er) {} try { (window._tmr = window._tmr || []).push({ type: 'reachGoal', id: 3830857, goal: g }); } catch (er) {} };
   var started = false;
   $('of').addEventListener('focusin', function () { if (!started) { started = true; goal('prognoz_form_start'); } });
   [].forEach.call(document.querySelectorAll('[data-goal]'), function (a) { a.addEventListener('click', function () { goal(a.getAttribute('data-goal')); }); });
@@ -175,7 +187,7 @@ JS = '''<script>
     if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(em)) { $('err').textContent = 'Проверьте адрес почты'; return; }
     if (!$('ok1').checked || !$('ok2').checked) { $('err').textContent = 'Отметьте согласие с офертой и на обработку данных'; return; }
     $('go').disabled = true;
-    try { if (window.ym) ym(114224190, 'reachGoal', 'prognoz_order'); } catch (er) {}
+    try { if (window.ym) ym(114224190, 'reachGoal', 'prognoz_order'); } catch (er) {} try { (window._tmr = window._tmr || []).push({ type: 'reachGoal', id: 3830857, goal: 'prognoz_order' }); } catch (er) {}
     fetch('/api/order', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ consent: true, offer: true, gift: gift, marketing: $('ok3').checked, email: em, person: { name: $('nm').value.trim(), date: d, time: tm || null, cityId: city } }) })
       .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || 'Ошибка, попробуйте еще раз'); return j; }); })
       .then(function (j) { location.href = j.url; })
@@ -246,7 +258,7 @@ THANKS = '''<main>
   var $ = function (i) { return document.getElementById(i); };
   var q = {}; new URLSearchParams(location.search).forEach(function (v, k) { q[k] = v; });
   try {
-    if (q.InvId && q.SignatureValue) { sessionStorage.setItem('lunPay', JSON.stringify(q)); try { if (window.ym) ym(114224190, 'reachGoal', 'prognoz_paid'); } catch (e) {} }
+    if (q.InvId && q.SignatureValue) { sessionStorage.setItem('lunPay', JSON.stringify(q)); try { if (window.ym) ym(114224190, 'reachGoal', 'prognoz_paid'); } catch (e) {} try { (window._tmr = window._tmr || []).push({ type: 'reachGoal', id: 3830857, goal: 'prognoz_paid' }); } catch (e) {} }
     else q = JSON.parse(sessionStorage.getItem('lunPay') || '{}');
   } catch (e) {}
   if (history.replaceState && location.search) history.replaceState(null, '', location.pathname);
