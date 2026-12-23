@@ -28,6 +28,9 @@ GROUPS = [
         ('12 знаков зодиака', '/signs'),
         ('Стихии', '/elements'),
     ]),
+    ('Календари', '/kalendar-strizhek', [
+        ('Лунный календарь стрижек', '/kalendar-strizhek'),
+    ]),
 ]
 
 
