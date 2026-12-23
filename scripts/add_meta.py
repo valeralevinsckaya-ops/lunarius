@@ -219,3 +219,4 @@ print('meta:', n, 'pages')
 # блок со ссылкой на прогноз 2027 в статьях (повторный запуск безопасен)
 import runpy as _rp2
 _rp2.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'add_prognoz_cta.py'), run_name='__main__')
+_rp2.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'add_haircut_links.py'), run_name='__main__')
