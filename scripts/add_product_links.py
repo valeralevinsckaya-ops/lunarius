@@ -84,7 +84,7 @@ def cards(skip):
         out.append(f'<a href="{p["url"]}" onclick="try{{ym(114224190,\'reachGoal\',\'promo_card\')}}catch(e){{}}" style="display:flex;flex-direction:column;gap:6px;padding:20px 22px;border-radius:22px;background:rgba(255,255,255,.75);border:1px solid #E4DDF5;box-shadow:0 14px 34px rgba(91,68,189,.12);text-decoration:none;color:#2A2340">'
                    f'<b style="font-family:Oswald,\'Oswald Fallback\',sans-serif;font-size:20px;font-weight:500;text-transform:uppercase;line-height:1.15">{p["name"]}</b>'
                    f'<span style="font-size:14px;color:#5E5675;line-height:1.45">{p["short"]}</span>'
-                   f'<span style="margin-top:auto;padding-top:8px;font-weight:700;color:#5B44BD">{p["price"]} &rarr;</span></a>')
+                   f'<span style="margin-top:auto;padding-top:8px;font-weight:700;color:#5B44BD">{p["price"]}</span></a>')
     out.append('</div></section><!--/pc-->')
     return ''.join(out)
 

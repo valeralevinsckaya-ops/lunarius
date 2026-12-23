@@ -114,7 +114,7 @@ FOOT = '''<footer><span>© 2026 Lunarius.ru · <a href="mailto:info@lunarius.ru"
 '''
 
 def card(a, i):
-    return f'<a class="cardl glass" href="/blog/{a["slug"]}"><img src="/img/{IMAGES[i % 12]}.webp" alt="" loading="lazy"><div><span class="tag" style="margin:0;align-self:flex-start">{TAGS.get(a["slug"], "Статья")}</span><h3>{a["h1"]}</h3><p>{html.escape(a["lead"])}</p><span class="more">Читать статью →</span></div></a>'
+    return f'<a class="cardl glass" href="/blog/{a["slug"]}"><img src="/img/{IMAGES[i % 12]}.webp" alt="" loading="lazy"><div><span class="tag" style="margin:0;align-self:flex-start">{TAGS.get(a["slug"], "Статья")}</span><h3>{a["h1"]}</h3><p>{html.escape(a["lead"])}</p><span class="more">Читать статью</span></div></a>'
 
 for i, a in enumerate(articles):
     cta_natal = a.get('cta') == 'natal'
