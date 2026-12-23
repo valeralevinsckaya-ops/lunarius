@@ -1,0 +1,138 @@
+# Перелинковка на платные продукты: баннер по теме страницы посередине текста
+# и блок «Личные разборы по вашей карте» с карточками продуктов в конце страницы.
+# Повторный запуск безопасен (маркеры <!--pp-->, <!--pc-->). Вызывается из add_meta.py после add_prognoz_cta.
+import os, re, glob
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+P = os.path.join(ROOT, 'public')
+
+PROD = {
+    'pair': {'url': '/sovmestimost-pary', 'name': 'Разбор пары', 'price': '590 ₽',
+             'short': 'Любовь, быт, конфликты и советы по двум натальным картам',
+             'title': 'Подробный разбор вашей пары по двум натальным картам',
+             'text': 'Что каждый из вас приносит в отношения, где вам легко, а где нужна работа, и конкретные советы для пары. PDF около 10 страниц через 2 минуты.',
+             'btn': 'Разбор пары за 590 ₽'},
+    'natal': {'url': '/rasshifrovka-natalnoy-karty', 'name': 'Расшифровка натальной карты', 'price': '790 ₽',
+              'short': 'Характер, любовь, деньги, призвание и советы',
+              'title': 'Полная расшифровка вашей натальной карты',
+              'text': 'Характер, любовь, деньги, призвание, дом и семья с конкретными советами по каждой сфере. Колесо карты, таблицы планет и домов. PDF около 12 страниц.',
+              'btn': 'Расшифровка за 790 ₽'},
+    'month': {'url': '/goroskop-na-mesyac', 'name': 'Гороскоп на месяц', 'price': '290 ₽',
+              'short': 'Календарь удачных дней и прогноз по неделям',
+              'title': 'Личный гороскоп на месяц по вашей натальной карте',
+              'text': 'Не по знаку, а по дате, времени и городу рождения: календарь удачных и сложных дней, прогноз по неделям, лучшие дни для любви, работы и денег.',
+              'btn': 'Гороскоп за 290 ₽'},
+    'date': {'url': '/podbor-daty', 'name': 'Подбор удачной даты', 'price': '490 ₽',
+             'short': 'Свадьба, переезд, договор, экзамен: 5 лучших дат',
+             'title': 'Подберем удачную дату для важного дела',
+             'text': 'Свадьба, свидание, переезд, договор, собеседование или экзамен: 5 лучших дат по вашей натальной карте на 1, 3 или 6 месяцев.',
+             'btn': 'Подобрать дату за 490 ₽'},
+    'prognoz': {'url': '/prognoz-2027', 'name': 'Прогноз на 2027 год', 'price': '490 ₽',
+                'short': 'Лучшие месяцы для любви, работы и денег'},
+}
+ORDER = ['natal', 'pair', 'month', 'date', 'prognoz']
+
+# заголовок баннера под тему раздела
+LEAD = {
+    'luna': 'Где стоит ваша Луна и что она говорит о ваших чувствах, любви и доме?',
+    'venera': 'Как ваша Венера влияет на любовь, деньги и выбор партнера?',
+    'mars': 'Как ваш Марс проявляется в работе, спорах и страсти?',
+    'merkuriy': 'Как ваш Меркурий помогает в учебе, работе и общении?',
+    'saturn': 'Где ваш Сатурн и в чем вы со временем станете мастером?',
+    'ascendant': 'Асцендент только часть картины. Узнайте всю свою карту',
+    'doma': 'Какие сферы жизни главные в вашей карте?',
+    'elements': 'Какая стихия ведет вашу карту и что она вам дает?',
+    'natal': 'Хотите не таблицу, а понятный разбор с советами?',
+}
+
+def page_product(rel):
+    """Какой продукт рекомендовать на странице (rel: путь от public)."""
+    d = rel.split('/')[0] if '/' in rel else ''
+    name = os.path.basename(rel)
+    if d == 'compat':
+        return 'pair'
+    if d == 'signs':
+        return 'month'
+    if d in ('ascendant', 'luna', 'venera', 'mars', 'merkuriy', 'saturn', 'doma', 'elements'):
+        return 'natal'
+    if d == 'blog':
+        if name == 'index.html':
+            return None
+        if re.search(r'sinastri|sovmestimost|venera|lilit|luna-v|solnce', name):
+            return 'pair'
+        return 'natal'
+    if rel == 'natal.html':
+        return 'natal'
+    if rel == 'kalendar-strizhek.html':
+        return 'date'
+    return None
+
+def banner(key, rel):
+    p = PROD[key]
+    d = rel.split('/')[0] if '/' in rel else rel.replace('.html', '')
+    title = LEAD.get(d, p['title']) if key == 'natal' else p['title']
+    return ('<!--pp--><div style="margin:28px 0;padding:26px 30px;border-radius:24px;background:linear-gradient(135deg,#6E56CF,#9A6BF0 60%,#F2768A);color:#fff;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">'
+            f'<div style="flex:1 1 320px"><b style="display:block;font-family:Oswald,\'Oswald Fallback\',sans-serif;font-size:24px;font-weight:500;text-transform:uppercase;line-height:1.15;margin-bottom:8px">{title}</b>'
+            f'<span style="font-size:15px;line-height:1.55">{p["text"]}</span></div>'
+            f'<a href="{p["url"]}" onclick="try{{ym(114224190,\'reachGoal\',\'promo_banner\')}}catch(e){{}}" style="display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:999px;background:#2A2340;color:#FBF8F3;text-decoration:none;font-weight:700;white-space:nowrap">{p["btn"]}</a></div><!--/pp-->')
+
+def cards(skip):
+    items = [k for k in ORDER if k != skip][:4]
+    out = ['<!--pc--><section style="margin:40px 0 0"><h2 style="margin:0 0 16px">Личные разборы <span style="color:#6E56CF">по вашей карте</span></h2>'
+           '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">']
+    for k in items:
+        p = PROD[k]
+        out.append(f'<a href="{p["url"]}" onclick="try{{ym(114224190,\'reachGoal\',\'promo_card\')}}catch(e){{}}" style="display:flex;flex-direction:column;gap:6px;padding:20px 22px;border-radius:22px;background:rgba(255,255,255,.75);border:1px solid #E4DDF5;box-shadow:0 14px 34px rgba(91,68,189,.12);text-decoration:none;color:#2A2340">'
+                   f'<b style="font-family:Oswald,\'Oswald Fallback\',sans-serif;font-size:20px;font-weight:500;text-transform:uppercase;line-height:1.15">{p["name"]}</b>'
+                   f'<span style="font-size:14px;color:#5E5675;line-height:1.45">{p["short"]}</span>'
+                   f'<span style="margin-top:auto;padding-top:8px;font-weight:700;color:#5B44BD">{p["price"]} &rarr;</span></a>')
+    out.append('</div></section><!--/pc-->')
+    return ''.join(out)
+
+def insert_banner(s, html, rel=''):
+    """Баннер посередине: перед средним заголовком h2 в main, иначе перед первым блоком .cta, иначе в конце main.
+    В календаре стрижек заголовки месяцев внутри сетки, поэтому баннер ставим сразу после сетки (перед первым h2 вне нее)."""
+    main = s.find('<main')
+    if rel == 'kalendar-strizhek.html':
+        m = re.search(r'<h2(?![^>]*hc-t)[\s>]', s[main:])
+        if m:
+            i = main + m.start()
+            return s[:i] + html + s[i:]
+    hs = [m.start() for m in re.finditer(r'<h2[\s>]', s[main:])] if main >= 0 else []
+    if len(hs) >= 3:
+        i = main + hs[len(hs) // 2]
+        return s[:i] + html + s[i:]
+    m = re.search(r'<div class="cta"', s)
+    if m:
+        return s[:m.start()] + html + s[m.start():]
+    i = s.rfind('</main>')
+    return s[:i] + html + s[i:] if i >= 0 else s
+
+def run():
+    files = []
+    for d in ['blog', 'compat', 'signs', 'ascendant', 'luna', 'venera', 'mars', 'merkuriy', 'saturn', 'doma', 'elements']:
+        files += glob.glob(os.path.join(P, d, '*.html'))
+    files += [os.path.join(P, f) for f in ['natal.html', 'kalendar-strizhek.html', 'index.html']]
+    n = 0
+    for f in files:
+        if not os.path.exists(f):
+            continue
+        rel = os.path.relpath(f, P).replace(os.sep, '/')
+        s = open(f, encoding='utf-8').read()
+        s0 = s
+        s = re.sub(r'<!--pp-->.*?<!--/pp-->', '', s, flags=re.S)
+        s = re.sub(r'<!--pc-->.*?<!--/pc-->', '', s, flags=re.S)
+        key = page_product(rel)
+        if key:
+            s = insert_banner(s, banner(key, rel), rel)
+        i = s.rfind('</main>')
+        if i >= 0:
+            s = s[:i] + cards(key) + s[i:]
+        for w in ['очень', 'самый', 'особенно', 'именно', 'одна из', 'настоящий', 'идеальный', 'сейчас', 'обычно', 'ё', '—']:
+            assert w not in (re.sub(r'<[^>]+>', ' ', ''.join(re.findall(r'<!--p[pc]-->.*?<!--/p[pc]-->', s, re.S))).lower()), (rel, w)
+        if s != s0:
+            open(f, 'w', encoding='utf-8').write(s)
+            n += 1
+    return n
+
+if __name__ == '__main__':
+    print('product links:', run())
