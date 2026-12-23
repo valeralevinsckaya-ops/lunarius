@@ -14,7 +14,21 @@ EXTRA_CSS = (
     '.plans{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 6px}.plans label{margin:0;display:block;padding:14px 14px 12px;border:1.5px solid rgba(110,86,207,.25);border-radius:16px;background:#fff;cursor:pointer;font-weight:400;color:#2A2340}'
     '.plans input{accent-color:#6E56CF;margin:0 6px 0 0}.plans b{font-family:Oswald,sans-serif;font-size:26px;color:#5B44BD;display:block;margin:4px 0 2px}.plans small{font-size:12.5px;color:#6B6380}'
     '.plans label:has(input:checked){border-color:#6E56CF;box-shadow:0 0 0 2px rgba(110,86,207,.2)}'
-    '.others{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:8px 0 0}.others a{display:block;padding:20px 22px;text-decoration:none;color:inherit}.others b{display:block;font-size:17px;margin:0 0 4px}.others span{font-size:14px;color:#5E5675}'
+    '.others{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:8px 0 0}'
+    '.others a{position:relative;display:flex;gap:22px;align-items:stretch;padding:0;overflow:hidden;text-decoration:none;color:inherit;border-radius:28px;transition:transform .2s,box-shadow .2s}'
+    '.others a:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(110,86,207,.18)}'
+    '.others .ov{flex:0 0 150px;display:flex;align-items:center;justify-content:center;background:linear-gradient(150deg,#6E56CF,#9A6BF0 60%,#F2768A);padding:18px 0}'
+    '.others .ov img{width:92px;height:auto;border-radius:6px;box-shadow:0 10px 24px rgba(30,20,60,.35);transform:rotate(-5deg);transition:transform .25s}'
+    '.others a:hover .ov img{transform:rotate(0) scale(1.05)}'
+    '.others .ot{flex:1;min-width:0;display:flex;flex-direction:column;padding:22px 24px 22px 0}'
+    '.others .tg{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6E56CF;margin:0 0 8px}'
+    '.others b{display:block;font-family:Oswald,"Oswald Fallback",sans-serif;font-weight:500;font-size:22px;line-height:1.15;text-transform:uppercase;margin:0 0 8px;color:#2A2340}'
+    '.others span{font-size:15px;line-height:1.5;color:#5E5675;margin:0 0 16px}'
+    '.others .op{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}'
+    '.others .pr{font-size:20px;font-weight:800;color:#2A2340}'
+    '.others .go{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border-radius:999px;background:#2A2340;color:#fff;font-size:14px;font-weight:700}'
+    '.others a:hover .go{background:#6E56CF}'
+    '@media (max-width:640px){.others .ov{flex-basis:108px}.others .ov img{width:70px}.others .ot{padding:18px 18px 18px 0}.others b{font-size:19px}}'
     '.pz{align-items:stretch}.pz .inc{display:flex;flex-direction:column}.pz .inc .price{margin-top:auto;padding-top:10px}'
     '.pv{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:6px 0 8px}.pv img{display:block;width:100%;height:auto;aspect-ratio:595/842;border-radius:12px;box-shadow:0 12px 30px rgba(62,44,143,.16);background:#fff}'
     '.pvc{font-size:13px;color:#6B6380;margin:0 0 16px}'
@@ -116,11 +130,11 @@ JS = '''<script>
 </script>'''
 
 OTHERS = {
-    'sovmestimost-pary': ('Совместимость пары, 590 ₽', 'Разбор отношений по двум натальным картам'),
-    'rasshifrovka-natalnoy-karty': ('Расшифровка натальной карты, 790 ₽', 'Характер, любовь, деньги и призвание'),
-    'podbor-daty': ('Подбор удачной даты, 490 ₽', 'Свадьба, переезд, договор или запуск'),
-    'goroskop-na-mesyac': ('Гороскоп на месяц, 290 ₽', 'Календарь удачных дней и прогноз по неделям'),
-    'prognoz-2027': ('Прогноз на 2027 год, 490 ₽', 'Лучшие месяцы для любви, работы и денег'),
+    'sovmestimost-pary': ('Совместимость пары', 'Разбор отношений по двум натальным картам: где легко, где нужна работа', '590 ₽', 'PDF · 10 страниц', '/img/produkty/sovmestimost-pary-1.webp'),
+    'rasshifrovka-natalnoy-karty': ('Расшифровка натальной карты', 'Характер, любовь, деньги и призвание с советами по каждой сфере', '790 ₽', 'PDF · 12 страниц', '/img/produkty/rasshifrovka-natalnoy-karty-1.webp'),
+    'podbor-daty': ('Подбор удачной даты', 'Свадьба, переезд, договор или запуск: 5 лучших дат по вашей карте', '490 ₽', '11 событий', '/img/produkty/podbor-daty-1.webp'),
+    'goroskop-na-mesyac': ('Гороскоп на месяц', 'Календарь удачных дней и прогноз по неделям на выбранный месяц', '290 ₽', 'PDF · 4 страницы', '/img/produkty/goroskop-na-mesyac-1.webp'),
+    'prognoz-2027': ('Прогноз на 2027 год', 'Лучшие месяцы для любви, работы и денег на весь год', '490 ₽', 'PDF + январь в подарок', '/prognoz-2027/primer-1.webp'),
 }
 
 # страницы, открытые на сайте; остальные не собираются, пока Robokassa/владелица не разрешит
@@ -132,7 +146,9 @@ EXTRA_BLOCK = {'podbor-daty': '<div class="evs"><b>Для каких событ�
 
 
 def build(slug, crumb, h1, h1em, lead, chips, price_line, benefits, form_inner, btn, trust, faq, how, title, desc, cfg, cta_text):
-    others = ''.join(f'<a class="glass" href="/{s}"><b>{t}</b><span>{d}</span></a>' for s, (t, d) in OTHERS.items() if s != slug and s in LIVE)
+    others = ''.join(f'<a class="glass" href="/{s}"><div class="ov"><img src="{im}" alt="" width="92" height="130" loading="lazy"></div>'
+                     f'<div class="ot"><p class="tg">{tg}</p><b>{t}</b><span>{d}</span><div class="op"><em class="pr" style="font-style:normal">{pr}</em><i class="go" style="font-style:normal">Подробнее</i></div></div></a>'
+                     for s, (t, d, pr, tg, im) in OTHERS.items() if s != slug and (s in LIVE or s == 'prognoz-2027'))
     form = (f'<form class="of glass" id="of" novalidate><h2 id="order">Заказать</h2>{form_inner}'
             f'<label for="em">Почта для PDF</label><input type="email" id="em" autocomplete="email" placeholder="name@example.ru">'
             f'{CONSENTS}<button type="submit" id="go">{btn}</button><p class="err" id="err" role="alert"></p>'
