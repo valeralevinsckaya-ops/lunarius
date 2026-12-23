@@ -57,6 +57,13 @@
     return '<div class="sb"><span class="sb-mid"></span><span class="sb-fill" style="left:' + left + '%;width:' + w + '%;background:' + color(v) + '"></span></div>';
   }
 
+  // переход к платному разбору пары: подробное описание связей теперь только в PDF
+  function upsell() {
+    return '<div class="r-up" style="margin:20px 0 8px;padding:24px 28px;border-radius:24px;background:linear-gradient(135deg,#6E56CF,#9A6BF0 60%,#F2768A);color:#fff;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">' +
+      '<div style="max-width:640px"><b style="display:block;font-family:Oswald,sans-serif;font-size:24px;font-weight:500;text-transform:uppercase;line-height:1.15">Что значит каждая связь для вашей пары</b>' +
+      '<span style="display:block;margin-top:6px;font-size:15px;line-height:1.5">В PDF-разборе: что каждый из вас приносит в пару, как вы это ощущаете, советы по каждой связи, разделы о любви, быте и конфликтах. Около 10 страниц.</span></div>' +
+      '<a href="/sovmestimost-pary" id="r-up-btn" style="display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:999px;background:#2A2340;color:#FBF8F3;text-decoration:none;font-weight:700;white-space:nowrap">Подробный разбор за 590 ₽</a></div>';
+  }
   function render(r) {
     setGauge(r.trend.score, r.trend.zone);
     var p = r.partners;
@@ -79,14 +86,14 @@
         return '<div class="r-sphere"><div class="r-sphere-top" style="font-size:18px"><span>' + esc(c.title) + '</span></div><p class="r-cmp">У вас <b style="color:' + col + '">' + esc(c.a) + '</b>, у партнера <b style="color:' + col + '">' + esc(c.b) + '</b></p><p>' + esc(c.text) + '</p></div>';
       }).join('') + '</div>' : '') +
       '<h3 class="r-sub">По сферам</h3><div class="r-spheres">' + r.spheres.map(function (s) {
-        var rel = (s.related || []).map(function (x) { return '<button type="button" class="r-chip ' + (x.nature === 'harmony' ? 'is-h' : 'is-t') + '" data-asp="' + esc(x.title) + '" title="Читать описание связи">' + esc(x.title) + '</button>'; }).join('');
+        var rel = (s.related || []).map(function (x) { return '<button type="button" class="r-chip ' + (x.nature === 'harmony' ? 'is-h' : 'is-t') + '" data-asp="' + esc(x.title) + '" title="Показать связь">' + esc(x.title) + '</button>'; }).join('');
         return '<div class="r-sphere"><div class="r-sphere-top"><span>' + esc(s.title) + '</span><b style="color:' + color(s.value) + '">' + fmt(s.value) + '</b></div>' + bar(s.value) + '<p>' + esc(s.text) + '</p>' + (rel ? '<div class="r-chips">' + rel + '</div>' : '') + '</div>';
       }).join('') + '</div>' +
       '<h3 class="r-sub">Главные связи между картами</h3><div class="r-aspects">' + r.aspects.map(function (a) {
-        return '<div class="r-aspect ' + (a.nature === 'harmony' ? 'is-h' : 'is-t') + '" data-asp="' + esc(a.title) + '"><strong>' + esc(a.title) + '<span class="r-orb">орбис ' + a.orb.toFixed(1) + '°</span></strong><p class="r-lead">' + esc(a.text) + '</p>' + (a.details || []).map(function (d) { return '<p>' + esc(d) + '</p>'; }).join('') + '</div>';
-      }).join('') + '</div>' +
+        return '<div class="r-aspect ' + (a.nature === 'harmony' ? 'is-h' : 'is-t') + '" data-asp="' + esc(a.title) + '"><strong>' + esc(a.title) + '<span class="r-orb">орбис ' + a.orb.toFixed(1) + '°</span></strong><p class="r-lead">' + esc(a.text) + '</p></div>';
+      }).join('') + '</div>' + upsell() +
       (r.moreAspects && r.moreAspects.length ? '<details class="r-more"><summary>Остальные связи: еще ' + r.moreAspects.length + '</summary><div class="r-aspects">' + r.moreAspects.map(function (a) {
-        return '<div class="r-aspect ' + (a.nature === 'harmony' ? 'is-h' : 'is-t') + '" data-asp="' + esc(a.title) + '"><strong>' + esc(a.title) + '<span class="r-orb">орбис ' + a.orb.toFixed(1) + '°</span></strong><p class="r-lead">' + esc(a.text) + '</p><details class="r-det"><summary>Подробнее</summary>' + (a.details || []).map(function (d) { return '<p>' + esc(d) + '</p>'; }).join('') + '</details></div>';
+        return '<div class="r-aspect ' + (a.nature === 'harmony' ? 'is-h' : 'is-t') + '" data-asp="' + esc(a.title) + '"><strong>' + esc(a.title) + '<span class="r-orb">орбис ' + a.orb.toFixed(1) + '°</span></strong><p class="r-lead">' + esc(a.text) + '</p></div>';
       }).join('') + '</div></details>' : '') +
       (r.overlays && r.overlays.length ? '<h3 class="r-sub">Планеты в домах друг друга</h3><div class="r-aspects">' + r.overlays.map(function (o) {
         return '<div class="r-card"><span class="r-who">' + esc(o.title) + '</span>' + o.items.map(function (i) { return '<p class="r-text"><b>' + esc(i.planet) + ' в ' + i.house + ' доме.</b> ' + esc(i.text) + '</p>'; }).join('') + '</div>';
@@ -96,6 +103,7 @@
     box.innerHTML = html; box.hidden = false;
     box.scrollIntoView({ behavior: 'smooth', block: 'start' });
     setupShare(r);
+    var ub = $('r-up-btn'); if (ub) ub.addEventListener('click', function () { try { ym(114224190, 'reachGoal', 'pair_upsell'); } catch (e) {} });
     box.querySelectorAll('.r-chip[data-asp]').forEach(function (ch) {
       ch.addEventListener('click', function () {
         var key = ch.getAttribute('data-asp'), card = null;
