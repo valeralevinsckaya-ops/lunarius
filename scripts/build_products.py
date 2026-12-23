@@ -79,6 +79,7 @@ JS = '''<script>
     try {
       body.person = person(CFG.people[0], CFG.people.length > 1 ? 'Ваши данные: ' : '');
       if (CFG.people.length > 1) body.person2 = person(CFG.people[1], 'Партнер: ');
+      if (CFG.names) { if (!body.person.name) throw new Error('Укажите ваше имя: оно будет в отчете'); if (!body.person2.name) throw new Error('Укажите имя партнера: оно будет в отчете'); }
       if ($('ev')) { body.ev = $('ev').value; if (!body.ev) throw new Error('Выберите событие'); body.from = $('from').value; if (!body.from) throw new Error('Укажите, с какой даты подбирать'); }
       body.email = $('em').value.trim();
       if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(body.email)) throw new Error('Проверьте адрес почты');
@@ -102,9 +103,12 @@ OTHERS = {
     'prognoz-2027': ('Прогноз на 2027 год, 490 ₽', 'Лучшие месяцы для любви, работы и денег'),
 }
 
+# страницы, открытые на сайте; остальные не собираются, пока Robokassa/владелица не разрешит
+LIVE = {'sovmestimost-pary', 'prognoz-2027'}
+
 
 def build(slug, crumb, h1, h1em, lead, chips, price_line, benefits, form_inner, btn, trust, faq, how, title, desc, cfg, cta_text):
-    others = ''.join(f'<a class="glass" href="/{s}"><b>{t}</b><span>{d}</span></a>' for s, (t, d) in OTHERS.items() if s != slug)
+    others = ''.join(f'<a class="glass" href="/{s}"><b>{t}</b><span>{d}</span></a>' for s, (t, d) in OTHERS.items() if s != slug and s in LIVE)
     form = (f'<form class="of glass" id="of" novalidate><h2 id="order">Заказать</h2>{form_inner}'
             f'<label for="em">Почта для PDF</label><input type="email" id="em" autocomplete="email" placeholder="name@example.ru">'
             f'{CONSENTS}<button type="submit" id="go">{btn}</button><p class="err" id="err" role="alert"></p>'
@@ -133,6 +137,8 @@ def build(slug, crumb, h1, h1em, lead, chips, price_line, benefits, form_inner, 
     body = body.replace('</main>', f'</main><script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>', 1)
     for w in ['очень', 'самый', 'особенно', 'именно', 'одна из', 'настоящий', 'идеальный', 'сейчас', 'обычно', 'ё', '—']:
         assert w not in re.sub('<[^>]+>', ' ', body).lower(), (slug, w)
+    if slug not in LIVE:
+        return
     page(f'{slug}.html', title, desc, '/' + slug, body, CSS + EXTRA_CSS)
 
 
@@ -144,8 +150,8 @@ NOTIME = ('Что делать, если неизвестно время рож�
 # 1. Совместимость пары
 build('sovmestimost-pary', 'Совместимость пары', 'Совместимость пары', 'по натальным картам',
       'Подробный разбор ваших отношений по датам рождения обоих партнеров: что вас притягивает, где будут споры и как их решать. Расчет по двум натальным картам, а не по знакам зодиака.',
-      ['PDF через 2 минуты', 'около 12 страниц', 'Можно подарить'],
-      '<b>590 ₽</b><span>PDF, около 12 страниц, сразу после оплаты</span>',
+      ['PDF через 2 минуты', 'около 10 страниц', 'Можно подарить'],
+      '<b>590 ₽</b><span>PDF, около 10 страниц, сразу после оплаты</span>',
       ['<b>Итог по спидометру совместимости</b> для каждого из вас и общая тенденция пары',
        '<b>Любовь и притяжение:</b> что вас тянет друг к другу и как сохранить искру',
        '<b>Быт и совместная жизнь:</b> деньги, планы, отдых и общие ценности',
@@ -155,7 +161,7 @@ build('sovmestimost-pary', 'Совместимость пары', 'Совмес�
        '<b>Главные связи между картами</b> с подробным описанием каждой',
        '<b>Планеты партнера в ваших домах</b> и ваши в его (если известно время рождения)',
        '<b>Советы паре</b> по вашим картам'],
-      person_fields('a', 'Вы') + person_fields('b', 'Партнер', 'Имя партнера <span style="font-weight:400">(можно не указывать)</span>'),
+      person_fields('a', 'Вы', 'Ваше имя <span style="font-weight:400">(будет в отчете)</span>') + person_fields('b', 'Партнер', 'Имя партнера <span style="font-weight:400">(будет в отчете)</span>'),
       'Оплатить 590 ₽', TRUST,
       [('Чем платный разбор отличается от бесплатного спидометра?', 'Спидометр на главной показывает оценку и главные связи. В PDF подробный текстовый разбор пары по разделам: любовь, быт, конфликты и советы, плюс все связи между картами, сферы отношений и планеты в домах. Файл удобно сохранить и перечитать.'),
        ('Нужно ли согласие партнера?', 'Указывая данные рождения другого человека, вы подтверждаете, что он согласен на их обработку. Можно оформить разбор вместе или в подарок паре.'),
@@ -164,7 +170,7 @@ build('sovmestimost-pary', 'Совместимость пары', 'Совмес�
        ('Разбор', 'По расчетам собирается понятный текст: что поддерживает пару и где нужна работа.'), ('PDF', 'Файл можно скачать сразу после оплаты, копия придет на почту.')],
       'Совместимость пары по натальным картам: подробный разбор в PDF | Lunarius',
       'Подробная совместимость пары по датам рождения: любовь, быт, конфликты и советы по двум натальным картам. PDF через 2 минуты, 590 рублей.',
-      {'product': 'pair', 'people': ['a', 'b'], 'goal': 'pair'}, 'Получить разбор за 590 ₽')
+      {'product': 'pair', 'names': True, 'people': ['a', 'b'], 'goal': 'pair'}, 'Получить разбор за 590 ₽')
 
 # 2. Расшифровка натальной карты
 build('rasshifrovka-natalnoy-karty', 'Расшифровка натальной карты', 'Полная расшифровка', 'натальной карты',
@@ -237,7 +243,7 @@ build('goroskop-na-mesyac', 'Гороскоп на месяц', 'Личный г
       'Личный гороскоп на месяц по натальной карте: подписка | Lunarius',
       'Личный гороскоп на каждый месяц по дате рождения: календарь удачных дней, прогноз по неделям, лучшие дни для любви, работы и денег. 290 рублей в месяц.',
       {'product': 'sub', 'people': ['a'], 'goal': 'month'}, 'Оформить за 290 ₽')
-if not SUB_OPEN:
+if not SUB_OPEN and 'goroskop-na-mesyac' in LIVE:
     f = os.path.join(ROOT, 'public', 'goroskop-na-mesyac.html')
     h = open(f, encoding='utf-8').read().replace('<button type="submit" id="go">Скоро</button>', '<button type="submit" id="go" disabled>Скоро</button>')
     open(f, 'w', encoding='utf-8').write(h)

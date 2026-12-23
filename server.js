@@ -94,6 +94,9 @@ app.post('/api/order', async (req, res) => {
   const product = String(b.product || 'prognoz');
   const extra = {};
   if (product !== 'prognoz' && !orders.PRODUCTS[product]) return res.status(400).json({ error: 'Неизвестный продукт' });
+  // открытые для продажи продукты; остальные включаются переменной LIVE_PRODUCTS (через запятую)
+  const live = (process.env.LIVE_PRODUCTS || 'pair').split(',').map((x) => x.trim());
+  if (product !== 'prognoz' && !live.includes(product)) return res.status(400).json({ error: 'Этот продукт пока недоступен' });
   if (product === 'pair') {
     try { readPerson(b.person2); } catch (e) { return res.status(400).json({ error: 'Партнер: ' + e.message }); }
     extra.person2 = { name: String(b.person2.name || '').slice(0, 40), date: b.person2.date, time: b.person2.time || null };

@@ -374,12 +374,38 @@ OFERTA = [
         f'{SELLER}<br>Плательщик налога на профессиональный доход, ИНН {INN}<br>Электронная почта: <a href="mailto:info@lunarius.ru">info@lunarius.ru</a><br>Сайт: <a href="https://lunarius.ru">lunarius.ru</a>',
     ]),
 ]
+# Пока Robokassa не подтвердила подписку, в оферте только открытые услуги: прогноз и совместимость пары
+OFFER_FULL = False
+OFFER_LEAD = 'прогноз на 2027 год, совместимость пары, расшифровка натальной карты, подбор удачных дат, гороскоп на месяц'
+if not OFFER_FULL:
+    import re as _re
+    OFFER_LEAD = 'прогноз на 2027 год и совместимость пары'
+    _o = []
+    for h, ps in OFERTA:
+        if 'podpiska' in h:
+            continue
+        m = _re.match(r'(\d+)\. ', h)
+        n = int(m.group(1)) if m else 0
+        nn = n - 1 if n > 5 else n
+        h = _re.sub(r'^\d+\.', f'{nn}.', h) if m else h
+        out = []
+        for t in ps:
+            if n > 5:
+                t = _re.sub(r'^(\d+)\.', f'{nn}.', t)
+            t = t.replace(' (для подписки: с момента очередного списания)', '').replace(' При отказе от гороскопа на 12 месяцев возвращается стоимость еще не отправленных месяцев из расчета 1 990 рублей за 12 месяцев.', '').replace(' Подписка оплачивается банковской картой.', '')
+            if t.startswith('2.2.'):
+                t = t.split('; (в)')[0] + '.'
+            if t.startswith('3.1.'):
+                t = t.split('; расшифровка')[0] + '. НДС не облагается в связи с применением Исполнителем налога на профессиональный доход.'
+            out.append(t)
+        _o.append((h, out))
+    OFERTA = _o
 oferta_body = (
     '<main>\n<p class="crumbs"><a href="/">Главная</a> · Оферта</p>'
     '<h1 class="list">Публичная <em style="font-style:normal;color:#6E56CF">оферта</em></h1>'
-    '<p class="lead">Договор оказания услуг Lunarius: прогноз на 2027 год, совместимость пары, расшифровка натальной карты, подбор удачных дат, гороскоп на месяц. Редакция от 23.12.2026.</p>'
+    f'<p class="lead">Договор оказания услуг Lunarius: {OFFER_LEAD}. Редакция от 23.12.2026.</p>'
     '<div class="doc glass">' + ''.join(f'<h2>{h}</h2>' + ''.join(f'<p>{p}</p>' for p in ps) for h, ps in OFERTA) + '</div>'
     '</main>'
 )
-page('oferta.html', 'Публичная оферта | Lunarius', 'Публичная оферта Lunarius: прогноз на 2027 год, совместимость пары, расшифровка натальной карты, подбор дат, гороскоп на месяц. Стоимость, подписка, возврат, сведения об исполнителе.', '/oferta', oferta_body, CSS)
+page('oferta.html', 'Публичная оферта | Lunarius', f'Публичная оферта Lunarius: {OFFER_LEAD}. Стоимость, порядок оплаты, возврат, сведения об исполнителе.', '/oferta', oferta_body, CSS)
 print('prognoz ok')
