@@ -88,6 +88,42 @@ def cards(skip):
     out.append('</div></section><!--/pc-->')
     return ''.join(out)
 
+from html.parser import HTMLParser as _HP
+
+VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
+
+def free_h2(s, start):
+    """Позиции h2 внутри main, которые не лежат в ссылке, карточке, сетке или flex-ряду.
+    На страницах-разделах заголовки стоят внутри карточек: туда баннер ставить нельзя."""
+    lines = [0]
+    for ln in s.splitlines(keepends=True):
+        lines.append(lines[-1] + len(ln))
+    out = []
+
+    class P(_HP):
+        def __init__(self):
+            super().__init__(convert_charrefs=False)
+            self.st = []
+        def handle_starttag(self, tag, attrs):
+            if tag in VOID:
+                return
+            a = dict(attrs)
+            if tag == 'h2':
+                ln, col = self.getpos()
+                pos = lines[ln - 1] + col
+                bad = any(t == 'a' or 'grid' in c or 'card' in c or 'flex' in st or 'grid' in st for t, c, st in self.st)
+                if pos >= start and not bad and any(t == 'main' for t, _, _ in self.st):
+                    out.append(pos)
+            self.st.append((tag, a.get('class') or '', (a.get('style') or '').replace(' ', '')))
+        def handle_endtag(self, tag):
+            for k in range(len(self.st) - 1, -1, -1):
+                if self.st[k][0] == tag:
+                    del self.st[k:]
+                    break
+
+    P().feed(s)
+    return out
+
 def insert_banner(s, html, rel=''):
     """Баннер посередине: перед средним заголовком h2 в main, иначе перед первым блоком .cta, иначе в конце main.
     В календаре стрижек заголовки месяцев внутри сетки, поэтому баннер ставим сразу после сетки (перед первым h2 вне нее)."""
@@ -97,9 +133,12 @@ def insert_banner(s, html, rel=''):
         if m:
             i = main + m.start()
             return s[:i] + html + s[i:]
-    hs = [m.start() for m in re.finditer(r'<h2[\s>]', s[main:])] if main >= 0 else []
+    hs = free_h2(s, main) if main >= 0 else []
     if len(hs) >= 3:
-        i = main + hs[len(hs) // 2]
+        i = hs[len(hs) // 2]
+        return s[:i] + html + s[i:]
+    if hs:
+        i = hs[-1]
         return s[:i] + html + s[i:]
     m = re.search(r'<div class="cta"', s)
     if m:

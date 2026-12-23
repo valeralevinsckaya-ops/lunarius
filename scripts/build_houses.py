@@ -17,7 +17,7 @@ tpl = re.sub(r'<!--meta:start-->.*?<!--meta:end-->\n?', '', tpl, flags=re.S)
 tpl = re.sub(r'<script type="application/ld\+json">.*?</script>\n?', '', tpl, flags=re.S)
 HEAD, rest = tpl.split('</header>', 1)
 FOOT = rest[rest.index('<footer'):]
-CSS = ('<style>.tb{padding:20px 24px;overflow-x:auto}.tb table{border-collapse:collapse;width:100%;font-size:15.5px}'
+CSS = ('<style>@media (max-width:640px){.grid:has(>.ecard){grid-template-columns:minmax(0,1fr)}}.tb{padding:20px 24px;overflow-x:auto}.tb table{border-collapse:collapse;width:100%;font-size:15.5px}'
        '.tb td,.tb th{padding:8px 12px;border-bottom:1px solid rgba(110,86,207,.12);text-align:left;vertical-align:top}'
        '.tb td:first-child{white-space:nowrap;font-weight:700;color:#5B44BD}.hn{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0}'
        '.hn a{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;background:rgba(255,255,255,.7);border:1.5px solid rgba(255,255,255,.9);text-decoration:none;color:#2A2340;font-weight:600;font-size:14px}'

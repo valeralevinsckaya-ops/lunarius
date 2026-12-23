@@ -233,6 +233,13 @@ app.get('/api/admin/sample', async (req, res) => {
 });
 
 app.get('/api/indexnow-status', (req, res) => res.json(lastIndexNow || { status: 'еще не отправлялось' }));
+// Адрес с .html (/natal.html, /blog/x.html, /index.html) 301 на чистый адрес. Файлы подтверждения (yandex_, google, zen_) не трогаем.
+app.use((req, res, next) => {
+  if ((req.method !== 'GET' && req.method !== 'HEAD') || !req.path.endsWith('.html') || /^\/(yandex_|google|zen_)/.test(req.path)) return next();
+  const q = req.originalUrl.indexOf('?');
+  const clean = req.path.replace(/(\/index)?\.html$/, '') || '/';
+  res.redirect(301, clean + (q === -1 ? '' : req.originalUrl.slice(q)));
+});
 app.use(stripSlash); // до маршрутов /natal и /privacy, чтобы /natal/ тоже уходил на /natal
 app.use(require('./lib/static-gzip')(path.join(__dirname, 'public'), { maxAge: 3600 })); // сжатые HTML, JS, XML
 app.get('/natal', (req, res) => res.sendFile(path.join(__dirname, 'public', 'natal.html')));
