@@ -75,16 +75,38 @@ def banner(key, rel):
             f'<span style="font-size:15px;line-height:1.55">{p["text"]}</span></div>'
             f'<a href="{p["url"]}" onclick="try{{ym(114224190,\'reachGoal\',\'promo_banner\')}}catch(e){{}}" style="display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:999px;background:#2A2340;color:#FBF8F3;text-decoration:none;font-weight:700;white-space:nowrap">{p["btn"]}</a></div><!--/pp-->')
 
+COVER = {'pair': '/img/produkty/sovmestimost-pary-1.webp', 'natal': '/img/produkty/rasshifrovka-natalnoy-karty-1.webp',
+         'date': '/img/produkty/podbor-daty-1.webp', 'month': '/img/produkty/goroskop-na-mesyac-1.webp',
+         'prognoz': '/prognoz-2027/primer-1.webp'}
+TAG = {'pair': 'PDF · 10 страниц', 'natal': 'PDF · 12 страниц', 'date': '11 событий', 'month': 'PDF · 4 страницы',
+       'prognoz': 'PDF + январь в подарок'}
+PC_CSS = ('<style>.lnpc{margin:40px 0 0}.lnpc h2{margin:0 0 16px}'
+          '.lnpc .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}'
+          '.lnpc a{display:flex;align-items:stretch;overflow:hidden;border-radius:28px;background:rgba(255,255,255,.8);border:1px solid #E4DDF5;'
+          'box-shadow:0 14px 34px rgba(91,68,189,.12);text-decoration:none;color:#2A2340;transition:transform .2s,box-shadow .2s}'
+          '.lnpc a:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(110,86,207,.2)}'
+          '.lnpc .ov{flex:0 0 140px;display:flex;align-items:center;justify-content:center;padding:18px 0;background:linear-gradient(150deg,#6E56CF,#9A6BF0 60%,#F2768A)}'
+          '.lnpc .ov img{width:86px;height:auto;border-radius:6px;box-shadow:0 10px 24px rgba(30,20,60,.35);transform:rotate(-5deg);transition:transform .25s}'
+          '.lnpc a:hover .ov img{transform:rotate(0) scale(1.05)}'
+          '.lnpc .ot{flex:1;min-width:0;display:flex;flex-direction:column;padding:20px 22px}'
+          '.lnpc .tg{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6E56CF;margin:0 0 8px}'
+          '.lnpc b{font-family:Oswald,"Oswald Fallback",sans-serif;font-weight:500;font-size:21px;line-height:1.15;text-transform:uppercase;margin:0 0 8px}'
+          '.lnpc .ds{font-size:15px;line-height:1.5;color:#5E5675;margin:0 0 16px}'
+          '.lnpc .op{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}'
+          '.lnpc .pr{font-size:20px;font-weight:800}'
+          '.lnpc .go{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border-radius:999px;background:#2A2340;color:#fff;font-size:14px;font-weight:700}'
+          '.lnpc a:hover .go{background:#6E56CF}'
+          '@media (max-width:760px){.lnpc .g{grid-template-columns:minmax(0,1fr)}.lnpc .ov{flex-basis:104px}.lnpc .ov img{width:66px}.lnpc .ot{padding:18px}.lnpc b{font-size:19px}}</style>')
+
 def cards(skip):
     items = [k for k in ORDER if k != skip][:4]
-    out = ['<!--pc--><section style="margin:40px 0 0"><h2 style="margin:0 0 16px">Личные разборы <span style="color:#6E56CF">по вашей карте</span></h2>'
-           '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">']
+    out = ['<!--pc-->' + PC_CSS + '<section class="lnpc"><h2>Личные разборы <span style="color:#6E56CF">по вашей карте</span></h2><div class="g">']
     for k in items:
         p = PROD[k]
-        out.append(f'<a href="{p["url"]}" onclick="try{{ym(114224190,\'reachGoal\',\'promo_card\')}}catch(e){{}}" style="display:flex;flex-direction:column;gap:6px;padding:20px 22px;border-radius:22px;background:rgba(255,255,255,.75);border:1px solid #E4DDF5;box-shadow:0 14px 34px rgba(91,68,189,.12);text-decoration:none;color:#2A2340">'
-                   f'<b style="font-family:Oswald,\'Oswald Fallback\',sans-serif;font-size:20px;font-weight:500;text-transform:uppercase;line-height:1.15">{p["name"]}</b>'
-                   f'<span style="font-size:14px;color:#5E5675;line-height:1.45">{p["short"]}</span>'
-                   f'<span style="margin-top:auto;padding-top:8px;font-weight:700;color:#5B44BD">{p["price"]}</span></a>')
+        out.append(f'<a href="{p["url"]}" onclick="try{{ym(114224190,\'reachGoal\',\'promo_card\')}}catch(e){{}}">'
+                   f'<span class="ov"><img src="{COVER[k]}" alt="" width="86" height="122" loading="lazy"></span>'
+                   f'<span class="ot"><span class="tg">{TAG[k]}</span><b>{p["name"]}</b><span class="ds">{p["short"]}</span>'
+                   f'<span class="op"><span class="pr">{p["price"]}</span><span class="go">Подробнее</span></span></span></a>')
     out.append('</div></section><!--/pc-->')
     return ''.join(out)
 
