@@ -95,7 +95,7 @@ app.post('/api/order', async (req, res) => {
   const extra = {};
   if (product !== 'prognoz' && !orders.PRODUCTS[product]) return res.status(400).json({ error: 'Неизвестный продукт' });
   // открытые для продажи продукты; остальные включаются переменной LIVE_PRODUCTS (через запятую)
-  const live = (process.env.LIVE_PRODUCTS || 'pair,date,natal').split(',').map((x) => x.trim());
+  const live = (process.env.LIVE_PRODUCTS || 'pair,date,natal,month').split(',').map((x) => x.trim());
   if (product !== 'prognoz' && !live.includes(product)) return res.status(400).json({ error: 'Этот продукт пока недоступен' });
   if (product === 'pair') {
     try { readPerson(b.person2); } catch (e) { return res.status(400).json({ error: 'Партнер: ' + e.message }); }
@@ -110,6 +110,13 @@ app.post('/api/order', async (req, res) => {
     if (f.getTime() < now - 86400000 * 2 || f.getTime() > now + 86400000 * 400) return res.status(400).json({ error: 'Дата начала: от сегодня до года вперед' });
     const months = [1, 3, 6].includes(Number(b.months)) ? Number(b.months) : 3;
     extra.ev = b.ev; extra.from = b.from; extra.months = months;
+  }
+  if (product === 'month') {
+    // месяц: от текущего до 11 месяцев вперед, формат ГГГГ-ММ
+    const m = /^(\d{4})-(\d{2})$/.exec(String(b.ym || ''));
+    const now = new Date(Date.now() + 3 * 3600000), idx = (y, mo) => y * 12 + mo;
+    if (!m || idx(+m[1], +m[2] - 1) < idx(now.getUTCFullYear(), now.getUTCMonth()) || idx(+m[1], +m[2] - 1) > idx(now.getUTCFullYear(), now.getUTCMonth()) + 11) return res.status(400).json({ error: 'Выберите месяц' });
+    extra.ym = b.ym;
   }
   try {
     res.json(orders.createOrder({ product, person, cityId: Number(b.person.cityId), cityName, email, marketing: b.marketing === true, gift: b.gift === true, ...extra }));
