@@ -39,6 +39,7 @@ GROUPS = [
         ('Стихии', '/elements'),
     ]),
     ('Календари', '/kalendar-strizhek', [
+        ('Подбор удачной даты', '/podbor-daty', 'hl'),
         ('Лунный календарь стрижек', '/kalendar-strizhek'),
     ]),
 ]

@@ -18,6 +18,7 @@ EXTRA_CSS = (
     '.pz{align-items:stretch}.pz .inc{display:flex;flex-direction:column}.pz .inc .price{margin-top:auto;padding-top:10px}'
     '.pv{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:6px 0 8px}.pv img{display:block;width:100%;height:auto;aspect-ratio:595/842;border-radius:12px;box-shadow:0 12px 30px rgba(62,44,143,.16);background:#fff}'
     '.pvc{font-size:13px;color:#6B6380;margin:0 0 16px}'
+    '.evs{margin:4px 0 14px}.evs b{display:block;font-size:14px;margin:0 0 8px}.evs span{display:inline-block;padding:6px 12px;border-radius:999px;background:#F3ECFF;color:#5B44BD;font-size:13px;font-weight:600;margin:0 6px 6px 0}'
     '.per{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 8px}.per label{margin:0;display:flex;align-items:center;justify-content:center;min-height:44px;border:1.5px solid rgba(110,86,207,.25);border-radius:999px;background:#fff;cursor:pointer;font-weight:600;color:#2A2340}'
     '.per input{position:absolute;opacity:0;pointer-events:none}.per label:has(input:checked){background:#6E56CF;border-color:#6E56CF;color:#fff}'
     '@media (max-width:640px){.plans,.others{grid-template-columns:1fr}}'
@@ -116,7 +117,11 @@ OTHERS = {
 }
 
 # страницы, открытые на сайте; остальные не собираются, пока Robokassa/владелица не разрешит
-LIVE = {'sovmestimost-pary', 'prognoz-2027'}
+LIVE = {'sovmestimost-pary', 'prognoz-2027', 'podbor-daty'}
+
+# дополнительный блок под превью (по странице)
+EVENTS_LIST = ['Свадьба', 'Свидание или важный разговор', 'Переезд', 'Ремонт и новоселье', 'Подписание договора', 'Собеседование и переговоры', 'Новая работа', 'Запуск дела', 'Крупная покупка', 'Учеба и экзамены', 'Поездка или отпуск']
+EXTRA_BLOCK = {'podbor-daty': '<div class="evs"><b>Для каких событий</b>' + ''.join(f'<span>{e}</span>' for e in EVENTS_LIST) + '</div>'}
 
 
 def build(slug, crumb, h1, h1em, lead, chips, price_line, benefits, form_inner, btn, trust, faq, how, title, desc, cfg, cta_text):
@@ -134,7 +139,7 @@ def build(slug, crumb, h1, h1em, lead, chips, price_line, benefits, form_inner, 
         '<div class="pz"><div class="inc glass"><h2 style="margin:0 0 16px;font-size:28px">Что вы получите</h2><ul class="ben">'
         + ''.join(f'<li>{x}</li>' for x in benefits) +
         f'</ul><div class="pv">' + ''.join(f'<img src="/img/produkty/{slug}-{n}.webp" alt="Пример PDF, страница {n}" width="397" height="561" loading="lazy">' for n in PV[slug]) + '</div>'
-        '<p class="pvc">Пример PDF для вымышленной Анны. В вашем файле будут ваши данные и расчеты.</p>'
+        '<p class="pvc">Пример PDF для вымышленной Анны. В вашем файле будут ваши данные и расчеты.</p>' + EXTRA_BLOCK.get(slug, '') +
         f'<div class="price">{price_line}</div></div>' + form + '</div>'
         '<h2>Как это <em>работает</em></h2><div class="sec glass">'
         + ''.join(f'<div><h3>{i + 1}. {a}</h3><p>{b}</p></div>' for i, (a, b) in enumerate(how)) + '</div>'
@@ -154,7 +159,7 @@ def build(slug, crumb, h1, h1em, lead, chips, price_line, benefits, form_inner, 
     page(f'{slug}.html', title, desc, '/' + slug, body, CSS + EXTRA_CSS)
 
 
-PV = {'sovmestimost-pary': (1, 3), 'rasshifrovka-natalnoy-karty': (1, 2), 'podbor-daty': (2, 3), 'goroskop-na-mesyac': (1, 2)}
+PV = {'sovmestimost-pary': (1, 3), 'rasshifrovka-natalnoy-karty': (1, 2), 'podbor-daty': (1, 2), 'goroskop-na-mesyac': (1, 2)}
 TRUST = ['Разовая оплата, без подписок', 'PDF через 1-2 минуты на странице и копия на почту', 'Вернем деньги, если PDF не придет за сутки', 'Оплата картой или СБП через Robokassa, чек от самозанятой']
 REFUND = ('Можно ли вернуть деньги?', 'Если PDF не стал доступен в течение суток, вернем деньги полностью. Если в данных была ошибка, один раз бесплатно пересчитаем в течение 7 дней. Подробно в <a href="/oferta">оферте</a>.')
 NOTIME = ('Что делать, если неизвестно время рождения?', 'Расчет все равно будет: планеты считаются по дате. Без времени не будет Асцендента и домов гороскопа, а положение Луны будет приблизительным. Время рождения можно найти в свидетельстве о рождении.')
