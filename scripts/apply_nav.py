@@ -7,6 +7,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 CARET = '<svg class="ln-caret" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
+# пока Robokassa не подтвердила подписку, новые продукты в меню не показываем (решение владелицы 23.12)
+SHOW_PRODUCTS = False
 PRODUCTS = [
     ('Прогноз на 2027 год', '/prognoz-2027'),
     ('Гороскоп на месяц', '/goroskop-na-mesyac'),
@@ -55,14 +57,17 @@ def build_nav():
             f'<ul class="ln-sub">{"".join(sub)}</ul></li>')
     items.append('<li><a class="ln-top" href="/blog">Статьи</a></li>')
     prod = ''.join(f'<li><a href="{h}">{t}</a></li>' for t, h in PRODUCTS)
-    items.insert(0, f'<li class="ln-mob"><a class="ln-top" href="/prognoz-2027">Прогнозы</a><ul class="ln-sub">{prod}</ul></li>')
+    if SHOW_PRODUCTS:
+        items.insert(0, f'<li class="ln-mob"><a class="ln-top" href="/prognoz-2027">Прогнозы</a><ul class="ln-sub">{prod}</ul></li>')
+    cta = (f'<div class="ln-dd ln-ctd"><a class="ln-cta" href="/prognoz-2027"><span class="ln-full">Прогнозы</span><span class="ln-short">Прогнозы</span>{CARET}</a><ul class="ln-sub">{prod}</ul></div>'
+           if SHOW_PRODUCTS else '<div class="ln-ctd"><a class="ln-cta" href="/prognoz-2027"><span class="ln-full">Прогноз на 2027</span><span class="ln-short">Прогноз 2027</span></a></div>')
     return ('<nav aria-label="Основное меню" class="ln">'
             '<input type="checkbox" id="ln-t" class="ln-t" aria-hidden="true" tabindex="-1">'
             '<label for="ln-t" class="ln-burger" aria-label="Открыть меню">'
             '<svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 1h16M1 7h16M1 13h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
             '<span>Меню</span></label>'
             f'<ul class="ln-list">{"".join(items)}</ul>'
-            f'<div class="ln-dd ln-ctd"><a class="ln-cta" href="/prognoz-2027"><span class="ln-full">Прогнозы</span><span class="ln-short">Прогнозы</span>{CARET}</a><ul class="ln-sub">{prod}</ul></div>'
+            + cta +
             '</nav>')
 
 
