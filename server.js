@@ -108,7 +108,8 @@ app.post('/api/order', async (req, res) => {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(String(b.from || ''))) return res.status(400).json({ error: 'Укажите, с какой даты подбирать' });
     const f = new Date(b.from + 'T12:00:00Z'), now = Date.now();
     if (f.getTime() < now - 86400000 * 2 || f.getTime() > now + 86400000 * 400) return res.status(400).json({ error: 'Дата начала: от сегодня до года вперед' });
-    extra.ev = b.ev; extra.from = b.from;
+    const months = [1, 3, 6].includes(Number(b.months)) ? Number(b.months) : 3;
+    extra.ev = b.ev; extra.from = b.from; extra.months = months;
   }
   try {
     res.json(orders.createOrder({ product, person, cityId: Number(b.person.cityId), cityName, email, marketing: b.marketing === true, gift: b.gift === true, ...extra }));
