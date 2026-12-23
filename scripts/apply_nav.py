@@ -18,9 +18,9 @@ PRODUCTS = [
 ]
 GROUPS = [
     ('Совместимость', '/', [
+        ('Подробный разбор пары', '/sovmestimost-pary', 'hl'),
         ('Спидометр совместимости', '/'),
         ('Все пары знаков', '/compat'),
-        ('Подробный разбор пары, 590 ₽', '/sovmestimost-pary'),
     ]),
     ('Натальная карта', '/natal', [
         ('Рассчитать натальную карту', '/natal'),
@@ -52,7 +52,7 @@ def build_nav():
             if l is None:
                 sub.append('<li class="ln-sep" role="separator"></li>')
             else:
-                sub.append(f'<li><a href="{l[1]}">{l[0]}</a></li>')
+                sub.append(f'<li><a class="ln-hl" href="{l[1]}">{l[0]}</a></li>' if len(l) > 2 and l[2] == 'hl' else f'<li><a href="{l[1]}">{l[0]}</a></li>')
         items.append(
             f'<li class="ln-dd"><a class="ln-top" href="{href}">{title}{CARET}</a>'
             f'<ul class="ln-sub">{"".join(sub)}</ul></li>')
@@ -87,6 +87,7 @@ header{position:relative}
 .ln .ln-dd:hover .ln-sub,.ln .ln-dd:focus-within .ln-sub{display:block}.ln-ctd .ln-sub{top:calc(100% + 4px)}.ln-ctd:before{content:'';position:absolute;left:0;right:0;top:100%;height:8px}
 .ln-sub a{display:block;padding:9px 12px;border-radius:10px;font-weight:500;white-space:nowrap}
 .ln-sub a:hover,.ln-sub a:focus{background:#F3ECFF;color:#5B44BD;outline:none}
+.ln .ln-sub a.ln-hl{background:#6E56CF;color:#fff;font-weight:600;margin-bottom:4px}.ln .ln-sub a.ln-hl:hover,.ln .ln-sub a.ln-hl:focus{background:#5B44BD;color:#fff}
 .ln-sep{height:1px;background:#EEE8F7;margin:6px 10px}
 .ln-ctd{order:-1;position:relative}.ln-mob{display:none}.ln-cta .ln-caret{opacity:.9;margin-left:6px}.ln-cta{display:inline-flex;align-items:center;background:#6E56CF;color:#fff!important;padding:11px 20px;border-radius:999px;white-space:nowrap;box-shadow:0 6px 16px rgba(110,86,207,.25)}
 .ln-cta:hover{background:#5B44BD}
@@ -105,6 +106,7 @@ header{position:relative}
 .ln .ln-sub{display:block;position:static;min-width:0;border:0;box-shadow:none;padding:0 0 8px;background:none}
 .ln-sub a{padding:8px 0;white-space:normal}
 .ln-sub a:hover{background:none}
+.ln .ln-sub a.ln-hl{display:inline-block;padding:8px 14px;border-radius:999px;margin:2px 0 4px}
 .ln-sep{display:none}.ln-mob{display:block}.ln .ln-ctd .ln-sub{display:none!important}.ln-cta .ln-caret{display:none}
 .ln-cta{padding:10px 14px;font-size:14px;box-shadow:none}
 }
