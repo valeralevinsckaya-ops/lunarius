@@ -211,6 +211,13 @@
     });
   }
 
+  // данные пары остаются только в этой вкладке браузера, чтобы форма разбора пары заполнилась сама
+  function savePair(a, b) {
+    try {
+      var one = function (x, k) { return { date: x.date, time: x.time, tu: !!($('tu' + k) && $('tu' + k).checked), cityId: x.cityId, city: $('c' + k).value }; };
+      sessionStorage.setItem('lnPair', JSON.stringify({ a: one(a, 1), b: one(b, 2) }));
+    } catch (e) {}
+  }
   var btn = $('run');
   var err = $('form-error');
   function showError(t) { if (err) { err.textContent = t; err.hidden = !t; } }
@@ -223,7 +230,7 @@
     btn.disabled = true; var old = btn.textContent; btn.textContent = 'Считаем...';
     fetch('/api/compatibility', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ a: a, b: b, consent: true }) })
       .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || 'Ошибка'); return j; }); })
-      .then(function (j) { try { ym(114224190, 'reachGoal', 'compat_done'); } catch (e) {} return j; })
+      .then(function (j) { try { ym(114224190, 'reachGoal', 'compat_done'); } catch (e) {} savePair(a, b); return j; })
       .then(render)
       .catch(function (e) { showError(e.message); try { ym(114224190, 'reachGoal', 'compat_error'); } catch (x) {} })
       .finally(function () { btn.disabled = false; btn.textContent = old; });

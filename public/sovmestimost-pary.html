@@ -177,6 +177,16 @@ header{position:relative}
     });
     $(p + 'tu').addEventListener('change', function () { $(p + 'tm').disabled = this.checked; if (this.checked) $(p + 'tm').value = ''; });
   });
+  // если человек уже считал совместимость на главной, подставляем даты, время и города
+  try {
+    var sv = JSON.parse(sessionStorage.getItem('lnPair') || 'null');
+    if (sv) [['a', sv.a], ['b', sv.b]].forEach(function (x) {
+      var p = x[0], v = x[1]; if (!v || !$(p + 'dt') || CFG.people.indexOf(p) < 0 || $(p + 'dt').value) return;
+      $(p + 'dt').value = v.date || '';
+      if (v.tu || !v.time) { $(p + 'tu').checked = !!v.tu; $(p + 'tm').disabled = !!v.tu; } else $(p + 'tm').value = v.time;
+      if (v.city && v.cityId != null) { $(p + 'ct').value = v.city; ids[v.city.trim().toLowerCase()] = v.cityId; }
+    });
+  } catch (er) {}
   var goal = function (g) { try { if (window.ym) ym(114224190, 'reachGoal', g); } catch (er) {} try { (window._tmr = window._tmr || []).push({ type: 'reachGoal', id: 3830857, goal: g }); } catch (er) {} };
   var started = false;
   $('of').addEventListener('focusin', function () { if (!started) { started = true; goal(CFG.goal + '_form_start'); } });
