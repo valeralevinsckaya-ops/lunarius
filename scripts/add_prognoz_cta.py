@@ -22,7 +22,7 @@ def block(d):
     return ('<!--pz--><div class="cta" style="margin-top:16px;background:#F3EEFF;color:#2A2340;border:1px solid #E4DDF5">'
             f'<div style="flex:1 1 320px"><b style="display:block;margin-bottom:6px">{lead}</b>'
             f'<span style="font-size:15px;line-height:1.5;color:#5E5675">{TEXT}</span></div>'
-            '<a href="/prognoz-2027" style="background:#6E56CF;color:#fff;white-space:nowrap">Прогноз на 2027 за 290 ₽</a></div><!--/pz-->')
+            '<a href="/prognoz-2027" style="background:#6E56CF;color:#fff;white-space:nowrap">Прогноз на 2027 за 490 ₽</a></div><!--/pz-->')
 
 def run():
     n = 0
