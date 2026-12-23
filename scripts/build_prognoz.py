@@ -379,7 +379,7 @@ OFFER_FULL = False
 OFFER_LEAD = 'прогноз на 2027 год, совместимость пары, расшифровка натальной карты, подбор удачных дат, гороскоп на месяц'
 if not OFFER_FULL:
     import re as _re
-    OFFER_LEAD = 'прогноз на 2027 год, совместимость пары и подбор удачных дат'
+    OFFER_LEAD = 'прогноз на 2027 год, совместимость пары, расшифровка натальной карты и подбор удачных дат'
     _o = []
     for h, ps in OFERTA:
         if 'podpiska' in h:
@@ -396,12 +396,12 @@ if not OFFER_FULL:
             if t.startswith('2.2.'):
                 # открытые услуги: прогноз (а), пара (б), подбор дат (г -> в)
                 parts = t.split('; (')
-                keep = [parts[0], parts[1]] + [('в)' + p[2:]) for p in parts[2:] if p.startswith('г)')]
+                keep = [parts[0], parts[1]] + [p for p in parts[2:] if p.startswith('в)')] + [('г)' + p[2:]) for p in parts[2:] if p.startswith('г)')]
                 t = '; ('.join(keep).rstrip('.') + '.'
             if t.startswith('3.1.'):
                 body = t.split('НДС')[0]
                 items = [x.strip() for x in body.replace('3.1. Стоимость услуг:', '').split(';')]
-                items = [x for x in items if x.startswith(('прогноз', 'разбор совместимости', 'подбор удачных дат'))]
+                items = [x for x in items if x.startswith(('прогноз', 'разбор совместимости', 'расшифровка натальной карты', 'подбор удачных дат'))]
                 t = '3.1. Стоимость услуг: ' + '; '.join(x.rstrip('. ') for x in items) + '. НДС не облагается в связи с применением Исполнителем налога на профессиональный доход.'
             out.append(t)
         _o.append((h, out))
