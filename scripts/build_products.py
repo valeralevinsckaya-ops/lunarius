@@ -15,6 +15,9 @@ EXTRA_CSS = (
     '.plans input{accent-color:#6E56CF;margin:0 6px 0 0}.plans b{font-family:Oswald,sans-serif;font-size:26px;color:#5B44BD;display:block;margin:4px 0 2px}.plans small{font-size:12.5px;color:#6B6380}'
     '.plans label:has(input:checked){border-color:#6E56CF;box-shadow:0 0 0 2px rgba(110,86,207,.2)}'
     '.others{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:8px 0 0}.others a{display:block;padding:20px 22px;text-decoration:none;color:inherit}.others b{display:block;font-size:17px;margin:0 0 4px}.others span{font-size:14px;color:#5E5675}'
+    '.pz{align-items:stretch}.pz .inc{display:flex;flex-direction:column}.pz .inc .price{margin-top:auto;padding-top:10px}'
+    '.pv{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:6px 0 8px}.pv img{display:block;width:100%;height:auto;aspect-ratio:595/842;border-radius:12px;box-shadow:0 12px 30px rgba(62,44,143,.16);background:#fff}'
+    '.pvc{font-size:13px;color:#6B6380;margin:0 0 16px}'
     '@media (max-width:640px){.plans,.others{grid-template-columns:1fr}}'
 )
 
@@ -114,7 +117,9 @@ def build(slug, crumb, h1, h1em, lead, chips, price_line, benefits, form_inner, 
         '<div class="chips">' + ''.join(f'<span>{c}</span>' for c in chips) + '</div></div>'
         '<div class="pz"><div class="inc glass"><h2 style="margin:0 0 16px;font-size:28px">Что вы получите</h2><ul class="ben">'
         + ''.join(f'<li>{x}</li>' for x in benefits) +
-        f'</ul><div class="price">{price_line}</div></div>' + form + '</div>'
+        f'</ul><div class="pv">' + ''.join(f'<img src="/img/produkty/{slug}-{n}.webp" alt="Пример PDF, страница {n}" width="397" height="561" loading="lazy">' for n in PV[slug]) + '</div>'
+        '<p class="pvc">Пример PDF для вымышленной Анны. В вашем файле будут ваши данные и расчеты.</p>'
+        f'<div class="price">{price_line}</div></div>' + form + '</div>'
         '<h2>Как это <em>работает</em></h2><div class="sec glass">'
         + ''.join(f'<div><h3>{i + 1}. {a}</h3><p>{b}</p></div>' for i, (a, b) in enumerate(how)) + '</div>'
         '<h2>Частые <em>вопросы</em></h2><section id="faq" class="sec glass">'
@@ -131,6 +136,7 @@ def build(slug, crumb, h1, h1em, lead, chips, price_line, benefits, form_inner, 
     page(f'{slug}.html', title, desc, '/' + slug, body, CSS + EXTRA_CSS)
 
 
+PV = {'sovmestimost-pary': (1, 3), 'rasshifrovka-natalnoy-karty': (1, 2), 'podbor-daty': (2, 3), 'goroskop-na-mesyac': (1, 2)}
 TRUST = ['Разовая оплата, без подписок', 'PDF через 1-2 минуты на странице и копия на почту', 'Вернем деньги, если PDF не придет за сутки', 'Оплата картой или СБП через Robokassa, чек от самозанятой']
 REFUND = ('Можно ли вернуть деньги?', 'Если PDF не стал доступен в течение суток, вернем деньги полностью. Если в данных была ошибка, один раз бесплатно пересчитаем в течение 7 дней. Подробно в <a href="/oferta">оферте</a>.')
 NOTIME = ('Что делать, если неизвестно время рождения?', 'Расчет все равно будет: планеты считаются по дате. Без времени не будет Асцендента и домов гороскопа, а положение Луны будет приблизительным. Время рождения можно найти в свидетельстве о рождении.')
