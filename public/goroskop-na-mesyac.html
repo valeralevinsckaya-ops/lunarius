@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Личный гороскоп на месяц по натальной карте: подписка | Lunarius</title>
+<meta name="description" content="Личный гороскоп на каждый месяц по дате рождения: календарь удачных дней, прогноз по неделям, лучшие дни для любви, работы и денег. 290 рублей в месяц.">
+<link rel="canonical" href="https://lunarius.ru/goroskop-na-mesyac">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon-64.png" sizes="64x64" type="image/png">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#FBF8F3">
+<link rel="preload" href="/fonts/manrope.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/fonts/oswald.woff" as="font" type="font/woff" crossorigin>
+<style>@font-face{font-family:'Manrope';src:url(/fonts/manrope.woff) format('woff');font-weight:200 800;font-style:normal;font-display:swap}@font-face{font-family:'Oswald';src:url(/fonts/oswald.woff) format('woff');font-weight:200 700;font-style:normal;font-display:swap}</style>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Manrope','Manrope Fallback',sans-serif;color:#2A2340;line-height:1.65;background:#FBF8F3;background-image:radial-gradient(1000px 700px at 100% 0%,rgba(242,180,120,.6),transparent 60%),radial-gradient(1000px 800px at 0% 25%,rgba(197,178,247,.65),transparent 60%),radial-gradient(900px 700px at 70% 80%,rgba(242,118,138,.3),transparent 60%),radial-gradient(800px 600px at 10% 100%,rgba(94,139,242,.25),transparent 60%);background-attachment:fixed}
+a{color:#5B44BD}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px 96px}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:28px 0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#2A2340}
+.logo b{font-family:'Oswald','Oswald Fallback',sans-serif;font-size:26px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;line-height:1;display:block}
+.logo span{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#5B44BD;margin-top:4px;display:block}
+nav{display:flex;flex-wrap:wrap;gap:28px;font-size:15px;font-weight:600}nav a{color:#2A2340;text-decoration:none}
+.glass{background:linear-gradient(135deg,rgba(255,255,255,.78) 0%,rgba(255,255,255,.52) 55%,rgba(255,255,255,.68) 100%);backdrop-filter:blur(30px) saturate(170%);-webkit-backdrop-filter:blur(30px) saturate(170%);border:1.5px solid rgba(255,255,255,.98);box-shadow:inset 0 1px 0 #fff,inset 0 24px 48px rgba(255,255,255,.3),0 36px 80px rgba(62,44,143,.2),0 4px 10px rgba(62,44,143,.08);border-radius:36px}
+.crumbs{font-size:13px;color:#6B6380;margin:8px 0 20px}.crumbs a{color:#5B44BD;text-decoration:none}
+.hero{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:40px;align-items:center;padding:36px 44px}
+.hero img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:32px;display:block}
+.hero .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.hero .trio img{aspect-ratio:3/4;border-radius:20px}
+h1{margin:8px 0 10px;font-family:'Oswald','Oswald Fallback',sans-serif;font-weight:600;font-size:72px;line-height:1;text-transform:uppercase}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px}
+.meta span{padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.65);font-size:13px;font-weight:700}
+.meta b{color:#5B44BD}
+.intro{font-size:17px;margin:0}
+h2{margin:48px 0 16px;font-family:'Oswald','Oswald Fallback',sans-serif;font-weight:600;font-size:40px;line-height:1.05;text-transform:uppercase}
+h2 em{font-style:normal;color:#6E56CF}
+.sec{padding:36px 44px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}
+.sec h3{margin:0 0 8px;font-family:'Oswald','Oswald Fallback',sans-serif;font-weight:500;font-size:22px;text-transform:uppercase;letter-spacing:.02em;color:#5B44BD}
+.sec p{margin:0;font-size:15.5px}
+.sec .wide{grid-column:1/-1}
+.sec ul{margin:0;padding:0 0 0 20px;font-size:15.5px;line-height:1.7}
+.dec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.dec .glass{padding:24px 26px}
+.dec .k{font-family:'Oswald','Oswald Fallback',sans-serif;font-size:20px;font-weight:500;text-transform:uppercase;color:#5B44BD}
+.dec .d{margin:4px 0 10px;font-size:13px;font-weight:700;color:#6B6380}
+.dec p{margin:0;font-size:15px}
+@media (max-width:640px){.dec{grid-template-columns:1fr}}
+.compat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.cc{padding:24px 26px;border-radius:24px;background:linear-gradient(135deg,rgba(255,255,255,.66),rgba(255,255,255,.4));border:1px solid rgba(255,255,255,.9);box-shadow:0 24px 60px rgba(91,68,189,.14)}
+.cc .k{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#5B44BD}
+.cc .v{font-family:'Oswald','Oswald Fallback',sans-serif;font-size:24px;font-weight:500;text-transform:uppercase;margin:6px 0 8px}
+.cc .v a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(91,68,189,.4)}
+.cc p{margin:0;font-size:14px;color:#5E5675}
+.cta{margin:28px 0 0;padding:28px 32px;border-radius:28px;background:linear-gradient(135deg,#6E56CF,#9A6BF0 60%,#F2768A);color:#fff;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.cta b{font-family:'Oswald','Oswald Fallback',sans-serif;font-size:26px;font-weight:500;text-transform:uppercase;line-height:1.1}
+.cta a{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:999px;background:#2A2340;color:#FBF8F3;text-decoration:none;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{display:flex;flex-direction:column;border-radius:28px;overflow:hidden;text-decoration:none;color:#2A2340}
+.card img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 20%;display:block}
+.card div{padding:16px 20px 20px}
+.card h3,.card h2{margin:0;font-family:'Oswald','Oswald Fallback',sans-serif;font-size:24px;font-weight:500;text-transform:uppercase}
+.card p{margin:4px 0 0;font-size:13px;color:#6B6380}
+.ecard{padding:28px 30px;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:#2A2340}
+.ecard h3,.ecard h2{margin:0;font-family:'Oswald','Oswald Fallback',sans-serif;font-size:28px;font-weight:500;text-transform:uppercase}
+.ecard p{margin:0;font-size:14px;color:#5E5675}
+.ecard .s{font-size:13px;font-weight:700;color:#6B6380}
+h1.list{margin:24px 0 8px;font-family:'Oswald','Oswald Fallback',sans-serif;font-weight:600;font-size:64px;line-height:1;text-transform:uppercase}
+.lead{margin:0 0 36px;max-width:720px;font-size:17px;color:#5E5675}
+footer{margin-top:72px;padding:28px 0 0;border-top:1px solid rgba(110,86,207,.2);font-size:13px;color:#6B6380;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+@media (max-width:1100px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.compat{grid-template-columns:1fr}h1{font-size:56px}}
+@media (max-width:640px){.hero,.sec{padding:24px 20px;border-radius:24px}.sec{grid-template-columns:1fr}h1{font-size:42px}h2{font-size:30px}.grid{grid-template-columns:1fr 1fr;gap:12px}h1.list{font-size:40px}}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lunarius">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:image" content="https://lunarius.ru/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+(function(m,e,t,r,i,k,a){
+m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+m[i].l=1*new Date();
+for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+})(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114224190', 'ym');
+
+ym(114224190, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114224190" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+<style id="ln-css">
+header{position:relative}
+.ln{display:flex;align-items:center;gap:22px;font-family:'Manrope','Manrope Fallback',sans-serif;font-size:15px;font-weight:600;line-height:1.2}
+.ln ul{list-style:none;margin:0;padding:0}
+.ln a{color:#2A2340;text-decoration:none}
+.ln-list{display:flex;align-items:center;gap:24px}
+.ln-list>li{position:relative}
+.ln-top{display:inline-flex;align-items:center;gap:6px;padding:10px 0}
+.ln-top:hover{color:#5B44BD}
+.ln-caret{opacity:.6;transition:transform .15s}
+.ln-dd:hover .ln-caret,.ln-dd:focus-within .ln-caret{transform:rotate(180deg)}
+.ln .ln-sub{display:none;position:absolute;top:100%;left:-14px;min-width:250px;background:#fff;border:1px solid #E7E0F5;border-radius:16px;box-shadow:0 14px 36px rgba(42,35,64,.14);padding:8px;z-index:60}
+.ln .ln-dd:hover .ln-sub,.ln .ln-dd:focus-within .ln-sub{display:block}.ln-ctd .ln-sub{top:calc(100% + 4px)}.ln-ctd:before{content:'';position:absolute;left:0;right:0;top:100%;height:8px}
+.ln-sub a{display:block;padding:9px 12px;border-radius:10px;font-weight:500;white-space:nowrap}
+.ln-sub a:hover,.ln-sub a:focus{background:#F3ECFF;color:#5B44BD;outline:none}
+.ln-sep{height:1px;background:#EEE8F7;margin:6px 10px}
+.ln-ctd{order:-1;position:relative}.ln-mob{display:none}.ln-cta .ln-caret{opacity:.9;margin-left:6px}.ln-cta{display:inline-flex;align-items:center;background:#6E56CF;color:#fff!important;padding:11px 20px;border-radius:999px;white-space:nowrap;box-shadow:0 6px 16px rgba(110,86,207,.25)}
+.ln-cta:hover{background:#5B44BD}
+.ln-short{display:none}
+.ln-t{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+.ln-burger{display:none}
+@media (max-width:900px){
+.ln{gap:8px}
+.ln-burger{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid #DDD3F2;border-radius:999px;background:#fff;color:#2A2340;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ln .ln-list{display:none;position:absolute;left:0;right:0;top:calc(100% - 14px);flex-direction:column;align-items:stretch;gap:0;background:#fff;border:1px solid #E7E0F5;border-radius:18px;box-shadow:0 18px 40px rgba(42,35,64,.16);padding:6px 18px 10px;z-index:70;max-height:75vh;overflow-y:auto}
+.ln .ln-t:checked~.ln-list{display:flex}
+.ln-t:checked~.ln-burger{background:#F3ECFF;border-color:#C9B8F2}
+.ln-list>li+li{border-top:1px solid #F0EAF8}
+.ln-top{padding:14px 0 6px;font-size:16px;font-weight:700}
+.ln-caret{display:none}
+.ln .ln-sub{display:block;position:static;min-width:0;border:0;box-shadow:none;padding:0 0 8px;background:none}
+.ln-sub a{padding:8px 0;white-space:normal}
+.ln-sub a:hover{background:none}
+.ln-sep{display:none}.ln-mob{display:block}.ln .ln-ctd .ln-sub{display:none!important}.ln-cta .ln-caret{display:none}
+.ln-cta{padding:10px 14px;font-size:14px;box-shadow:none}
+}
+@media (max-width:420px){.ln-full{display:none}.ln-short{display:inline}.ln-burger span{display:none}.ln-burger{padding:10px 12px}.ln-cta{padding:10px 12px;font-size:13px}}
+</style><style>.pz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:32px;align-items:start;margin:8px 0 12px}.pz .inc{padding:32px 36px}.pz .inc ul{margin:0 0 18px;padding-left:20px;font-size:16px}.pz .inc li{margin:0 0 8px}.price{display:flex;align-items:baseline;gap:12px;margin:6px 0 4px}.price b{white-space:nowrap;font-family:'Oswald','Oswald Fallback',sans-serif;font-size:56px;font-weight:600;color:#5B44BD;line-height:1}.price span{font-size:15px;color:#6B6380}.of{padding:28px 30px}.of h2{margin:0 0 14px;font-size:28px}.of label{display:block;font-size:13px;font-weight:700;color:#5E5675;margin:12px 0 5px}.of input[type=date],.of input[type=time],.of input[type=text],.of input[type=email]{width:100%;height:48px;border:1.5px solid rgba(110,86,207,.25);border-radius:14px;padding:0 14px;font:inherit;font-size:16px;color:#2A2340;background:#fff}.of input:focus{outline:2px solid #6E56CF;outline-offset:1px}.of .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.of .ck{display:flex;gap:10px;align-items:flex-start;font-size:13px;font-weight:400;color:#5E5675;margin:10px 0 0}.of .ck input{margin-top:3px;accent-color:#6E56CF;flex:none}.of .tu{display:flex;gap:8px;align-items:center;font-size:13px;font-weight:400;margin:6px 0 0}.of button{width:100%;min-height:56px;margin-top:18px;border:0;border-radius:999px;background:linear-gradient(135deg,#6E56CF,#9A6BF0 60%,#F2768A);color:#fff;font:700 17px Manrope,sans-serif;cursor:pointer;box-shadow:0 12px 28px rgba(110,86,207,.35)}.of button:disabled{opacity:.6;cursor:wait}.of .err{color:#C2410C;font-size:14px;margin:10px 0 0;min-height:1em}.of .note{font-size:12.5px;color:#6B6380;margin:12px 0 0}.seller{font-size:13px;color:#6B6380;margin:28px 0 0}.doc{padding:36px 44px;font-size:15.5px}.doc h2{font-size:26px;margin:28px 0 10px}.doc h2:first-child{margin-top:0}.doc p{margin:0 0 10px}.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:-12px 0 36px}.btn-buy{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 32px;border-radius:999px;background:linear-gradient(135deg,#6E56CF,#9A6BF0 60%,#F2768A);color:#fff;font:700 17px Manrope,sans-serif;text-decoration:none;box-shadow:0 12px 28px rgba(110,86,207,.35);border:0;cursor:pointer}.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.7);font-size:13px;font-weight:700;color:#4A4166}.pz .inc ul.ben{list-style:none;padding:0}.pz .inc ul.ben li{position:relative;padding-left:30px;margin:0 0 12px}.pz .inc ul.ben li:before{content:"";position:absolute;left:0;top:5px;width:18px;height:18px;border-radius:50%;background:linear-gradient(135deg,#6E56CF,#F2768A)}.pz .inc ul.ben li:after{content:"";position:absolute;left:6px;top:9px;width:5px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}.pz .inc ul.ben b{color:#2A2340}.astro{margin:4px 0 18px;font-size:14px;color:#5E5675}.astro summary{cursor:pointer;font-weight:700;color:#5B44BD}.astro ul{margin:10px 0 0;padding-left:20px;font-size:14px}.cmp{margin:8px 0 0;font-size:14px;color:#6B6380}.trust{list-style:none;padding:0;margin:14px 0 0;font-size:13.5px;color:#4A4166}.trust li{position:relative;padding-left:24px;margin:0 0 6px}.trust li:before{content:"";position:absolute;left:3px;top:4px;width:5px;height:9px;border:solid #2E9E6B;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}.sample{padding:32px 36px}.sample .pages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:0 0 20px}.sample .pages a{display:block;border-radius:14px;overflow:hidden;box-shadow:0 14px 34px rgba(62,44,143,.18);background:#fff}.sample .pages img{display:block;width:100%;height:auto;aspect-ratio:595/842}.sample .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px}.sample .foot p{margin:0;font-size:14px;color:#5E5675;max-width:620px}.btn-line{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:999px;border:2px solid #6E56CF;color:#5B44BD;font-weight:700;text-decoration:none;background:rgba(255,255,255,.6)}.gift{margin:28px 0 0;padding:30px 34px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:center}.gift h2{margin:0 0 8px;font-size:32px}.gift p{margin:0;font-size:15.5px;color:#4A4166}.sticky{display:none}@media (max-width:980px){.pz{grid-template-columns:1fr}.gift{grid-template-columns:1fr}}@media (max-width:640px){.of,.pz .inc,.doc,.sample,.gift{padding:22px 20px;border-radius:24px}.of .two{grid-template-columns:1fr}.price b{font-size:44px}.hero-cta{margin:-16px 0 28px}.hero-cta .btn-buy{width:100%}.sample .pages{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px 18px;padding:4px 20px 14px}.sample .pages a{flex:0 0 72%;scroll-snap-align:center}.gift h2{font-size:26px}.gift .btn-buy{width:100%}.sticky{display:block;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;transform:translateY(140%);transition:transform .25s ease}.sticky.on{transform:none}.sticky .btn-buy{width:100%;min-height:54px}footer{padding-bottom:84px}}.of fieldset{border:0;padding:0;margin:0 0 6px}.of legend{font-family:'Oswald','Oswald Fallback',sans-serif;font-size:20px;font-weight:500;text-transform:uppercase;color:#5B44BD;margin:8px 0 2px}.of select{width:100%;height:48px;border:1.5px solid rgba(110,86,207,.25);border-radius:14px;padding:0 12px;font:inherit;font-size:16px;color:#2A2340;background:#fff}.plans{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 6px}.plans label{margin:0;display:block;padding:14px 14px 12px;border:1.5px solid rgba(110,86,207,.25);border-radius:16px;background:#fff;cursor:pointer;font-weight:400;color:#2A2340}.plans input{accent-color:#6E56CF;margin:0 6px 0 0}.plans b{font-family:'Oswald','Oswald Fallback',sans-serif;font-size:26px;color:#5B44BD;display:block;margin:4px 0 2px}.plans small{font-size:12.5px;color:#6B6380}.plans label:has(input:checked){border-color:#6E56CF;box-shadow:0 0 0 2px rgba(110,86,207,.2)}.others{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:8px 0 0}.others a{display:block;padding:20px 22px;text-decoration:none;color:inherit}.others b{display:block;font-size:17px;margin:0 0 4px}.others span{font-size:14px;color:#5E5675}@media (max-width:640px){.plans,.others{grid-template-columns:1fr}}</style>
+<script type="text/javascript">var _tmr=window._tmr||(window._tmr=[]);_tmr.push({id:"3830857",type:"pageView",start:(new Date()).getTime()});(function(d,w,id){if(d.getElementById(id))return;var ts=d.createElement("script");ts.type="text/javascript";ts.async=true;ts.id=id;ts.src="https://top-fwz1.mail.ru/js/code.js";var f=function(){var s=d.getElementsByTagName("script")[0];s.parentNode.insertBefore(ts,s);};if(w.opera=="[object Opera]"){d.addEventListener("DOMContentLoaded",f,false);}else{f();}})(document,window,"tmr-code");</script><noscript><div><img src="https://top-fwz1.mail.ru/counter?id=3830857;js=na" style="position:absolute;left:-9999px;" alt="Top.Mail.Ru"></div></noscript>
+<!--meta:start-->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lunarius">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Личный гороскоп на месяц по натальной карте: подписка">
+<meta property="og:description" content="Личный гороскоп на каждый месяц по дате рождения: календарь удачных дней, прогноз по неделям, лучшие дни для любви, работы и денег. 290 рублей в месяц.">
+<meta property="og:url" content="https://lunarius.ru/goroskop-na-mesyac">
+<meta property="og:image" content="https://lunarius.ru/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://lunarius.ru/"}, {"@type": "ListItem", "position": 2, "name": "Личный гороскоп на месяц по натальной карте", "item": "https://lunarius.ru/goroskop-na-mesyac"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как работает подписка?", "acceptedAnswer": {"@type": "Answer", "text": "После оплаты вы сразу получаете гороскоп на ближайший месяц: до 20 числа на текущий, позже на следующий. Дальше раз в месяц с карты списывается 290 ₽, и в конце месяца на почту приходит гороскоп на следующий месяц."}}, {"@type": "Question", "name": "Как отменить подписку?", "acceptedAnswer": {"@type": "Answer", "text": "По ссылке «Отменить подписку» в любом письме с гороскопом или написав на info@lunarius.ru. После отмены списаний больше не будет, уже оплаченный месяц придет."}}, {"@type": "Question", "name": "Чем отличается вариант на 12 месяцев?", "acceptedAnswer": {"@type": "Answer", "text": "Это разовый платеж 1 990 ₽ без автосписаний. Вы получаете гороскоп на ближайший месяц сразу и еще 11 гороскопов на почту в конце каждого месяца. Выходит 166 ₽ за месяц."}}, {"@type": "Question", "name": "Что делать, если неизвестно время рождения?", "acceptedAnswer": {"@type": "Answer", "text": "Расчет все равно будет: планеты считаются по дате. Без времени не будет Асцендента и домов гороскопа, а положение Луны будет приблизительным. Время рождения можно найти в свидетельстве о рождении."}}, {"@type": "Question", "name": "Можно ли вернуть деньги?", "acceptedAnswer": {"@type": "Answer", "text": "Если гороскоп не пришел в течение суток после оплаты или списания, вернем деньги за этот месяц. Подробно в оферте."}}]}</script>
+<!--meta:end-->
+<!--fontfb:start--><style>@font-face{font-family:'Manrope Fallback';src:local('Arial'),local('Liberation Sans'),local('Roboto'),local('Helvetica Neue');font-weight:200 500;size-adjust:100.5%;ascent-override:106.1%;descent-override:29.9%;line-gap-override:0%}@font-face{font-family:'Manrope Fallback';src:local('Arial Bold'),local('Liberation Sans Bold'),local('Roboto Bold'),local('Helvetica Neue Bold');font-weight:600 800;size-adjust:98.5%;ascent-override:108.2%;descent-override:30.5%;line-gap-override:0%}@font-face{font-family:'Oswald Fallback';src:local('Arial'),local('Liberation Sans'),local('Roboto'),local('Helvetica Neue');font-weight:200 700;size-adjust:82%;ascent-override:145.5%;descent-override:35.2%;line-gap-override:0%}</style><!--fontfb:end-->
+</head>
+<body>
+<div class="wrap">
+<header>
+<a class="logo" href="/"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><path d="M3 19 A14 14 0 0 1 31 19" fill="none" stroke="#6E56CF" stroke-width="3" stroke-linecap="round"></path><line x1="17" y1="19" x2="25" y2="9" stroke="#2A2340" stroke-width="2.5" stroke-linecap="round"></line><circle cx="17" cy="19" r="2.5" fill="#2A2340"></circle></svg><span><b>Lunarius</b><span>Спидометр совместимости</span></span></a>
+<nav aria-label="Основное меню" class="ln"><input type="checkbox" id="ln-t" class="ln-t" aria-hidden="true" tabindex="-1"><label for="ln-t" class="ln-burger" aria-label="Открыть меню"><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 1h16M1 7h16M1 13h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Меню</span></label><ul class="ln-list"><li class="ln-mob"><a class="ln-top" href="/prognoz-2027">Прогнозы</a><ul class="ln-sub"><li><a href="/prognoz-2027">Прогноз на 2027 год</a></li><li><a href="/goroskop-na-mesyac">Гороскоп на месяц</a></li><li><a href="/sovmestimost-pary">Совместимость пары</a></li><li><a href="/rasshifrovka-natalnoy-karty">Расшифровка натальной карты</a></li><li><a href="/podbor-daty">Подбор удачной даты</a></li></ul></li><li class="ln-dd"><a class="ln-top" href="/">Совместимость<svg class="ln-caret" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><ul class="ln-sub"><li><a href="/">Спидометр совместимости</a></li><li><a href="/compat">Все пары знаков</a></li></ul></li><li class="ln-dd"><a class="ln-top" href="/natal">Натальная карта<svg class="ln-caret" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><ul class="ln-sub"><li><a href="/natal">Рассчитать натальную карту</a></li><li><a href="/ascendant">Асцендент</a></li><li class="ln-sep" role="separator"></li><li><a href="/luna">Луна в знаках</a></li><li><a href="/venera">Венера в знаках</a></li><li><a href="/mars">Марс в знаках</a></li><li><a href="/merkuriy">Меркурий в знаках</a></li><li><a href="/saturn">Сатурн в знаках</a></li><li class="ln-sep" role="separator"></li><li><a href="/doma">Дома в натальной карте</a></li></ul></li><li class="ln-dd"><a class="ln-top" href="/signs">Знаки<svg class="ln-caret" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><ul class="ln-sub"><li><a href="/signs">12 знаков зодиака</a></li><li><a href="/elements">Стихии</a></li></ul></li><li class="ln-dd"><a class="ln-top" href="/kalendar-strizhek">Календари<svg class="ln-caret" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><ul class="ln-sub"><li><a href="/kalendar-strizhek">Лунный календарь стрижек</a></li></ul></li><li><a class="ln-top" href="/blog">Статьи</a></li></ul><div class="ln-dd ln-ctd"><a class="ln-cta" href="/prognoz-2027"><span class="ln-full">Прогнозы</span><span class="ln-short">Прогнозы</span><svg class="ln-caret" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><ul class="ln-sub"><li><a href="/prognoz-2027">Прогноз на 2027 год</a></li><li><a href="/goroskop-na-mesyac">Гороскоп на месяц</a></li><li><a href="/sovmestimost-pary">Совместимость пары</a></li><li><a href="/rasshifrovka-natalnoy-karty">Расшифровка натальной карты</a></li><li><a href="/podbor-daty">Подбор удачной даты</a></li></ul></div></nav>
+</header><main>
+<p class="crumbs"><a href="/">Главная</a> · Гороскоп на месяц</p><h1 class="list">Личный гороскоп на месяц <em style="font-style:normal;color:#6E56CF">по натальной карте</em></h1><p class="lead">Каждый месяц на почту: календарь удачных и сложных дней, прогноз по неделям, лучшие дни для любви, работы и денег. Составлен по вашей натальной карте, а не по знаку зодиака.</p><div class="hero-cta" id="hc"><a class="btn-buy" href="#order">Оформить за 290 ₽</a><div class="chips"><span>PDF каждый месяц</span><span>около 5 страниц</span><span>отмена в любой момент</span></div></div><div class="pz"><div class="inc glass"><h2 style="margin:0 0 16px;font-size:28px">Что вы получите</h2><ul class="ben"><li><b>Ваш месяц на одном листе:</b> календарь с удачными и сложными днями</li><li><b>Неделя за неделей:</b> чего ждать и на что направить силы</li><li><b>Лучшие дни</b> для любви и свиданий, работы и переговоров, денег и покупок</li><li><b>Ключевые даты месяца:</b> аспекты планет к вашей карте, новолуние и полнолуние</li><li><b>Любовь, работа и деньги, энергия</b> и совет месяца</li><li><b>Первый гороскоп сразу после оплаты</b>, следующие приходят на почту в конце каждого месяца</li></ul><div class="price"><b>290 ₽</b><span>в месяц или 1 990 ₽ за 12 месяцев</span></div></div><form class="of glass" id="of" novalidate><h2 id="order">Заказать</h2><div class="plans"><label><input type="radio" name="plan" value="sub" checked data-btn="Оформить подписку за 290 ₽">Каждый месяц<b>290 ₽</b><small>в месяц, списание раз в месяц, отменить можно в любой момент</small></label><label><input type="radio" name="plan" value="year12" data-btn="Оплатить 1 990 ₽">12 месяцев<b>1 990 ₽</b><small>разовый платеж, 166 ₽ за месяц</small></label></div><fieldset><label for="anm">Имя <span style="font-weight:400">(будет в PDF, можно не указывать)</span></label><input type="text" id="anm" maxlength="40"><div class="two"><div><label for="adt">Дата рождения</label><input type="date" id="adt" min="1900-01-01" max="2026-12-31"></div><div><label for="atm">Время рождения</label><input type="time" id="atm"></div></div><label class="tu"><input type="checkbox" id="atu"> Не знаю точного времени</label><label for="act">Город рождения</label><input type="text" id="act" list="acl" autocomplete="off" placeholder="Начните вводить город"><datalist id="acl"></datalist></fieldset><label class="ck"><input type="checkbox" id="okr"><span>Даю согласие на ежемесячное автоматическое списание 290 ₽ за гороскоп на следующий месяц до отмены подписки. Отменить можно в любой момент по ссылке в письме или написав на info@lunarius.ru (<a href="/oferta#podpiska" target="_blank">условия подписки</a>)</span></label><label for="em">Почта для PDF</label><input type="email" id="em" autocomplete="email" placeholder="name@example.ru"><label class="ck"><input type="checkbox" id="ok1"><span>Я принимаю условия <a href="/oferta" target="_blank">публичной оферты</a></span></label>
+<label class="ck"><input type="checkbox" id="ok2"><span>Я соглашаюсь с <a href="/privacy#policy" target="_blank">Политикой конфиденциальности</a> и даю <a href="/privacy#consent" target="_blank">согласие на обработку персональных данных</a></span></label>
+<label class="ck"><input type="checkbox" id="ok3"><span>Хочу получать на почту новости, полезные материалы и предложения Lunarius и даю <a href="/privacy#marketing" target="_blank">согласие на получение рассылок</a> (по желанию, отписаться можно в любой момент)</span></label><button type="submit" id="go">Оформить подписку за 290 ₽</button><p class="err" id="err" role="alert"></p><ul class="trust"><li>Первый PDF через 1-2 минуты, копия на почту</li><li>Следующие гороскопы приходят в конце каждого месяца</li><li>Отмена подписки в любой момент</li><li>Оплата картой через Robokassa, чек от самозанятой</li></ul></form></div><h2>Как это <em>работает</em></h2><div class="sec glass"><div><h3>1. Данные рождения</h3><p>Дата, время и город рождения.</p></div><div><h3>2. Расчет месяца</h3><p>Программа проверяет каждый день месяца: аспекты планет к вашей карте, фазы Луны, ретроградные планеты.</p></div><div><h3>3. Гороскоп</h3><p>По расчетам собирается текст по неделям и календарь удачных дней.</p></div><div><h3>4. Каждый месяц</h3><p>Первый PDF сразу, следующие приходят на почту в конце месяца.</p></div></div><h2>Частые <em>вопросы</em></h2><section id="faq" class="sec glass"><div class="wide"><h3>Как работает подписка?</h3><p>После оплаты вы сразу получаете гороскоп на ближайший месяц: до 20 числа на текущий, позже на следующий. Дальше раз в месяц с карты списывается 290 ₽, и в конце месяца на почту приходит гороскоп на следующий месяц.</p></div><div class="wide"><h3>Как отменить подписку?</h3><p>По ссылке «Отменить подписку» в любом письме с гороскопом или написав на info@lunarius.ru. После отмены списаний больше не будет, уже оплаченный месяц придет.</p></div><div class="wide"><h3>Чем отличается вариант на 12 месяцев?</h3><p>Это разовый платеж 1 990 ₽ без автосписаний. Вы получаете гороскоп на ближайший месяц сразу и еще 11 гороскопов на почту в конце каждого месяца. Выходит 166 ₽ за месяц.</p></div><div class="wide"><h3>Что делать, если неизвестно время рождения?</h3><p>Расчет все равно будет: планеты считаются по дате. Без времени не будет Асцендента и домов гороскопа, а положение Луны будет приблизительным. Время рождения можно найти в свидетельстве о рождении.</p></div><div class="wide"><h3>Можно ли вернуть деньги?</h3><p>Если гороскоп не пришел в течение суток после оплаты или списания, вернем деньги за этот месяц. Подробно в <a href="/oferta">оферте</a>.</p></div></section><h2>Другие <em>прогнозы</em></h2><div class="others"><a class="glass" href="/sovmestimost-pary"><b>Совместимость пары, 590 ₽</b><span>Разбор отношений по двум натальным картам</span></a><a class="glass" href="/rasshifrovka-natalnoy-karty"><b>Расшифровка натальной карты, 790 ₽</b><span>Характер, любовь, деньги и призвание</span></a><a class="glass" href="/podbor-daty"><b>Подбор удачной даты, 490 ₽</b><span>Свадьба, переезд, договор или запуск</span></a><a class="glass" href="/prognoz-2027"><b>Прогноз на 2027 год, 490 ₽</b><span>Лучшие месяцы для любви, работы и денег</span></a></div><p class="seller">Исполнитель: Левинская Валерия Геннадьевна, плательщик налога на профессиональный доход (самозанятая), ИНН 780435154510. Почта: <a href="mailto:info@lunarius.ru">info@lunarius.ru</a>. Услуга оказывается по <a href="/oferta">публичной оферте</a>. Материал носит развлекательный и информационный характер.</p><div class="sticky" id="sticky"><a class="btn-buy" href="#order">Оформить за 290 ₽</a></div><script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); };
+  var CFG = {"product": "sub", "people": ["a"], "goal": "month"};
+  var ids = {}; ids['москва'] = 20;
+  CFG.people.forEach(function (p) {
+    var t;
+    $(p + 'ct').addEventListener('input', function (e) {
+      var q = e.target.value.trim(); clearTimeout(t); if (q.length < 2) return;
+      t = setTimeout(function () {
+        fetch('/api/cities?q=' + encodeURIComponent(q)).then(function (r) { return r.json(); }).then(function (list) {
+          var dl = $(p + 'cl'); dl.innerHTML = '';
+          list.forEach(function (c) { ids[c.label.toLowerCase()] = c.id; if (ids[c.name.toLowerCase()] == null) ids[c.name.toLowerCase()] = c.id; var o = document.createElement('option'); o.value = c.label; dl.appendChild(o); });
+        }).catch(function () {});
+      }, 200);
+    });
+    $(p + 'tu').addEventListener('change', function () { $(p + 'tm').disabled = this.checked; if (this.checked) $(p + 'tm').value = ''; });
+  });
+  var goal = function (g) { try { if (window.ym) ym(114224190, 'reachGoal', g); } catch (er) {} try { (window._tmr = window._tmr || []).push({ type: 'reachGoal', id: 3830857, goal: g }); } catch (er) {} };
+  var started = false;
+  $('of').addEventListener('focusin', function () { if (!started) { started = true; goal(CFG.goal + '_form_start'); } });
+  [].forEach.call(document.querySelectorAll('a[href="#order"]'), function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); goal(CFG.goal + '_cta'); $('of').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  });
+  var plan = function () { var r = document.querySelector('input[name=plan]:checked'); return r ? r.value : CFG.product; };
+  [].forEach.call(document.querySelectorAll('input[name=plan]'), function (r) { r.addEventListener('change', function () {
+    $('go').textContent = r.getAttribute('data-btn'); var ar = $('okr'); if (ar) ar.parentNode.hidden = plan() !== 'sub';
+  }); });
+  if ($('from')) { var d0 = new Date(Date.now() + 864e5); $('from').value = d0.toISOString().slice(0, 10); $('from').min = new Date().toISOString().slice(0, 10); }
+  function person(p, who) {
+    var d = $(p + 'dt').value, tm = $(p + 'tu').checked ? '' : $(p + 'tm').value, city = ids[$(p + 'ct').value.trim().toLowerCase()];
+    if (!d) throw new Error(who + 'укажите дату рождения');
+    if (!tm && !$(p + 'tu').checked) throw new Error(who + 'укажите время рождения или отметьте «Не знаю точного времени»');
+    if (city == null) throw new Error(who + 'выберите город рождения из подсказок');
+    return { name: $(p + 'nm').value.trim(), date: d, time: tm || null, cityId: city };
+  }
+  $('of').addEventListener('submit', function (e) {
+    e.preventDefault(); $('err').textContent = '';
+    var body = { consent: true, offer: true, marketing: $('ok3').checked, product: plan() };
+    try {
+      body.person = person(CFG.people[0], CFG.people.length > 1 ? 'Ваши данные: ' : '');
+      if (CFG.people.length > 1) body.person2 = person(CFG.people[1], 'Партнер: ');
+      if ($('ev')) { body.ev = $('ev').value; if (!body.ev) throw new Error('Выберите событие'); body.from = $('from').value; if (!body.from) throw new Error('Укажите, с какой даты подбирать'); }
+      body.email = $('em').value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(body.email)) throw new Error('Проверьте адрес почты');
+      if (!$('ok1').checked || !$('ok2').checked) throw new Error('Отметьте согласие с офертой и на обработку данных');
+      if (body.product === 'sub' && !$('okr').checked) throw new Error('Отметьте согласие на ежемесячное списание');
+    } catch (er) { $('err').textContent = er.message; return; }
+    $('go').disabled = true; goal(CFG.goal + '_order');
+    fetch('/api/order', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || 'Ошибка, попробуйте еще раз'); return j; }); })
+      .then(function (j) { location.href = j.url; })
+      .catch(function (er) { $('err').textContent = er.message; $('go').disabled = false; });
+  });
+})();
+</script></main><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как работает подписка?", "acceptedAnswer": {"@type": "Answer", "text": "После оплаты вы сразу получаете гороскоп на ближайший месяц: до 20 числа на текущий, позже на следующий. Дальше раз в месяц с карты списывается 290 ₽, и в конце месяца на почту приходит гороскоп на следующий месяц."}}, {"@type": "Question", "name": "Как отменить подписку?", "acceptedAnswer": {"@type": "Answer", "text": "По ссылке «Отменить подписку» в любом письме с гороскопом или написав на info@lunarius.ru. После отмены списаний больше не будет, уже оплаченный месяц придет."}}, {"@type": "Question", "name": "Чем отличается вариант на 12 месяцев?", "acceptedAnswer": {"@type": "Answer", "text": "Это разовый платеж 1 990 ₽ без автосписаний. Вы получаете гороскоп на ближайший месяц сразу и еще 11 гороскопов на почту в конце каждого месяца. Выходит 166 ₽ за месяц."}}, {"@type": "Question", "name": "Что делать, если неизвестно время рождения?", "acceptedAnswer": {"@type": "Answer", "text": "Расчет все равно будет: планеты считаются по дате. Без времени не будет Асцендента и домов гороскопа, а положение Луны будет приблизительным. Время рождения можно найти в свидетельстве о рождении."}}, {"@type": "Question", "name": "Можно ли вернуть деньги?", "acceptedAnswer": {"@type": "Answer", "text": "Если гороскоп не пришел в течение суток после оплаты или списания, вернем деньги за этот месяц. Подробно в оферте."}}]}</script><footer><span>© 2026 Lunarius.ru · <a href="mailto:info@lunarius.ru">info@lunarius.ru</a> · <a href="/privacy">Документы</a> · <a href="/vidzhet">Виджет для сайта</a> · <a href="/prognoz-2027">Прогноз на 2027 год</a> · <a href="/oferta">Оферта</a></span><span>Сайт носит развлекательный характер и не заменяет консультацию специалиста</span></footer>
+</div>
+</body>
+</html>

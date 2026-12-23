@@ -91,8 +91,24 @@ app.post('/api/order', async (req, res) => {
   const c = cities[Number(b.person.cityId)];
   const cityName = [c.n, c.r, c.c].filter(Boolean).join(', ');
   if (!orders.enabled()) return res.status(503).json({ error: 'Прием оплаты подключается. Напишите нам на info@lunarius.ru, и мы сообщим, когда можно будет оформить заказ.' });
+  const product = String(b.product || 'prognoz');
+  const extra = {};
+  if (product !== 'prognoz' && !orders.PRODUCTS[product]) return res.status(400).json({ error: 'Неизвестный продукт' });
+  if (product === 'pair') {
+    try { readPerson(b.person2); } catch (e) { return res.status(400).json({ error: 'Партнер: ' + e.message }); }
+    extra.person2 = { name: String(b.person2.name || '').slice(0, 40), date: b.person2.date, time: b.person2.time || null };
+    extra.cityId2 = Number(b.person2.cityId);
+  }
+  if (product === 'date') {
+    const PRx = require('./lib/products');
+    if (!PRx.EVENTS[b.ev]) return res.status(400).json({ error: 'Выберите событие' });
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(b.from || ''))) return res.status(400).json({ error: 'Укажите, с какой даты подбирать' });
+    const f = new Date(b.from + 'T12:00:00Z'), now = Date.now();
+    if (f.getTime() < now - 86400000 * 2 || f.getTime() > now + 86400000 * 400) return res.status(400).json({ error: 'Дата начала: от сегодня до года вперед' });
+    extra.ev = b.ev; extra.from = b.from;
+  }
   try {
-    res.json(orders.createOrder({ person, cityId: Number(b.person.cityId), cityName, email, marketing: b.marketing === true, gift: b.gift === true }));
+    res.json(orders.createOrder({ product, person, cityId: Number(b.person.cityId), cityName, email, marketing: b.marketing === true, gift: b.gift === true, ...extra }));
   } catch (e) {
     console.log('Ошибка создания платежа:', e.message || e);
     res.status(502).json({ error: 'Не получилось создать платеж. Попробуйте еще раз через минуту.' });
@@ -121,7 +137,7 @@ app.post('/api/prognoz-file', (req, res) => {
   let st = orders.fileStatus(r.inv);
   if (st === 'none' || st === 'error') { orders.handlePaid(r, cities).catch(() => {}); st = 'pending'; }
   const pr = orders.fileProgress(r.inv);
-  res.json({ status: st, progress: st === 'ready' ? 100 : pr.progress, elapsed: pr.startedAt ? Math.round((Date.now() - pr.startedAt) / 1000) : 0, month: st === 'ready' ? orders.fileMonth(r.inv) : null });
+  res.json({ status: st, product: r.shp.Shp_p || 'prognoz', progress: st === 'ready' ? 100 : pr.progress, elapsed: pr.startedAt ? Math.round((Date.now() - pr.startedAt) / 1000) : 0, month: st === 'ready' ? orders.fileMonth(r.inv) : null });
 });
 app.get('/api/prognoz-file', (req, res) => {
   const r = paidFrom(req.query);
@@ -129,7 +145,8 @@ app.get('/api/prognoz-file', (req, res) => {
   const month = req.query.part === 'month' ? orders.fileMonth(r.inv) : null;
   const pdf = orders.fileData(r.inv, month ? 'month' : 'year');
   if (!pdf) return res.status(404).type('text/plain').send('Прогноз еще готовится, обновите страницу через минуту');
-  const [lat, ru] = month ? [`Lunarius-goroskop-${orders.MLAT[month] || 'mesyac'}.pdf`, `Гороскоп-${month}-Lunarius.pdf`] : ['Lunarius-prognoz-2027.pdf', 'Прогноз-2027-Lunarius.pdf'];
+  const pp = r.shp.Shp_p && orders.PRODUCTS[r.shp.Shp_p];
+  const [lat, ru] = pp ? [`Lunarius-${pp.file}.pdf`, `${pp.fileRu}-Lunarius.pdf`] : month ? [`Lunarius-goroskop-${orders.MLAT[month] || 'mesyac'}.pdf`, `Гороскоп-${month}-Lunarius.pdf`] : ['Lunarius-prognoz-2027.pdf', 'Прогноз-2027-Lunarius.pdf'];
   res.set('Content-Disposition', `attachment; filename="${lat}"; filename*=UTF-8''${encodeURIComponent(ru)}`);
   res.set('Cache-Control', 'private, no-store');
   res.type('application/pdf').send(pdf);
@@ -137,7 +154,7 @@ app.get('/api/prognoz-file', (req, res) => {
 // состояние приема оплаты (без персональных данных)
 let mailTestAt = 0;
 app.get('/api/robokassa-status', async (req, res) => {
-  const out = { enabled: orders.enabled(), test: process.env.ROBOKASSA_TEST === '1', smtp: Boolean(process.env.SMTP_PASS), unisender: Boolean(process.env.UNISENDER_KEY), marketingList: Boolean(process.env.UNISENDER_MARKETING_LIST), ai: Boolean(process.env.AI_API_KEY), events: orders.events };
+  const out = { subs: await subs.stats().catch((e) => String(e.message || e)), enabled: orders.enabled(), test: process.env.ROBOKASSA_TEST === '1', smtp: Boolean(process.env.SMTP_PASS), unisender: Boolean(process.env.UNISENDER_KEY), marketingList: Boolean(process.env.UNISENDER_MARKETING_LIST), ai: Boolean(process.env.AI_API_KEY), events: orders.events };
   if (req.query.smtp === '1') out.ports = await require('./lib/mailer').probe();
   // пробное письмо только на адрес владелицы, не чаще раза в 10 минут
   if (req.query.mail === '1') {
@@ -152,6 +169,40 @@ app.get('/api/robokassa-status', async (req, res) => {
 });
 app.post('/api/robokassa', express.urlencoded({ extended: false, limit: '20kb' }), robokassaResult);
 app.get('/api/robokassa', robokassaResult);
+// --- подписка на гороскоп на месяц
+const subs = require('./lib/subs');
+const PRm = require('./lib/products');
+const { sendMail: sendMailSub } = require('./lib/mailer');
+const subSig = (email) => require('crypto').createHmac('sha256', process.env.ROBOKASSA_PASS2 || 'x').update('unsub:' + email).digest('hex').slice(0, 24);
+// уведомления сервиса подписок Robokassa: пока записываем состав полей (без значений) и продлеваем по почте при верной подписи
+function robokassaSub(req, res) {
+  const q = { ...(req.query || {}), ...(req.body || {}) };
+  orders.logEvent('sub-notify', String(q.InvId || q.InvoiceID || ''), 'поля: ' + Object.keys(q).join(','));
+  const r = orders.checkResult(q);
+  const email = String(q.EMail || q.Email || q.email || '').trim().toLowerCase();
+  if (r.ok && email) subs.extend(email).then((ok) => orders.logEvent('sub-extend', r.inv, ok ? 'продлено' : 'подписчик не найден')).catch(() => {});
+  res.type('text/plain').send('OK' + (q.InvId || ''));
+}
+app.post('/api/robokassa-sub', express.urlencoded({ extended: false, limit: '20kb' }), robokassaSub);
+app.get('/api/robokassa-sub', robokassaSub);
+app.get('/api/otpiska', async (req, res) => {
+  const email = String(req.query.e || '').trim().toLowerCase();
+  if (!email || req.query.s !== subSig(email)) return res.status(403).type('text/plain; charset=utf-8').send('Ссылка недействительна. Напишите нам: info@lunarius.ru');
+  const n = await subs.cancel(email).catch(() => 0);
+  orders.logEvent('sub-cancel', '', n ? 'отменена' : 'не найдена');
+  res.type('text/html; charset=utf-8').send('<meta charset="utf-8"><body style="font-family:sans-serif;padding:40px">' + (n ? 'Подписка на гороскоп на месяц отменена. Новых списаний не будет.' : 'Активной подписки на этот адрес не нашли. Если списание прошло, напишите нам: info@lunarius.ru') + '</body>');
+});
+async function sendNextMonth(s, year, month) {
+  const c = cities[Number(s.city)];
+  const person = { name: s.name || '', date: s.date, time: s.time || null, lat: c.la, lon: c.lo, tz: c.tz };
+  const r = await PRm.makeMonth(person, [c.n, c.r, c.c].filter(Boolean).join(', '), year, month);
+  const link = `https://lunarius.ru/api/otpiska?e=${encodeURIComponent(s.email)}&s=${subSig(s.email)}`;
+  await sendMailSub({ to: s.email, subject: `Ваш гороскоп на ${r.monthName} ${year} от Lunarius`,
+    text: `${s.name ? s.name + ', здравствуйте!' : 'Здравствуйте!'}\n\nВаш личный гороскоп на ${r.monthName} ${year} во вложении (PDF).${s.plan === 'sub' ? `\n\nОтменить подписку: ${link}` : ''}\n\nLunarius.ru`,
+    attachments: [{ name: `Гороскоп-${r.monthName}-Lunarius.pdf`, latinName: `Goroskop-${orders.MLAT[r.monthName] || 'mesyac'}-Lunarius.pdf`, type: 'application/pdf', data: r.pdf }] });
+  orders.logEvent('sub-sent', s.inv, `${r.monthName} ${year}`);
+}
+setInterval(() => { subs.runMonthly(sendNextMonth).catch((e) => console.log('Подписка: ошибка рассылки', e.message || e)); }, 3 * 3600_000).unref();
 // служебное: повторная отправка и пример PDF (ключ ADMIN_KEY)
 const adminOk = (req) => process.env.ADMIN_KEY && req.query.key === process.env.ADMIN_KEY;
 app.get('/api/admin/prognoz', async (req, res) => {
