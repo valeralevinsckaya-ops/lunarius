@@ -133,6 +133,9 @@ def head():
     h = re.sub(r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{TITLE}">', h)
     h = re.sub(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{DESC}">', h)
     h = re.sub(r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="https://lunarius.ru{PATH}">', h)
+    # в шаблоне HEAD нет og:title/description/url: добавляем, если их нет
+    if 'og:title' not in h:
+        h = h.replace('<meta property="og:image"', f'<meta property="og:title" content="{TITLE}">\n<meta property="og:description" content="{DESC}">\n<meta property="og:url" content="https://lunarius.ru{PATH}">\n<meta property="og:image"', 1)
     return h.replace('</head>', CSS + '\n</head>', 1) + '</header>'
 
 FAQ = [
