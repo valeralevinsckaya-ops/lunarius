@@ -38,8 +38,7 @@ EXTRA_CSS = (
     '@media (max-width:640px){.plans,.others{grid-template-columns:1fr}}'
 )
 
-CONSENTS = '''<label class="ck"><input type="checkbox" id="ok1"><span>Я принимаю условия <a href="/oferta" target="_blank">публичной оферты</a></span></label>
-<label class="ck"><input type="checkbox" id="ok2"><span>Я соглашаюсь с <a href="/privacy#policy" target="_blank">Политикой конфиденциальности</a> и даю <a href="/privacy#consent" target="_blank">согласие на обработку персональных данных</a></span></label>
+CONSENTS = '''<label class="ck"><input type="checkbox" id="ok2" checked><span>Я соглашаюсь с <a href="/privacy#policy" target="_blank">Политикой конфиденциальности</a> и даю <a href="/privacy#consent" target="_blank">согласие на обработку персональных данных</a></span></label>
 <label class="ck"><input type="checkbox" id="ok3"><span>Хочу получать на почту новости, полезные материалы и предложения Lunarius и даю <a href="/privacy#marketing" target="_blank">согласие на получение рассылок</a> (по желанию, отписаться можно в любой момент)</span></label>'''
 
 
@@ -117,7 +116,7 @@ JS = '''<script>
       if ($('ev')) { body.ev = $('ev').value; if (!body.ev) throw new Error('Выберите событие'); body.from = $('from').value; var pr = document.querySelector('input[name=per]:checked'); body.months = pr ? +pr.value : 3; if (!body.from) throw new Error('Укажите, с какой даты подбирать'); }
       body.email = $('em').value.trim();
       if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(body.email)) throw new Error('Проверьте адрес почты');
-      if (!$('ok1').checked || !$('ok2').checked) throw new Error('Отметьте согласие с офертой и на обработку данных');
+      if (!$('ok2').checked) throw new Error('Отметьте согласие на обработку персональных данных');
       if (body.product === 'sub' && !$('okr').checked) throw new Error('Отметьте согласие на ежемесячное списание');
     } catch (er) { $('err').textContent = er.message; return; }
     $('go').disabled = true; goal(CFG.goal + '_order');
@@ -151,7 +150,7 @@ def build(slug, crumb, h1, h1em, lead, chips, price_line, benefits, form_inner, 
                      for s, (t, d, pr, tg, im) in OTHERS.items() if s != slug and (s in LIVE or s == 'prognoz-2027'))
     form = (f'<form class="of glass" id="of" novalidate><h2 id="order">Заказать</h2>{form_inner}'
             f'<label for="em">Почта для PDF</label><input type="email" id="em" autocomplete="email" placeholder="name@example.ru">'
-            f'{CONSENTS}<button type="submit" id="go">{btn}</button><p class="err" id="err" role="alert"></p>'
+            f'{CONSENTS}<button type="submit" id="go">{btn}</button><p class="ofr" style="font-size:13px;line-height:1.4;color:#6B6480;margin:8px 0 0;text-align:center">Нажимая «Оплатить», вы принимаете условия <a href="/oferta" target="_blank">публичной оферты</a></p><p class="err" id="err" role="alert"></p>'
             '<ul class="trust">' + ''.join(f'<li>{x}</li>' for x in trust) + '</ul></form>')
     body = (
         f'<main>\n<p class="crumbs"><a href="/">Главная</a> · {crumb}</p>'

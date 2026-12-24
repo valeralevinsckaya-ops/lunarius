@@ -129,10 +129,9 @@ FORM = f'''<form class="of glass" id="of" novalidate>
 <label for="ct">Город рождения</label><input type="text" id="ct" list="cl" autocomplete="off" placeholder="Начните вводить город">
 <datalist id="cl"></datalist>
 <label for="em">Почта для прогноза</label><input type="email" id="em" autocomplete="email" placeholder="name@example.ru">
-<label class="ck"><input type="checkbox" id="ok1"><span>Я принимаю условия <a href="/oferta" target="_blank">публичной оферты</a></span></label>
-<label class="ck"><input type="checkbox" id="ok2"><span>Я соглашаюсь с <a href="/privacy#policy" target="_blank">Политикой конфиденциальности</a> и даю <a href="/privacy#consent" target="_blank">согласие на обработку персональных данных</a></span></label>
+<label class="ck"><input type="checkbox" id="ok2" checked><span>Я соглашаюсь с <a href="/privacy#policy" target="_blank">Политикой конфиденциальности</a> и даю <a href="/privacy#consent" target="_blank">согласие на обработку персональных данных</a></span></label>
 <label class="ck"><input type="checkbox" id="ok3"><span>Хочу получать на почту новости, полезные материалы и предложения Lunarius и даю <a href="/privacy#marketing" target="_blank">согласие на получение рассылок</a> (по желанию, отписаться можно в любой момент)</span></label>
-<button type="submit" id="go" data-gp="Оплатить {GIFT_PRICE} ₽">Оплатить {PRICE} ₽</button>
+<button type="submit" id="go" data-gp="Оплатить {GIFT_PRICE} ₽">Оплатить {PRICE} ₽</button><p class="ofr" style="font-size:13px;line-height:1.4;color:#6B6480;margin:8px 0 0;text-align:center">Нажимая «Оплатить», вы принимаете условия <a href="/oferta" target="_blank">публичной оферты</a></p>
 <p class="err" id="err" role="alert"></p>
 <ul class="trust"><li>Разовая оплата, без подписок</li><li>PDF через 1-2 минуты на странице и копия на почту</li><li>Вернем деньги, если прогноз не придет за сутки</li><li>Оплата картой или СБП через Robokassa, чек от самозанятой</li></ul>
 </form>'''
@@ -185,7 +184,7 @@ JS = '''<script>
     if (!tm && !$('tu').checked) { $('err').textContent = 'Укажите время рождения или отметьте «Не знаю точного времени»'; return; }
     if (city == null) { $('err').textContent = 'Выберите город рождения из подсказок'; return; }
     if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(em)) { $('err').textContent = 'Проверьте адрес почты'; return; }
-    if (!$('ok1').checked || !$('ok2').checked) { $('err').textContent = 'Отметьте согласие с офертой и на обработку данных'; return; }
+    if (!$('ok2').checked) { $('err').textContent = 'Отметьте согласие на обработку персональных данных'; return; }
     $('go').disabled = true;
     try { if (window.ym) ym(114224190, 'reachGoal', 'prognoz_order'); } catch (er) {} try { (window._tmr = window._tmr || []).push({ type: 'reachGoal', id: 3830857, goal: 'prognoz_order' }); } catch (er) {}
     fetch('/api/order', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ consent: true, offer: true, gift: gift, marketing: $('ok3').checked, email: em, person: { name: $('nm').value.trim(), date: d, time: tm || null, cityId: city } }) })
