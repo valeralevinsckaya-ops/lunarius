@@ -37,8 +37,8 @@ GROUPS = [
     ]),
     ('Знаки', '/signs', [
         ('Гороскоп на месяц', '/goroskop-na-mesyac', 'hl'),
-        ('Гороскоп на январь 2027', '/goroskop-na-yanvar-2027'),
         ('12 знаков зодиака', '/signs'),
+        ('Гороскоп на январь 2027', '/goroskop-na-yanvar-2027'),
         ('Стихии', '/elements'),
     ]),
     ('Календари', '/kalendar-strizhek', [
