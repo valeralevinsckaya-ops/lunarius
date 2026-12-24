@@ -1,14 +1,14 @@
 /* Оживающие знаки: в покое картинка, при наведении на карточку играет ролик.
    Карточка не двигается. На телефоне ролик играет, когда карточка видна на экране. */
 (function () {
-  var V = { 'aries-v': '/video/znaki/aries.mp4' };
+  var V = { aries: '/video/znaki/aries.mp4?v=2' };
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var hover = matchMedia('(hover: hover)').matches;
   var io = !hover && 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
     es.forEach(function (e) { e.isIntersecting ? e.target._zp() : e.target._zs(); });
   }, { threshold: 0.6 }) : null;
   document.querySelectorAll('img').forEach(function (img) {
-    var m = (img.getAttribute('src') || '').match(/\/img\/([a-z]+-v)\.webp$/);
+    var m = (img.getAttribute('src') || '').match(/\/img\/([a-z]+)\.webp$/);
     if (!m || !V[m[1]]) return;
     var box = img.parentElement;
     if (img.getBoundingClientRect().width < 100 && img.width < 100) return;
@@ -17,7 +17,7 @@
     var v = document.createElement('video');
     v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none';
     v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
-    v.poster = img.getAttribute('src');
+    
     v.style.cssText = 'position:absolute;left:' + img.offsetLeft + 'px;top:' + img.offsetTop + 'px;width:' + img.offsetWidth + 'px;height:' + img.offsetHeight +
       'px;object-fit:' + cs.objectFit + ';object-position:' + cs.objectPosition + ';border-radius:' + cs.borderRadius + ';opacity:0;transition:opacity .25s;pointer-events:none';
     box.appendChild(v);
