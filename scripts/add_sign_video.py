@@ -3,7 +3,7 @@
 import glob, os, re
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'public')
-SIGNS = ['aries', 'taurus', 'cancer', 'gemini']  # знаки, для которых есть ролик в /video/znaki/
+SIGNS = ['aries', 'taurus', 'cancer', 'gemini', 'leo']  # знаки, для которых есть ролик в /video/znaki/
 import hashlib
 _JS = os.path.join(ROOT, 'js', 'znaki-video.js')
 VER = hashlib.md5(open(_JS, 'rb').read()).hexdigest()[:8]  # метка версии: после правки скрипта браузеры берут новый

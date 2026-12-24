@@ -1,7 +1,7 @@
 /* Оживающие знаки: в покое картинка, при наведении на карточку играет ролик.
    Карточка не двигается. На телефоне ролик играет, когда карточка видна на экране. */
 (function () {
-  var V = { aries: '/video/znaki/aries.mp4?v=2', taurus: '/video/znaki/taurus.mp4', cancer: '/video/znaki/cancer.mp4', gemini: '/video/znaki/gemini.mp4' };
+  var V = { aries: '/video/znaki/aries.mp4?v=2', taurus: '/video/znaki/taurus.mp4', cancer: '/video/znaki/cancer.mp4', gemini: '/video/znaki/gemini.mp4', leo: '/video/znaki/leo.mp4' };
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var hover = matchMedia('(hover: hover)').matches;
   var io = !hover && 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
@@ -19,7 +19,7 @@
     v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
     
     v.style.cssText = 'position:absolute;left:' + img.offsetLeft + 'px;top:' + img.offsetTop + 'px;width:' + img.offsetWidth + 'px;height:' + img.offsetHeight +
-      'px;object-fit:' + cs.objectFit + ';object-position:' + cs.objectPosition + ';border-radius:' + cs.borderRadius + ';opacity:0;transition:opacity .25s;pointer-events:none';
+      'px;object-fit:' + cs.objectFit + ';object-position:' + cs.objectPosition + ';border-radius:' + cs.borderRadius + ';opacity:0;transition:opacity .45s;pointer-events:none';
     box.appendChild(v);
     var fit = function () { v.style.left = img.offsetLeft + 'px'; v.style.top = img.offsetTop + 'px'; v.style.width = img.offsetWidth + 'px'; v.style.height = img.offsetHeight + 'px'; };
     var t;
@@ -32,7 +32,7 @@
     };
     var stop = function () {
       v.style.opacity = '0';
-      t = setTimeout(function () { v.pause(); try { v.currentTime = 0; } catch (e) {} }, 260);
+      t = setTimeout(function () { v.pause(); try { v.currentTime = 0; } catch (e) {} }, 480);
     };
     var card = img.closest('a') || box;
     if (hover) { card.addEventListener('mouseenter', play); card.addEventListener('mouseleave', stop); }
