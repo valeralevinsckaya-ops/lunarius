@@ -172,8 +172,7 @@ def build(slug, crumb, h1, h1em, lead, chips, price_line, benefits, form_inner, 
         f'<div class="sticky" id="sticky"><a class="btn-buy" href="#order">{cta_text}</a></div>'
         + (JS % (json.dumps(cfg, ensure_ascii=False), MOSCOW)) + '</main>'
     )
-    ld = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': re.sub('<[^>]+>', '', a)}} for q, a in faq]}
-    body = body.replace('</main>', f'</main><script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>', 1)
+    # FAQPage добавляет add_meta.py по блоку #faq (второй такой же блок давал дубль разметки)
     for w in ['очень', 'самый', 'особенно', 'именно', 'одна из', 'настоящий', 'идеальный', 'сейчас', 'обычно', 'ё', '—']:
         assert w not in re.sub('<[^>]+>', ' ', body).lower(), (slug, w)
     if slug not in LIVE:

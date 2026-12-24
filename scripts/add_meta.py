@@ -107,7 +107,7 @@ def process(path):
     parts = u.strip('/').split('/')
     if u == '/':
         ld.append({'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'Lunarius', 'alternateName': 'Спидометр совместимости', 'url': SITE + '/', 'inLanguage': 'ru'})
-        ld.append({'@context': 'https://schema.org', '@type': 'Organization', 'name': 'Lunarius', 'url': SITE + '/', 'logo': SITE + '/icon-512.png', 'email': 'info@lunarius.ru'})
+        ld.append({'@context': 'https://schema.org', '@type': 'Organization', 'name': 'Lunarius', 'url': SITE + '/', 'logo': SITE + '/icon-512.png', 'email': 'info@lunarius.ru', 'sameAs': ['https://vk.ru/lunarius_ru', 'https://dzen.ru/id/6b0010a0eb5aac0b0229cc87', 'https://www.youtube.com/@lunarius-ru', 'https://ru.pinterest.com/lunarius_ru/']})
     elif 'BreadcrumbList' not in s:
         crumbs = [('Главная', '/')]
         if parts[0] in SECTIONS and len(parts) > 1:
@@ -226,3 +226,4 @@ _rp2.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'add_sign
 _rp2.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'add_haircut_links.py'), run_name='__main__')
 _rp2.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'add_birthdate_default.py'), run_name='__main__')
 _rp2.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'add_img_alt.py'), run_name='__main__')
+_rp2.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'add_product_ld.py'), run_name='__main__')
