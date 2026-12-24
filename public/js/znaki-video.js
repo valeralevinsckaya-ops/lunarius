@@ -1,7 +1,7 @@
 /* Оживающие знаки: в покое картинка, при наведении на карточку играет ролик.
    Карточка не двигается. На телефоне ролик играет, когда карточка видна на экране. */
 (function () {
-  var V = { aries: '/video/znaki/aries.mp4?v=2', taurus: '/video/znaki/taurus.mp4', cancer: '/video/znaki/cancer.mp4', gemini: '/video/znaki/gemini.mp4', leo: '/video/znaki/leo.mp4', libra: '/video/znaki/libra.mp4' };
+  var V = { aries: '/video/znaki/aries.mp4?v=2', taurus: '/video/znaki/taurus.mp4', cancer: '/video/znaki/cancer.mp4', gemini: '/video/znaki/gemini.mp4', leo: '/video/znaki/leo.mp4', libra: '/video/znaki/libra.mp4', virgo: '/video/znaki/virgo.mp4' };
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var hover = matchMedia('(hover: hover)').matches;
   var io = !hover && 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
