@@ -222,3 +222,4 @@ _rp2.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'add_prog
 # перелинковка на платные продукты (баннер по теме и карточки в конце страницы)
 _rp2.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'add_product_links.py'), run_name='__main__')
 _rp2.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'add_haircut_links.py'), run_name='__main__')
+_rp2.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'add_birthdate_default.py'), run_name='__main__')
