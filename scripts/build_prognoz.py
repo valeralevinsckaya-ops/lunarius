@@ -236,8 +236,8 @@ body = (
     f'<div class="sticky" id="sticky"><a class="btn-buy" href="#order" data-goal="prognoz_cta">Получить прогноз за {PRICE} ₽</a></div>'
     + JS + '</main>'
 )
-page('prognoz-2027/index.html', 'Прогноз на 2027 год по дате рождения: личный, по натальной карте | Lunarius',
-     'Личный астрологический прогноз на 2027 год по дате рождения: лучшие месяцы для любви, работы и денег, прогноз на каждый месяц и важные даты. PDF через 2 минуты, 490 рублей.',
+page('prognoz-2027/index.html', 'Прогноз на 2027 год по дате рождения и натальной карте | Lunarius',
+     'Личный прогноз на 2027 год по дате рождения: лучшие месяцы для любви, работы и денег, прогноз на каждый месяц и важные даты. Готово за 2 минуты, 490 рублей.',
      '/prognoz-2027', body, CSS)
 
 # --- после оплаты
@@ -412,5 +412,5 @@ oferta_body = (
     '<div class="doc glass">' + ''.join(f'<h2>{h}</h2>' + ''.join(f'<p>{p}</p>' for p in ps) for h, ps in OFERTA) + '</div>'
     '</main>'
 )
-page('oferta.html', 'Публичная оферта | Lunarius', f'Публичная оферта Lunarius: {OFFER_LEAD}. Стоимость, порядок оплаты, возврат, сведения об исполнителе.', '/oferta', oferta_body, CSS)
+page('oferta.html', 'Публичная оферта | Lunarius', f'Оферта Lunarius: {OFFER_LEAD}. Стоимость, оплата, возврат, исполнитель.', '/oferta', oferta_body, CSS)
 print('prognoz ok')
