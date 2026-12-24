@@ -3,7 +3,7 @@
 import glob, os, re
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'public')
-SIGNS = ['aries']  # знаки, для которых есть ролик в /video/znaki/
+SIGNS = ['aries', 'taurus']  # знаки, для которых есть ролик в /video/znaki/
 TAG = '<script src="/js/znaki-video.js" defer></script>'
 
 n = 0
