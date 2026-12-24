@@ -153,6 +153,10 @@ FAQ = [
 faq_html = '<section id="faq" class="sec glass">' + ''.join(f'<div class="wide"><h3>{q}</h3><p>{a}</p></div>' for q, a in FAQ) + '</section>'
 ld = json.dumps({'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in FAQ]}, ensure_ascii=False)
 
+ld_bc = json.dumps({'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+    {'@type': 'ListItem', 'position': 1, 'name': 'Главная', 'item': 'https://lunarius.ru/'},
+    {'@type': 'ListItem', 'position': 2, 'name': 'Лунный календарь стрижек', 'item': 'https://lunarius.ru' + PATH}]}, ensure_ascii=False)
+
 signs_rows = ''.join(
     f'<li><b>Луна в {LOC[k]}</b> ({"благоприятно" if k in GOOD_SIGNS else ("неблагоприятно" if k in BAD_SIGNS else "нейтрально")}): {v}</li>'
     for k, v in SIGN_TXT.items())
@@ -187,6 +191,7 @@ body = f'''<main>
 <div class="cta" style="margin-top:36px"><b>Узнайте, каким будет ваш 2027 год</b><a href="/prognoz-2027">Личный прогноз на 2027</a></div>
 <p style="margin:24px 0 0;font-size:15px;color:#5E5675">Читайте также: <a href="/luna">Луна в знаках зодиака</a>, <a href="/natal">натальная карта онлайн</a>, <a href="/">совместимость по дате рождения</a>, <a href="/signs">знаки зодиака</a>.</p>
 </main>
+<script type="application/ld+json">{ld_bc}</script>
 <script type="application/ld+json">{ld}</script>
 <script>
 (function(){{
