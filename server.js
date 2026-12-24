@@ -79,12 +79,20 @@ app.post('/api/natal', (req, res) => {
 
 // --- годовой прогноз: заказ, оплата Robokassa, отправка PDF
 const orders = require('./lib/orders');
-const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;
+// Robokassa принимает почту только латиницей: убираем невидимые символы и пробелы,
+// русские буквы, похожие на латинские (а, е, о, р, с, у, х, к, м, т, н, в), меняем на латинские
+const EMAIL_RE = /^[A-Za-z0-9._%+'-]{1,64}@(?:[A-Za-z0-9-]{1,63}\.){1,8}[A-Za-z]{2,24}$/;
+const HOMO = { 'а': 'a', 'е': 'e', 'ё': 'e', 'о': 'o', 'р': 'p', 'с': 'c', 'у': 'y', 'х': 'x', 'к': 'k', 'м': 'm', 'т': 't', 'н': 'h', 'в': 'b', 'і': 'i' };
+function normEmail(v) {
+  return String(v || '').normalize('NFKC').replace(/[\s\u00ad\u200b-\u200f\u2060\ufeff]/g, '').toLowerCase()
+    .replace(/[аеёорсухкмтнві]/g, (ch) => HOMO[ch]).replace(/[＠]/g, '@').replace(/\.+$/, '');
+}
 app.post('/api/order', async (req, res) => {
   if (limited(req.ip)) return res.status(429).json({ error: 'Слишком много запросов, попробуйте через минуту' });
   const b = req.body || {};
   if (b.consent !== true || b.offer !== true) return res.status(400).json({ error: 'Нужно согласие с офертой и на обработку персональных данных' });
-  const email = String(b.email || '').trim().toLowerCase();
+  const email = normEmail(b.email);
+  if (/[^\x00-\x7f]/.test(email)) return res.status(400).json({ error: 'Адрес почты нужно написать латинскими буквами' });
   if (!EMAIL_RE.test(email)) return res.status(400).json({ error: 'Проверьте адрес электронной почты' });
   let person;
   try { person = readPerson(b.person); } catch (e) { return res.status(400).json({ error: e.message }); }
