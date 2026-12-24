@@ -50,7 +50,7 @@ def page_product(rel):
     name = os.path.basename(rel)
     if d == 'compat':
         return 'pair'
-    if d == 'signs':
+    if d == 'signs' or d.startswith('goroskop-na-'):
         return 'month'
     if d in ('ascendant', 'luna', 'venera', 'mars', 'merkuriy', 'saturn', 'doma', 'elements'):
         return 'natal'
@@ -170,7 +170,7 @@ def insert_banner(s, html, rel=''):
 
 def run():
     files = []
-    for d in ['blog', 'compat', 'signs', 'ascendant', 'luna', 'venera', 'mars', 'merkuriy', 'saturn', 'doma', 'elements']:
+    for d in ['blog', 'compat', 'signs', 'ascendant', 'luna', 'venera', 'mars', 'merkuriy', 'saturn', 'doma', 'elements', 'goroskop-na-yanvar-2027']:
         files += glob.glob(os.path.join(P, d, '*.html'))
     files += [os.path.join(P, f) for f in ['natal.html', 'kalendar-strizhek.html', 'index.html']]
     n = 0
