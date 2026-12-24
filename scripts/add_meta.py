@@ -221,5 +221,7 @@ import runpy as _rp2
 _rp2.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'add_prognoz_cta.py'), run_name='__main__')
 # перелинковка на платные продукты (баннер по теме и карточки в конце страницы)
 _rp2.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'add_product_links.py'), run_name='__main__')
+# оживающие знаки (ролик при наведении)
+_rp2.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'add_sign_video.py'), run_name='__main__')
 _rp2.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'add_haircut_links.py'), run_name='__main__')
 _rp2.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'add_birthdate_default.py'), run_name='__main__')
