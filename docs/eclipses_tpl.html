@@ -1,0 +1,309 @@
+<style>
+:root{--bg:#07040F;--ink:#fff;--sub:#BDB5D6;--violet:#6E56CF;--lilac:#B79CFF;--pink:#F2768A;--peach:#FFC9A8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Manrope,system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+@@BODY@@
+
+<style>
+.page{position:relative;isolation:isolate;height:100vh;height:100svh;min-height:640px;display:flex;flex-direction:column;overflow:hidden;
+  background:radial-gradient(70% 50% at 50% 0%,rgba(110,86,207,.28) 0%,rgba(110,86,207,0) 70%),var(--bg)}
+#sky{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.nav{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:26px clamp(18px,4.6vw,68px) 0;animation:quiet .6s .08s both}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px}
+.links{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:clamp(18px,3vw,42px);font-size:15px;font-weight:600}
+.links a{opacity:.85}.links a:hover{opacity:1}
+.btn-nav{background:#fff;color:#130A33;font-weight:700;font-size:14.5px;padding:10px 20px;border-radius:999px;transition:box-shadow .2s}
+.btn-nav:hover{box-shadow:0 0 0 4px rgba(255,255,255,.14)}
+.spacer{flex:.5 1 0}
+.hero{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 22px}
+.badge{position:relative;display:inline-flex;align-items:center;gap:11px;height:42px;padding:0 24px;border-radius:999px;margin:0;font-size:14.5px;font-weight:500;color:#B9B2CC;
+  background:linear-gradient(90deg,#1B1530,#0E0A1A 20%,#0B0814);animation:quiet .62s .24s both}
+.badge::after{content:"";position:absolute;inset:0;border-radius:inherit;border:1.4px solid var(--pink);box-shadow:inset 1px -2px 4px rgba(242,118,138,.95);
+  -webkit-mask-image:linear-gradient(9deg,#000 13%,rgba(0,0,0,.7) 24%,rgba(0,0,0,.2) 39%,transparent 50%);mask-image:linear-gradient(9deg,#000 13%,rgba(0,0,0,.7) 24%,rgba(0,0,0,.2) 39%,transparent 50%)}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--peach);box-shadow:0 0 9px rgba(255,150,110,.9)}
+.badge b{font-weight:600;color:#E4DEF5}
+h1{margin:30px 0 0;font-family:Oswald,sans-serif;font-weight:600;text-transform:uppercase;font-size:clamp(38px,6.1vw,96px);line-height:1.02;letter-spacing:.005em}
+h1 span{display:block;animation:title .82s cubic-bezier(.16,1,.3,1) .39s both}
+h1 span+span{animation-delay:.55s;background:linear-gradient(90deg,#fff 0%,#E7DCFF 30%,#FFB7A0 62%,#F2768A 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{margin:24px 0 0;font-size:clamp(15px,1.45vw,21px);line-height:1.6;color:var(--sub);max-width:680px;animation:quiet .65s .88s both}
+.actions{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap;justify-content:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:54px;padding:0 24px;border-radius:999px;font-size:17px;font-weight:700;transition:transform .2s,box-shadow .25s,filter .25s;animation:quiet .58s 1.04s both}
+.btn+.btn{animation-delay:1.13s}
+.btn:active{transform:translateY(1px)}
+.btn--primary{color:#2A0E1E;background:linear-gradient(180deg,#FF9C7A,#F2768A);border:1px solid rgba(255,255,255,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.btn--primary:hover{box-shadow:0 0 30px rgba(242,118,138,.7),inset 0 1px 0 rgba(255,255,255,.3)}
+.btn--ghost{color:#fff;border:1.1px solid transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(90deg,#5d5a6b 0%,#5a4d77 50%,#8a4a63 100%) border-box}
+.btn--ghost:hover{filter:brightness(1.3)}
+.strip{position:relative;z-index:2;margin:34px auto 0;width:min(900px,calc(100% - 32px));height:54px;border-radius:999px;overflow:hidden;flex:none;
+  border:1px solid rgba(255,190,170,.18);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 18px 50px rgba(242,118,138,.08);animation:trust .65s 1.3s both}
+.strip::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(90deg,#07040F 0,rgba(7,4,15,0) 10%,rgba(7,4,15,0) 90%,#07040F 100%)}
+.track{display:flex;width:max-content;height:100%;align-items:center;animation:marquee 40s linear infinite}
+.strip:hover .track{animation-play-state:paused}
+.it{display:flex;align-items:center;gap:10px;padding-right:44px;font-size:15.5px;font-weight:600;white-space:nowrap}
+.it em{font-style:normal;color:var(--sub);font-weight:500}
+.it u{text-decoration:none;width:18px;height:18px;border-radius:50%;flex:none}
+.u-sun{background:#07040F;box-shadow:0 0 0 2px #FFC9A8,0 0 10px 2px rgba(255,150,110,.9)}
+.u-ring{background:#07040F;box-shadow:inset 0 0 0 1px #07040F,0 0 0 4px #FFB08F,0 0 10px 4px rgba(255,150,110,.7);transform:scale(.72)}
+.u-moon{background:linear-gradient(120deg,#E7DCFF 30%,#7C6BB5 100%)}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes quiet{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+@keyframes title{from{opacity:0;clip-path:inset(0 0 100% 0);translate:0 .2em}to{opacity:1;clip-path:inset(0);translate:0 0}}
+@keyframes trust{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0)}}
+
+/* затмение у нижнего края */
+.zone{position:relative;z-index:0;flex:1 1 0;min-height:150px;pointer-events:none}
+.ecl{position:absolute;left:50%;top:34px;width:max(190vw,1500px);aspect-ratio:1;transform:translateX(-50%);animation:rise 2.4s cubic-bezier(.16,1,.3,1) both}
+@keyframes rise{from{transform:translateX(-50%) translateY(16vh);opacity:.2}to{transform:translateX(-50%);opacity:1}}
+.rays{position:absolute;inset:-9%;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,rgba(255,190,160,.0) 0deg,rgba(255,190,160,.55) .5deg,rgba(255,190,160,0) 1.3deg,rgba(183,156,255,.0) 2.2deg,rgba(183,156,255,.45) 2.6deg,rgba(183,156,255,0) 3.7deg);
+  -webkit-mask-image:radial-gradient(closest-side,transparent 90.5%,#000 91.8%,rgba(0,0,0,.35) 95%,transparent 100%);mask-image:radial-gradient(closest-side,transparent 90.5%,#000 91.8%,rgba(0,0,0,.35) 95%,transparent 100%);
+  filter:blur(3px);animation:spin 260s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.halo{position:absolute;inset:-4%;border-radius:50%;background:radial-gradient(closest-side,transparent 94%,rgba(255,170,140,.75) 96.2%,rgba(242,118,138,.4) 97.6%,rgba(124,92,255,.22) 99%,transparent 100%);filter:blur(14px);animation:breathe 5s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:.75}50%{opacity:1}}
+.disc{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 0%,#150C2E 0%,#07040F 9%,#05030B 100%);
+  box-shadow:0 -1px 2px #fff,0 -3px 10px #FFE6D6,0 -8px 34px #FFB08F,0 -18px 80px rgba(242,118,138,.9),0 -40px 170px rgba(183,156,255,.6),inset 0 3px 8px rgba(255,220,200,.9),inset 0 16px 60px rgba(242,118,138,.35),inset 0 60px 160px rgba(124,92,255,.22)}
+.flare{position:absolute;left:50%;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#fff;box-shadow:0 0 30px 14px rgba(255,255,255,.95),0 0 110px 50px rgba(255,180,150,.75),0 0 240px 110px rgba(242,118,138,.4);animation:flare 4.5s ease-in-out infinite}
+.flare::before,.flare::after{content:"";position:absolute;left:50%;top:50%;background:linear-gradient(90deg,transparent,#fff,transparent);transform:translate(-50%,-50%)}
+.flare::before{width:min(70vw,900px);height:2px;opacity:.85}
+.flare::after{width:2px;height:260px;background:linear-gradient(180deg,transparent,#fff,transparent);opacity:.7}
+@keyframes flare{0%,100%{transform:scale(.8);opacity:.8}50%{transform:scale(1.15);opacity:1}}
+
+@media (max-width:860px){
+  .links,.nav .btn-nav{display:none}
+  .nav{justify-content:center;padding-top:20px}
+  .badge{height:34px;font-size:12px;padding:0 16px}
+  h1{margin-top:20px;font-size:9.4vw}
+  .lead{margin-top:16px}
+  .actions{margin-top:22px;width:100%}.btn{flex:1 1 100%;height:50px;font-size:16px}
+  .strip{margin-top:24px;height:46px}
+  .it{font-size:13.5px;padding-right:30px}
+  .ecl{width:260vw;top:26px}
+}
+</style>
+<div class="page">
+  <canvas id="sky"></canvas>
+  <div class="hw">{{HEADER}}</div>
+  <div class="spacer"></div>
+  <main class="hero">
+    <p class="badge"><i></i><span><b>До ближайшего затмения</b> <span id="cd">6 февраля 2027</span></span></p>
+    <h1><span>Календарь затмений 2027</span><span>Как они повлияют на вас</span></h1>
+    <p class="lead">В 2027 году пять затмений: два солнечных и три лунных. Точные даты, время по Москве и сферы жизни, которые они затронут.</p>
+    <div class="actions">
+      <a class="btn btn--primary" href="/prognoz-2027">Личный прогноз на 2027 за 490 ₽</a>
+      <a class="btn btn--ghost" href="#calendar">Смотреть даты</a>
+    </div>
+  </main>
+  <section class="strip" aria-label="Даты затмений"><div class="track" id="track">{{TRACK}}</div></section>
+  <div class="zone" aria-hidden="true"><div class="ecl"><div class="rays"></div><div class="halo"></div><div class="disc"></div><div class="flare"></div></div></div>
+</div>
+
+<style>
+.cal{position:relative;padding:90px 18px 40px;background:linear-gradient(180deg,#05030B 0%,#0E0824 100%)}
+.in{max-width:1080px;margin:0 auto}
+h2{font-family:Oswald,sans-serif;font-weight:600;text-transform:uppercase;font-size:clamp(30px,4.4vw,56px);line-height:1.05;margin:0 0 12px}
+h2 em{font-style:normal;color:var(--pink)}
+.sub{color:var(--sub);font-size:17px;line-height:1.6;max-width:640px;margin:0 0 26px}
+.signs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 34px}
+.signs button{font:600 14px Manrope,sans-serif;color:#E4DEF5;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:9px 15px;cursor:pointer;transition:all .2s}
+.signs button:hover{background:rgba(255,255,255,.12)}
+.signs button.on{background:linear-gradient(90deg,#F2768A,#FF9C7A);color:#2A0E1E;border-color:transparent;box-shadow:0 0 22px rgba(242,118,138,.55)}
+.list{position:relative;display:grid;gap:16px}
+.list::before{content:"";position:absolute;left:43px;top:30px;bottom:30px;width:1px;background:linear-gradient(180deg,rgba(255,201,168,0),rgba(255,201,168,.5) 12%,rgba(183,156,255,.5) 88%,rgba(183,156,255,0))}
+.card{position:relative;display:grid;grid-template-columns:86px 190px 1fr;gap:22px;align-items:center;padding:24px 26px 24px 0;border-radius:26px;
+  background:linear-gradient(120deg,rgba(255,255,255,.075),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.12);
+  opacity:0;transform:translateY(34px);transition:opacity .7s,transform .7s,border-color .3s,box-shadow .3s}
+.card.in-view{opacity:1;transform:none}
+.card:hover{border-color:rgba(255,176,143,.5);box-shadow:0 20px 60px rgba(242,118,138,.14)}
+.card.main{background:linear-gradient(120deg,rgba(242,118,138,.20),rgba(124,92,255,.10) 60%,rgba(255,255,255,.02));border-color:rgba(255,176,143,.45)}
+.ico{justify-self:center;width:54px;height:54px;border-radius:50%;position:relative;z-index:1}
+.ico.total{background:#05030B;box-shadow:0 0 0 2px #FFE6D6,0 0 18px 5px #FFB08F,0 0 50px 14px rgba(242,118,138,.6)}
+.ico.annular{background:#05030B;box-shadow:0 0 0 7px #FFB08F,0 0 26px 10px rgba(255,150,110,.6);transform:scale(.8)}
+.ico.lunar{background:radial-gradient(circle at 35% 35%,#F3EEFF,#B79CFF 55%,#4B3A9C);box-shadow:0 0 26px 4px rgba(183,156,255,.5)}
+.ico.lunar::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(110deg,rgba(5,3,11,0) 35%,rgba(5,3,11,.72) 100%)}
+.when .d{font-family:Oswald,sans-serif;font-size:34px;line-height:1;text-transform:uppercase}
+.when .t{margin-top:8px;font-size:14px;color:var(--sub)}
+.tag{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--peach);margin-bottom:6px}
+.card h3{margin:0 0 8px;font-size:20px;font-weight:800}
+.card p{margin:0;font-size:15.5px;line-height:1.6;color:#D5CDEB}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.meta span{font-size:13px;padding:6px 11px;border-radius:10px;background:rgba(255,255,255,.07);color:#CFC5EE}
+.you{display:none;margin-top:12px;padding:12px 14px;border-radius:14px;background:rgba(242,118,138,.14);border:1px solid rgba(242,118,138,.4);font-size:15px;line-height:1.5}
+.you b{color:var(--peach)}
+.has-sign .you{display:block}
+.fine{font-size:13px;color:#8F86AD;margin:18px 0 0}
+.cta{padding:60px 18px 120px;background:#0E0824;text-align:center}
+.box{max-width:880px;margin:0 auto;padding:48px 28px;border-radius:32px;position:relative;overflow:hidden;
+  background:radial-gradient(80% 120% at 50% 120%,rgba(242,118,138,.5) 0%,rgba(124,92,255,.25) 45%,rgba(124,92,255,0) 75%),rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.14)}
+.box p{color:var(--sub);font-size:17px;line-height:1.6;max-width:560px;margin:0 auto 26px}
+.box .btn{animation:none}
+@media (max-width:860px){
+  .cal{padding-top:60px}
+  .list::before{display:none}
+  .card{grid-template-columns:54px 1fr;padding:20px;gap:14px 16px}
+  .body{grid-column:1/-1}
+  .when .d{font-size:28px}
+}
+</style>
+<section class="cal" id="calendar"><div class="in">
+  <h2>Пять затмений <em>2027 года</em></h2>
+  <p class="sub">Выберите свой знак зодиака, и в каждой карточке появится сфера жизни, которую заденет затмение.</p>
+  <div class="signs" id="signs"></div>
+  <div class="list" id="list">{{CARDS}}</div>
+  <p class="fine">Время московское. Сфера жизни рассчитана по знаку Солнца. Точнее она считается по натальной карте с временем и городом рождения.</p>
+</div></section>
+
+<style>
+.seo{padding:30px 18px 40px;background:radial-gradient(900px 600px at 100% 20%,rgba(197,178,247,.4),transparent 60%),radial-gradient(900px 600px at 0% 80%,rgba(242,180,120,.32),transparent 60%),#FBF8F3}
+.seo h2{margin-top:44px}
+.seo h2:first-child{margin-top:0}
+.sec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 40px;padding:34px 40px;border-radius:28px;
+  background:linear-gradient(135deg,rgba(255,255,255,.82),rgba(255,255,255,.55) 55%,rgba(255,255,255,.7));border:1.5px solid rgba(255,255,255,.98);box-shadow:0 20px 60px rgba(110,86,207,.10)}
+.sec h3{margin:0 0 8px;font-family:Oswald,sans-serif;font-weight:500;font-size:22px;text-transform:uppercase;letter-spacing:.02em;color:#5B44BD}
+.sec p{margin:0;font-size:15.5px;line-height:1.65;color:#4A4363}
+.sec .wide{grid-column:1/-1}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.do{padding:26px 28px;border-radius:24px;background:rgba(255,255,255,.7);border:1.5px solid #fff}
+.do b{display:block;font-family:Oswald,sans-serif;font-weight:500;font-size:22px;text-transform:uppercase;margin-bottom:10px}
+.do.yes b{color:#2E9C6B}.do.no b{color:#D9506A}
+.do ul{margin:0;padding-left:20px;font-size:15.5px;line-height:1.7;color:#4A4363}
+.faq details{border-radius:18px;background:rgba(255,255,255,.72);border:1.5px solid #fff;padding:0 22px;margin-bottom:10px}
+.faq summary{cursor:pointer;list-style:none;padding:18px 28px 18px 0;font-weight:800;font-size:17px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:0;top:12px;font-size:26px;font-weight:400;color:#6E56CF;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{margin:0 0 18px;font-size:15.5px;line-height:1.65;color:#4A4363}
+@media (max-width:860px){.sec{grid-template-columns:1fr;padding:24px 20px}.two{grid-template-columns:1fr}}
+</style>
+<section class="seo"><div class="in">
+  <h2>Почему затмения <em>важны</em></h2>
+  <div class="sec">
+    <div><h3>Что такое затмение</h3><p>Солнечное затмение случается в новолуние, когда Луна проходит между Землей и Солнцем и закрывает его диск. Лунное затмение случается в полнолуние, когда на Луну падает тень Земли. Так бывает не каждый месяц, а только когда новолуние или полнолуние совпадает с лунными узлами. В году бывает от четырех до семи затмений, в 2027 году их пять.</p></div>
+    <div><h3>Чем затмение отличается от новолуния и полнолуния</h3><p>В астрологии новолуние открывает месячный цикл, а полнолуние подводит его итог. Затмение делает то же, только в масштабе полугода. Поэтому события рядом с затмением запоминаются: решения, встречи и расставания в эти дни часто меняют ход следующих месяцев.</p></div>
+    <div><h3>Солнечное затмение: начало</h3><p>Солнечное затмение запускает новую тему. Что-то появляется в жизни впервые: работа, человек, идея, переезд. В 2027 году таких затмений два: 6 февраля в Водолее и 2 августа во Льве. Затмение 2 августа полное, его считают главным астрологическим событием года.</p></div>
+    <div><h3>Лунное затмение: завершение</h3><p>Лунное затмение показывает то, что давно назрело, и помогает поставить точку. В эти дни выше эмоции, чаще всплывают старые обиды и недосказанное. В 2027 году три полутеневых лунных затмения: 21 февраля, 18 июля и 17 августа. Полутеневые затмения мягче полных.</p></div>
+  </div>
+
+  <h2>Как затмения <em>влияют на человека</em></h2>
+  <div class="sec">
+    <div><h3>Кого затмение заденет сильнее</h3><p>Сильнее всего затмение чувствуют те, у кого в натальной карте есть планета, Асцендент или Середина неба рядом с градусом затмения, в пределах пяти градусов. Второй признак: день рождения в ту же неделю, что и затмение, или ровно через полгода от него. Остальным достаются фоновые перемены в одной из сфер жизни.</p></div>
+    <div><h3>В какой сфере ждать перемен</h3><p>Сферу показывает дом натальной карты, в который попадает затмение. Затмение в седьмом доме касается партнера и брака, во втором денег, в десятом карьеры. В календаре выше дом считается по знаку Солнца, это приблизительно. Точный дом зависит от времени и места рождения.</p></div>
+    <div><h3>Сколько длится влияние</h3><p>Затмение не срабатывает в один день. Тема начинает звучать за одну-две недели до даты и разворачивается до следующей пары затмений, то есть около полугода. Поэтому в день затмения может ничего не произойти, а главные события придут позже.</p></div>
+    <div><h3>Коридор затмений 2027</h3><p>Коридором называют дни между соседними затмениями. В 2027 году коридоров два: с 6 по 21 февраля и с 18 июля по 17 августа. Летний коридор длинный, в него попадают сразу три затмения. В это время события идут быстрее, а планы чаще меняются.</p></div>
+  </div>
+
+  <h2>Что делать в <em>дни затмений</em></h2>
+  <div class="two">
+    <div class="do yes"><b>Подходит</b><ul><li>наблюдать, что происходит, и записывать мысли</li><li>завершать старые дела и разбирать завалы</li><li>высыпаться и снижать нагрузку</li><li>обдумывать планы на полгода вперед</li></ul></div>
+    <div class="do no"><b>Лучше отложить</b><ul><li>свадьбу, крупные покупки и подписание договоров</li><li>резкие решения на эмоциях</li><li>плановые операции, если их можно перенести</li><li>выяснение отношений</li></ul></div>
+  </div>
+
+  <h2 id="faq">Частые <em>вопросы</em></h2>
+  <div class="faq">
+    <details><summary>Сколько затмений будет в 2027 году?</summary><p>Пять: кольцевое солнечное 6 февраля, полутеневые лунные 21 февраля, 18 июля и 17 августа, полное солнечное 2 августа.</p></details>
+    <details><summary>Когда солнечное затмение в августе 2027 года?</summary><p>2 августа 2027 года, максимум в 13:07 по московскому времени. Затмение полное, в 10 градусе Льва. Полную фазу увидят в Испании, Северной Африке и Египте, она продлится до 6 минут 23 секунд.</p></details>
+    <details><summary>Затмение действует, если его не видно в моем городе?</summary><p>В астрологии да. Влияние связывают с положением Солнца и Луны в знаках и домах карты, а не с тем, видно ли затмение на небе.</p></details>
+    <details><summary>Что такое коридор затмений?</summary><p>Период между двумя соседними затмениями. В 2027 году это 6-21 февраля и 18 июля - 17 августа. На эти дни не советуют назначать важные начинания.</p></details>
+    <details><summary>Как узнать, как затмение повлияет на меня?</summary><p>Нужна натальная карта с датой, временем и городом рождения. По ней видно, в какой дом попадает каждое затмение и какие планеты оно задевает. В личном прогнозе на 2027 год это уже посчитано.</p></details>
+  </div>
+  <p class="also">Читайте также: <a href="/kalendar-strizhek">лунный календарь стрижек на 2027 год</a>, <a href="/podbor-daty">подбор удачной даты</a>, <a href="/natal">натальная карта онлайн</a>, <a href="/signs">знаки зодиака</a>.</p>
+</div></section>
+<section class="cta" id="cta"><div class="box">
+  <h2>Что затмения значат <em>для вас</em></h2>
+  <p>В личном прогнозе на 2027 год затмения разобраны по вашей натальной карте: в какой дом попадает каждое и что с этим делать.</p>
+  <a class="btn btn--primary" href="/prognoz-2027">Заказать прогноз за 490 ₽</a>
+</div></section>
+
+{{SCRIPT}}
+
+<style>
+/* светлая версия в цветах сайта */
+:root{--bg:#FBF8F3;--ink:#2A2340;--sub:#5E5675}
+body{background:#FBF8F3}
+.page{background:radial-gradient(1000px 700px at 100% 0%,rgba(242,180,120,.6),transparent 60%),radial-gradient(1000px 800px at 0% 25%,rgba(197,178,247,.7),transparent 60%),radial-gradient(900px 600px at 50% 100%,rgba(242,118,138,.28),transparent 65%),#FBF8F3}
+.brand svg path{stroke:#6E56CF}.brand svg line{stroke:#2A2340}.brand svg circle{fill:#2A2340}
+.btn-nav{background:#6E56CF;color:#fff}.btn-nav:hover{box-shadow:0 0 0 4px rgba(110,86,207,.2)}
+.badge{background:rgba(255,255,255,.75);color:#5E5675;box-shadow:0 8px 30px rgba(110,86,207,.12)}
+.badge b{color:#2A2340}.badge i{background:#F2768A;box-shadow:0 0 9px rgba(242,118,138,.9)}
+h1 span+span{background:linear-gradient(90deg,#6E56CF 0%,#8E6BE0 35%,#F2768A 78%,#FF9C7A 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn--primary{color:#fff;background:linear-gradient(180deg,#F58A9B,#F2768A);border-color:rgba(255,255,255,.7);box-shadow:0 12px 30px rgba(242,118,138,.4),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn--primary:hover{box-shadow:0 14px 40px rgba(242,118,138,.65),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn--ghost{color:#2A2340;background:rgba(255,255,255,.7);border:1.1px solid rgba(110,86,207,.3)}
+.btn--ghost:hover{filter:none;background:#fff}
+.strip{border:1.5px solid rgba(255,255,255,.95);background:rgba(255,255,255,.62);box-shadow:0 18px 50px rgba(110,86,207,.14)}
+.strip::after{background:linear-gradient(90deg,rgba(255,255,255,.95) 0,rgba(255,255,255,0) 10%,rgba(255,255,255,0) 90%,rgba(255,255,255,.95) 100%)}
+.it em{color:#7A7291}
+.u-sun,.u-ring{background:#2A2340}
+.u-moon{background:linear-gradient(120deg,#C9BDF5 30%,#6E56CF 100%)}
+.page::after{content:"";position:absolute;left:0;right:0;bottom:0;height:30%;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(251,248,243,0) 0%,rgba(251,248,243,0) 38%,rgba(251,248,243,.14) 54%,rgba(251,248,243,.42) 70%,rgba(251,248,243,.78) 86%,#FBF8F3 100%)}
+.rays{background:repeating-conic-gradient(from 0deg,rgba(242,118,138,0) 0deg,rgba(242,118,138,.6) .5deg,rgba(242,118,138,0) 1.3deg,rgba(110,86,207,0) 2.2deg,rgba(110,86,207,.5) 2.6deg,rgba(110,86,207,0) 3.7deg)}
+.halo{background:radial-gradient(closest-side,transparent 94%,rgba(255,156,122,.9) 96.2%,rgba(242,118,138,.55) 97.6%,rgba(110,86,207,.3) 99%,transparent 100%)}
+.disc{background:radial-gradient(circle at 50% 0%,#5B44BD 0%,#3A2C7E 5%,#2A2340 13%,#241D3A 100%);
+  box-shadow:0 -1px 3px #fff,0 -4px 14px #fff,0 -10px 40px #FFB08F,0 -22px 90px rgba(242,118,138,.9),0 -50px 180px rgba(110,86,207,.6),inset 0 3px 10px rgba(255,230,214,.95),inset 0 18px 70px rgba(242,118,138,.45),inset 0 70px 180px rgba(142,107,224,.35)}
+.flare{box-shadow:0 0 30px 14px rgba(255,255,255,1),0 0 110px 50px rgba(255,176,143,.85),0 0 240px 110px rgba(242,118,138,.45)}
+.cal{padding-top:56px;background:radial-gradient(55% 300px at 50% 330px,rgba(242,118,138,.12) 0%,rgba(197,178,247,.14) 45%,rgba(197,178,247,0) 100%),radial-gradient(900px 600px at 0% 720px,rgba(197,178,247,.5),transparent 60%),radial-gradient(900px 600px at 100% 1100px,rgba(242,180,120,.4),transparent 60%),#FBF8F3}
+.cal .in>h2,.cal .in>.sub,.cal .signs{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}
+.cal.seen .in>h2,.cal.seen .in>.sub,.cal.seen .signs{opacity:1;transform:none}
+.cal.seen .in>.sub{transition-delay:.12s}.cal.seen .signs{transition-delay:.24s}
+.hero,.strip,.zone{will-change:transform,opacity}
+h2 em{color:#6E56CF}
+.signs button{color:#2A2340;background:rgba(255,255,255,.7);border:1.5px solid #fff;box-shadow:0 4px 14px rgba(110,86,207,.08)}
+.signs button:hover{background:#fff}
+.signs button.on{color:#fff;background:linear-gradient(90deg,#F2768A,#FF9C7A);box-shadow:0 8px 22px rgba(242,118,138,.45)}
+.list::before{background:linear-gradient(180deg,rgba(110,86,207,0),rgba(110,86,207,.45) 12%,rgba(242,118,138,.45) 88%,rgba(242,118,138,0))}
+.card{background:linear-gradient(135deg,rgba(255,255,255,.82),rgba(255,255,255,.55) 55%,rgba(255,255,255,.7));border:1.5px solid rgba(255,255,255,.98);box-shadow:0 20px 60px rgba(110,86,207,.10)}
+.card:hover{border-color:#fff;box-shadow:0 26px 70px rgba(110,86,207,.2)}
+.card.main{background:linear-gradient(120deg,rgba(242,118,138,.22),rgba(197,178,247,.35) 60%,rgba(255,255,255,.7));border-color:#fff}
+.ico.total,.ico.annular{background:#2A2340}
+.ico.total{box-shadow:0 0 0 2px #fff,0 0 18px 6px #FFB08F,0 0 50px 16px rgba(242,118,138,.6)}
+.ico.annular{box-shadow:0 0 0 7px #FF9C7A,0 0 26px 10px rgba(242,118,138,.5)}
+.ico.lunar{background:radial-gradient(circle at 35% 35%,#fff,#C9BDF5 50%,#6E56CF);box-shadow:0 0 26px 4px rgba(110,86,207,.35)}
+.ico.lunar::after{background:linear-gradient(110deg,rgba(42,35,64,0) 40%,rgba(42,35,64,.55) 100%)}
+.tag{color:#6E56CF}
+.card p{color:#4A4363}
+.meta span{background:rgba(110,86,207,.09);color:#5E5675}
+.you{background:rgba(242,118,138,.13);border-color:rgba(242,118,138,.45)}.you b{color:#D9506A}
+.fine{color:#8C84A3}
+.cta{background:#FBF8F3}
+.box{background:radial-gradient(80% 120% at 50% 120%,rgba(242,118,138,.45) 0%,rgba(197,178,247,.5) 45%,rgba(197,178,247,0) 80%),rgba(255,255,255,.7);border:1.5px solid #fff;box-shadow:0 30px 80px rgba(110,86,207,.14)}
+</style>
+<style>
+.hw{position:relative;z-index:6;width:100%;max-width:1248px;margin:0 auto;padding:0 24px;animation:quiet .6s .08s both}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:28px 0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#2A2340}
+.logo b{font-family:'Oswald','Oswald Fallback',sans-serif;font-size:26px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;line-height:1;display:block}
+.logo span{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#5B44BD;margin-top:4px;display:block}
+.ec-foot{background:#FBF8F3;padding:0 24px 60px}
+footer{max-width:1200px;margin:0 auto;padding:28px 0 0;border-top:1px solid rgba(110,86,207,.2);font-size:13px;color:#6B6380;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+footer a{text-decoration:underline}
+.also{margin:28px 0 0;font-size:15px;color:#5E5675}.also a{color:#5B44BD;text-decoration:underline}
+@media (max-width:860px){header{padding:18px 0}}
+</style>
+<script>
+// плавный переход первого экрана в календарь
+(function(){var hero=document.querySelector('.hero'),strip=document.querySelector('.strip'),zone=document.querySelector('.zone'),cal=document.getElementById('calendar');
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){cal.classList.add('seen');return}
+  function u(){var p=Math.max(0,Math.min(1,scrollY/innerHeight));
+    hero.style.transform='translateY('+(-p*40)+'px)';hero.style.opacity=1-p*1.25;
+    strip.style.opacity=1-p*1.6;
+    zone.style.transform='translateY('+(p*110)+'px)';zone.style.opacity=1-p*.85;
+    if(cal.getBoundingClientRect().top<innerHeight*.82)cal.classList.add('seen');}
+  addEventListener('scroll',u,{passive:true});u();})();
+</script>
+<style>
+/* планета ярче и растворяется в фоне */
+.zone{min-height:31vh}
+.disc{background:radial-gradient(circle at 50% 0%,#B79CFF 0%,#8E6BE0 2.2%,#6E56CF 5%,#4B3A9C 10%,#33276E 17%,#2A2340 30%);
+  box-shadow:0 -2px 4px #fff,0 -6px 22px #fff,0 -14px 54px #FFB08F,0 -30px 120px #F2768A,0 -60px 200px rgba(110,86,207,.4),inset 0 4px 12px #fff,inset 0 20px 70px rgba(255,150,125,.85),inset 0 80px 200px rgba(183,156,255,.55)}
+.halo{background:radial-gradient(closest-side,transparent 93.5%,rgba(255,156,122,1) 96%,rgba(242,118,138,.75) 97.6%,rgba(110,86,207,.45) 99%,transparent 100%);filter:blur(12px)}
+.rays{background:repeating-conic-gradient(from 0deg,rgba(242,118,138,0) 0deg,rgba(242,118,138,.8) .5deg,rgba(242,118,138,0) 1.3deg,rgba(110,86,207,0) 2.2deg,rgba(110,86,207,.7) 2.6deg,rgba(110,86,207,0) 3.7deg)}
+.flare{box-shadow:0 0 34px 16px #fff,0 0 130px 60px rgba(255,176,143,.95),0 0 280px 130px rgba(242,118,138,.55)}
+.page::after{height:21%;background:linear-gradient(180deg,rgba(251,248,243,0) 0%,rgba(251,248,243,.1) 18%,rgba(251,248,243,.32) 38%,rgba(251,248,243,.62) 60%,rgba(251,248,243,.88) 82%,#FBF8F3 100%)}
+@media (max-width:860px){.zone{min-height:200px}.page{min-height:820px}}
+</style>
+<div class="ec-foot">{{FOOTER}}</div>
