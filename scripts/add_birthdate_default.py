@@ -7,7 +7,11 @@ import os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUB = os.path.join(ROOT, 'public')
-JS = ("<!--bd--><script>(function(){function v(){var t=new Date();t.setFullYear(t.getFullYear()-18);"
+# iPhone (Safari) рисует поля даты и времени со своей минимальной шириной, и они вылезают за карточку формы
+CSS = ("<style>input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%;"
+       "box-sizing:border-box;display:block}input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and-time-value"
+       "{text-align:left;min-height:1.2em}.two>div{min-width:0}</style>")
+JS = ("<!--bd-->" + CSS + "<script>(function(){function v(){var t=new Date();t.setFullYear(t.getFullYear()-18);"
       "return t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2)}"
       "function f(e){var el=e.target;if(!el||el.type!=='date'||el.value||el.id==='from'||el.getAttribute('data-bd')==='0')return;"
       "var l=el.labels&&el.labels[0];if(l&&!/рожд/i.test(l.textContent))return;el.value=v()}"
