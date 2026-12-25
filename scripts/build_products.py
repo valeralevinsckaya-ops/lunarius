@@ -141,6 +141,9 @@ LIVE = {'sovmestimost-pary', 'prognoz-2027', 'podbor-daty', 'rasshifrovka-nataln
 
 # дополнительный блок под превью (по странице)
 EVENTS_LIST = ['Свадьба', 'Свидание или важный разговор', 'Переезд', 'Ремонт и новоселье', 'Подписание договора', 'Собеседование и переговоры', 'Новая работа', 'Запуск дела', 'Крупная покупка', 'Учеба и экзамены', 'Поездка или отпуск']
+# блок набора после формы (по странице): ведет на /prognoz-2027 с отмеченным набором
+AFTER_FORM = {'rasshifrovka-natalnoy-karty': '<div class="bnd glass" id="nabor"><div class="cv"><img src="/img/produkty/rasshifrovka-natalnoy-karty-1.webp" alt="Обложка расшифровки натальной карты" width="595" height="842" loading="lazy"><img src="/prognoz-2027/primer-1.webp" alt="Обложка прогноза на 2027 год" width="595" height="842" loading="lazy"></div><div><span class="tg">Акция</span><h2>Расшифровка карты <em>и прогноз на 2027 год</em></h2><p>Расшифровка объяснит ваш характер, ваши сильные стороны и ваш стиль в любви и в деньгах, а прогноз покажет, что вас ждет в 2027 году. Оба PDF строятся по одной дате рождения и приходят сразу после оплаты. В подарок подробный гороскоп на январь.</p></div><div class="act"><div class="pr"><b>990 ₽</b><s>1\xa0280 ₽</s></div><a class="btn-buy" href="/prognoz-2027?nabor=1#order" onclick="try{ym(114224190,\'reachGoal\',\'prognoz_bundle\')}catch(e){}">Забрать со скидкой</a></div></div>'}
+BUNDLE_CSS = ".bnd{margin:28px 0 0;padding:30px 34px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px 34px;align-items:center}.bnd .cv{display:flex;align-items:center}.bnd .cv img{width:118px;height:auto;border-radius:10px;box-shadow:0 14px 30px rgba(62,44,143,.22);background:#fff}.bnd .cv img+img{margin-left:-34px;transform:rotate(5deg) translateY(6px)}.bnd .tg{display:inline-block;padding:5px 12px;border-radius:999px;background:#2A2340;color:#fff;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin:0 0 10px}.bnd h2{margin:0 0 8px;font-size:26px}.bnd p{margin:0;font-size:15.5px;color:#4A4166}.bnd .pr{display:flex;align-items:baseline;gap:10px;margin:0 0 10px;justify-content:flex-end}.bnd .pr b{font-family:'Oswald','Oswald Fallback',sans-serif;font-size:44px;font-weight:600;color:#5B44BD;line-height:1;white-space:nowrap}.bnd .pr s{font-size:18px;color:#8A82A0;white-space:nowrap}.bnd .act{text-align:right}@media (max-width:980px){.bnd{grid-template-columns:auto minmax(0,1fr)}.bnd .act{grid-column:1/-1;text-align:left}.bnd .pr{justify-content:flex-start}}@media (max-width:640px){.bnd{grid-template-columns:1fr;padding:22px 20px;border-radius:24px}.bnd h2{font-size:26px}.bnd .act .btn-buy{width:100%;display:flex;align-items:center;justify-content:center;text-align:center}}"
 EXTRA_BLOCK = {'podbor-daty': '<div class="evs"><b>Для каких событий</b>' + ''.join(f'<span>{e}</span>' for e in EVENTS_LIST) + '</div>'}
 
 
@@ -162,7 +165,7 @@ def build(slug, crumb, h1, h1em, lead, chips, price_line, benefits, form_inner, 
         + ''.join(f'<li>{x}</li>' for x in benefits) +
         f'</ul><div class="pv">' + ''.join(f'<img src="/img/produkty/{slug}-{n}.webp" alt="Пример PDF, страница {n}" width="397" height="561" loading="lazy">' for n in PV[slug]) + '</div>'
         '<p class="pvc">Пример PDF для вымышленной Анны. В вашем файле будут ваши данные и расчеты.</p>' + EXTRA_BLOCK.get(slug, '') +
-        f'<div class="price">{price_line}</div></div>' + form + '</div>'
+        f'<div class="price">{price_line}</div></div>' + form + '</div>' + AFTER_FORM.get(slug, '') +
         '<h2>Как это <em>работает</em></h2><div class="sec glass">'
         + ''.join(f'<div><h3>{i + 1}. {a}</h3><p>{b}</p></div>' for i, (a, b) in enumerate(how)) + '</div>'
         '<h2>Частые <em>вопросы</em></h2><section id="faq" class="sec glass">'
@@ -177,7 +180,7 @@ def build(slug, crumb, h1, h1em, lead, chips, price_line, benefits, form_inner, 
         assert w not in re.sub('<[^>]+>', ' ', body).lower(), (slug, w)
     if slug not in LIVE:
         return
-    page(f'{slug}.html', title, desc, '/' + slug, body, CSS + EXTRA_CSS)
+    page(f'{slug}.html', title, desc, '/' + slug, body, CSS + EXTRA_CSS + (BUNDLE_CSS if slug in AFTER_FORM else ''))
 
 
 PV = {'sovmestimost-pary': (1, 3), 'rasshifrovka-natalnoy-karty': (1, 2), 'podbor-daty': (1, 2), 'goroskop-na-mesyac': (1, 2)}
