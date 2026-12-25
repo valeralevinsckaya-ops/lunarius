@@ -130,7 +130,8 @@ def sign_page(slug):
     t = D.T[slug]
     cal, good, bad = calendar(i)
     path = f'{BASE}/{slug}'
-    title = f'Гороскоп на январь 2027: {name}'
+    title = f'Гороскоп на январь 2027 для {gen}: любовь, работа, удачные дни'
+    h1 = f'Гороскоп на январь 2027: {name}'
     desc = f'Гороскоп на январь 2027 для знака {name}: любовь, работа, деньги и здоровье, благоприятные и напряженные дни, ключевые даты месяца.'
     if len(desc) > 160:
         desc = desc[:157].rsplit(' ', 1)[0] + '...'
@@ -164,7 +165,7 @@ def sign_page(slug):
         f'</section><h2>Январь для других <em>знаков</em></h2><div class="grid gm-hub">{others}</div>'
     )
     ld = [
-        {'@context': 'https://schema.org', '@type': 'Article', 'headline': title, 'description': desc, 'inLanguage': 'ru',
+        {'@context': 'https://schema.org', '@type': 'Article', 'headline': h1, 'description': desc, 'inLanguage': 'ru',
          'datePublished': '2026-12-24', 'dateModified': '2026-12-24', 'author': {'@type': 'Organization', 'name': 'Lunarius'},
          'publisher': {'@type': 'Organization', 'name': 'Lunarius', 'url': SITE}, 'mainEntityOfPage': SITE + path, 'image': f'{SITE}/img/{img}.webp'},
         {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq]},
