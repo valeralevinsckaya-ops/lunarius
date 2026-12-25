@@ -2,7 +2,8 @@
  * Lunarius: выгрузка Яндекс Директа в таблицу «Lunarius: расходы».
  * Лист «Директ: по дням» — день × кампания: показы, клики, расход без НДС и с НДС.
  * Лист «Директ: баланс» — остаток на общем счете при каждом обновлении.
- * Обновление каждый час (триггер ставит функция setupHourly).
+ * Лист «Robokassa: оплаты» — каждая оплата с сайта (doPost, веб-приложение).
+ * Обновление по кнопке: меню «Директ», пункт «Обновить сейчас» (решение владелицы 25.12).
  *
  * Токен хранится в свойствах скрипта (DIRECT_TOKEN), его вводит владелица
  * через меню «Директ», пункт «Ввести токен». В коде токена нет.
@@ -19,7 +20,6 @@ function onOpen() {
   SpreadsheetApp.getUi().createMenu('Директ')
     .addItem('Обновить сейчас', 'updateAll')
     .addItem('Ввести токен', 'askToken')
-    .addItem('Включить обновление каждый час', 'setupHourly')
     .addToUi();
 }
 
@@ -185,3 +185,48 @@ function updateBalance() {
 }
 
 function round2_(x) { return Math.round(x * 100) / 100; }
+
+/* ---------- оплаты Robokassa (веб-приложение: сервер lunarius.ru шлет сюда каждую оплату) ---------- */
+
+var HOOK_KEY = 'VfzmTBEXWrcNGctm3UPlLt9Zq7PAPXw0';
+var SHEET_PAY = 'Robokassa: оплаты';
+var PAY_HEAD = ['Дата и время (Москва)', 'Операция', '№ заказа', 'Продукт', 'Сумма оплаты, ₽', 'Комиссия Robokassa, ₽', 'Движение по балансу, ₽', 'Способ оплаты', 'Тест'];
+
+function doPost(e) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    var b = JSON.parse(e.postData.contents || '{}');
+    if (b.key !== HOOK_KEY) return ContentService.createTextOutput('forbidden');
+    addPayment_(b);
+    return ContentService.createTextOutput('ok');
+  } finally { lock.releaseLock(); }
+}
+
+function paySheet_() {
+  var ss = SpreadsheetApp.getActive();
+  var sh = ss.getSheetByName(SHEET_PAY);
+  if (!sh) {
+    sh = ss.insertSheet(SHEET_PAY);
+    sh.getRange(1, 1, 1, PAY_HEAD.length).setValues([PAY_HEAD]).setFontWeight('bold');
+    sh.setFrozenRows(1);
+  }
+  return sh;
+}
+
+function addPayment_(b) {
+  var sh = paySheet_();
+  var inv = String(b.inv || '');
+  if (!inv) return;
+  if (sh.getLastRow() > 1) {
+    var ids = sh.getRange(2, 3, sh.getLastRow() - 1, 1).getValues().map(function (r) { return String(r[0]); });
+    if (ids.indexOf(inv) >= 0) return; // повтор уведомления
+  }
+  var sum = Number(b.sum) || 0;
+  var fee = (b.fee === null || b.fee === undefined || b.fee === '') ? '' : Number(b.fee);
+  var net = fee === '' ? '' : Math.round((sum - fee) * 100) / 100;
+  sh.getRange(2, 1, 1, PAY_HEAD.length).insertCells(SpreadsheetApp.Dimension.ROWS); // сдвигаем только таблицу, блок «Итого» справа не двигается
+  sh.getRange(2, 1, 1, PAY_HEAD.length).setValues([[b.at ? new Date(b.at) : new Date(), 'Оплата', "'" + inv, b.product || '', sum, fee, net, b.method || '', b.test ? 'да' : '']]);
+  sh.getRange(2, 1).setNumberFormat('dd.MM.yyyy HH:mm');
+  sh.getRange(2, 5, 1, 3).setNumberFormat('# ##0.00 ₽');
+}

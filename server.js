@@ -79,6 +79,7 @@ app.post('/api/natal', (req, res) => {
 
 // --- годовой прогноз: заказ, оплата Robokassa, отправка PDF
 const orders = require('./lib/orders');
+const sheetlog = require('./lib/sheetlog');
 // Robokassa принимает почту только латиницей: убираем невидимые символы и пробелы,
 // русские буквы, похожие на латинские (а, е, о, р, с, у, х, к, м, т, н, в), меняем на латинские
 const EMAIL_RE = /^[A-Za-z0-9._%+'-]{1,64}@(?:[A-Za-z0-9-]{1,63}\.){1,8}[A-Za-z]{2,24}$/;
@@ -141,6 +142,7 @@ function robokassaResult(req, res) {
   if (!r.ok) { console.log('Robokassa: неверная подпись', r.inv); orders.logEvent('result-bad-sign', r.inv, ''); return res.status(400).type('text/plain').send('bad sign'); }
   orders.logEvent('result-ok', r.inv, '');
   res.type('text/plain').send('OK' + r.inv);
+  sheetlog.logPayment(q, r);
   orders.handlePaid(r, cities).catch(() => {});
 }
 // страница «спасибо»: параметры возврата Robokassa с подписью Паролем #1.
