@@ -238,7 +238,7 @@ body = (
     + '<div class="bnd glass" id="nabor"><div class="cv"><img src="/prognoz-2027/primer-1.webp" alt="Обложка прогноза на 2027 год" width="595" height="842" loading="lazy"><img src="/img/produkty/rasshifrovka-natalnoy-karty-1.webp" alt="Обложка расшифровки натальной карты" width="595" height="842" loading="lazy"></div>'
     '<div><span class="tg">Набор</span><h2>Прогноз на 2027 год <em>и расшифровка карты</em></h2>'
     '<p>Прогноз покажет, что вас ждет в 2027 году, а расшифровка объяснит, почему: ваш характер, ваши сильные стороны, ваш стиль в любви и в деньгах. Оба PDF строятся по одной дате рождения и приходят сразу после оплаты. В подарок подробный гороскоп на январь.</p></div>'
-    f'<div class="act"><div class="pr"><b>{BUNDLE_PRICE} ₽</b><s>{f"{PRICE + NATAL_PRICE:,}".replace(",", "\u00a0")} ₽</s></div><a class="btn-buy" href="#order" data-bundle data-goal="prognoz_bundle">Выбрать набор</a></div></div>'
+    f'<div class="act"><div class="pr"><b>{BUNDLE_PRICE} ₽</b><s>{f"{PRICE + NATAL_PRICE:,}".replace(",", "\u00a0")} ₽</s></div><a class="btn-buy" href="#order" data-bundle data-goal="prognoz_bundle">Забрать со скидкой</a></div></div>'
     + sample_html +
     '<div class="gift glass" id="podarok"><div><h2>Прогноз на 2027 год <em>в подарок</em></h2>'
     '<p>Личный подарок к Новому году для мамы, подруги или партнера. Укажите данные рождения того, кому дарите, и его имя для обложки. PDF придет на вашу почту: его можно переслать или распечатать.</p></div>'
