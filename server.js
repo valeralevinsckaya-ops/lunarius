@@ -127,7 +127,7 @@ app.post('/api/order', async (req, res) => {
     extra.ym = b.ym;
   }
   try {
-    res.json(orders.createOrder({ product, person, cityId: Number(b.person.cityId), cityName, email, marketing: b.marketing === true, gift: b.gift === true, ...extra }));
+    res.json(orders.createOrder({ product, person, cityId: Number(b.person.cityId), cityName, email, marketing: b.marketing === true, gift: b.gift === true, bundle: product === 'prognoz' && b.bundle === true, ...extra }));
   } catch (e) {
     console.log('Ошибка создания платежа:', e.message || e);
     res.status(502).json({ error: 'Не получилось создать платеж. Попробуйте еще раз через минуту.' });
@@ -156,16 +156,17 @@ app.post('/api/prognoz-file', (req, res) => {
   let st = orders.fileStatus(r.inv);
   if (st === 'none' || st === 'error') { orders.handlePaid(r, cities).catch(() => {}); st = 'pending'; }
   const pr = orders.fileProgress(r.inv);
-  res.json({ status: st, product: r.shp.Shp_p || 'prognoz', progress: st === 'ready' ? 100 : pr.progress, elapsed: pr.startedAt ? Math.round((Date.now() - pr.startedAt) / 1000) : 0, month: st === 'ready' ? orders.fileMonth(r.inv) : null });
+  res.json({ status: st, product: r.shp.Shp_p || 'prognoz', progress: st === 'ready' ? 100 : pr.progress, elapsed: pr.startedAt ? Math.round((Date.now() - pr.startedAt) / 1000) : 0, month: st === 'ready' ? orders.fileMonth(r.inv) : null, natal: st === 'ready' ? orders.fileNatal(r.inv) : false });
 });
 app.get('/api/prognoz-file', (req, res) => {
   const r = paidFrom(req.query);
   if (!r) return res.status(403).type('text/plain').send('Ссылка недействительна');
   const month = req.query.part === 'month' ? orders.fileMonth(r.inv) : null;
-  const pdf = orders.fileData(r.inv, month ? 'month' : 'year');
+  const natal = req.query.part === 'natal';
+  const pdf = orders.fileData(r.inv, natal ? 'natal' : month ? 'month' : 'year');
   if (!pdf) return res.status(404).type('text/plain').send('Прогноз еще готовится, обновите страницу через минуту');
   const pp = r.shp.Shp_p && orders.PRODUCTS[r.shp.Shp_p];
-  const [lat, ru] = pp ? [`Lunarius-${pp.file}.pdf`, `${pp.fileRu}-Lunarius.pdf`] : month ? [`Lunarius-goroskop-${orders.MLAT[month] || 'mesyac'}.pdf`, `Гороскоп-${month}-Lunarius.pdf`] : ['Lunarius-prognoz-2027.pdf', 'Прогноз-2027-Lunarius.pdf'];
+  const [lat, ru] = pp ? [`Lunarius-${pp.file}.pdf`, `${pp.fileRu}-Lunarius.pdf`] : natal ? ['Lunarius-natalnaya-karta.pdf', 'Натальная-карта-Lunarius.pdf'] : month ? [`Lunarius-goroskop-${orders.MLAT[month] || 'mesyac'}.pdf`, `Гороскоп-${month}-Lunarius.pdf`] : ['Lunarius-prognoz-2027.pdf', 'Прогноз-2027-Lunarius.pdf'];
   res.set('Content-Disposition', `attachment; filename="${lat}"; filename*=UTF-8''${encodeURIComponent(ru)}`);
   res.set('Cache-Control', 'private, no-store');
   res.type('application/pdf').send(pdf);

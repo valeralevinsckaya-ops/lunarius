@@ -4,6 +4,8 @@ import os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = os.path.join(ROOT, 'public')
 PRICE = 490
+BUNDLE_PRICE = 990  # набор: прогноз на 2027 + расшифровка натальной карты (решение владелицы 25.12)
+NATAL_PRICE = 790
 GIFT_PRICE = 490  # прогноз в подарок: та же цена, что и обычный (решение владелицы 23.12)
 SELLER = 'Левинская Валерия Геннадьевна'
 INN = '780435154510'
@@ -77,12 +79,19 @@ CSS = (
     '.btn-line{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:999px;border:2px solid #6E56CF;color:#5B44BD;font-weight:700;text-decoration:none;background:rgba(255,255,255,.6)}'
     '.gift{margin:28px 0 0;padding:30px 34px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:center}'
     '.gift h2{margin:0 0 8px;font-size:32px}.gift p{margin:0;font-size:15.5px;color:#4A4166}'
+    '.of label.bx{display:flex;gap:12px;align-items:flex-start;margin:16px 0 0;padding:14px 16px;border:1.5px solid rgba(110,86,207,.28);border-radius:16px;background:linear-gradient(135deg,rgba(110,86,207,.07),rgba(242,118,138,.08));cursor:pointer;font-size:14px;font-weight:400;color:#4A4166;transition:border-color .2s,box-shadow .2s}'
+    '.of label.bx input{margin-top:3px;accent-color:#6E56CF;flex:none;width:18px;height:18px}.bx b{display:block;color:#2A2340;font-size:15px;margin:0 0 2px}.bx s{color:#8A82A0}.bx .pp{color:#5B44BD;font-weight:800;white-space:nowrap}'
+    '.of label.bx.on{border-color:#6E56CF;box-shadow:0 8px 22px rgba(110,86,207,.18)}'
+    '.bnd{margin:28px 0 0;padding:30px 34px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px 34px;align-items:center}'
+    '.bnd .cv{display:flex;align-items:center}.bnd .cv img{width:118px;height:auto;border-radius:10px;box-shadow:0 14px 30px rgba(62,44,143,.22);background:#fff}.bnd .cv img+img{margin-left:-34px;transform:rotate(5deg) translateY(6px)}'
+    '.bnd .tg{display:inline-block;padding:5px 12px;border-radius:999px;background:#2A2340;color:#fff;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin:0 0 10px}'
+    '.bnd h2{margin:0 0 8px;font-size:30px}.bnd p{margin:0;font-size:15.5px;color:#4A4166}.bnd .pr{display:flex;align-items:baseline;gap:10px;margin:0 0 10px;justify-content:flex-end}.bnd .pr b{font-family:\'Oswald\',\'Oswald Fallback\',sans-serif;font-size:44px;font-weight:600;color:#5B44BD;line-height:1;white-space:nowrap}.bnd .pr s{font-size:18px;color:#8A82A0;white-space:nowrap}.bnd .act{text-align:right}'
     '.sticky{display:none}'
-    '@media (max-width:980px){.pz{grid-template-columns:1fr}.gift{grid-template-columns:1fr}}'
+    '@media (max-width:980px){.pz{grid-template-columns:1fr}.gift{grid-template-columns:1fr}.bnd{grid-template-columns:auto minmax(0,1fr)}.bnd .act{grid-column:1/-1;text-align:left}.bnd .pr{justify-content:flex-start}}'
     '@media (max-width:640px){.of,.pz .inc,.doc,.sample,.gift{padding:22px 20px;border-radius:24px}.of .two{grid-template-columns:1fr}.price b{font-size:44px}'
     '.hero-cta{margin:-16px 0 28px}.hero-cta .btn-buy{width:100%}'
     '.sample .pages{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px 18px;padding:4px 20px 14px}.sample .pages a{flex:0 0 72%;scroll-snap-align:center}'
-    '.gift h2{font-size:26px}.gift .btn-buy{width:100%}'
+    '.gift h2{font-size:26px}.bnd{grid-template-columns:1fr;padding:22px 20px;border-radius:24px}.bnd h2{font-size:26px}.bnd .act .btn-buy{width:100%}.gift .btn-buy{width:100%}'
     '.sticky{display:block;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;transform:translateY(140%);transition:transform .25s ease}.sticky.on{transform:none}.sticky .btn-buy{width:100%;min-height:54px}'
     'footer{padding-bottom:84px}}'
 )
@@ -131,6 +140,7 @@ FORM = f'''<form class="of glass" id="of" novalidate>
 <label for="em">Почта для прогноза</label><input type="email" id="em" autocomplete="email" placeholder="name@example.ru">
 <label class="ck"><input type="checkbox" id="ok2" checked><span>Я соглашаюсь с <a href="/privacy#policy" target="_blank">Политикой конфиденциальности</a> и даю <a href="/privacy#consent" target="_blank">согласие на обработку персональных данных</a></span></label>
 <label class="ck"><input type="checkbox" id="ok3"><span>Хочу получать на почту новости, полезные материалы и предложения Lunarius и даю <a href="/privacy#marketing" target="_blank">согласие на получение рассылок</a> (по желанию, отписаться можно в любой момент)</span></label>
+<label class="bx" id="bxl"><input type="checkbox" id="bx"><span><b>Добавить расшифровку натальной карты</b>Второй PDF по тем же данным: характер, таланты, отношения и деньги. Набор за <span class="pp">{BUNDLE_PRICE} ₽</span> вместо <s>{f"{PRICE + NATAL_PRICE:,}".replace(",", "\u00a0")} ₽</s></span></label>
 <button type="submit" id="go" data-gp="Оплатить {GIFT_PRICE} ₽">Оплатить {PRICE} ₽</button><p class="ofr" style="font-size:13px;line-height:1.4;color:#6B6480;margin:8px 0 0;text-align:center">Нажимая «Оплатить», вы принимаете условия <a href="/oferta" target="_blank">публичной оферты</a></p>
 <p class="err" id="err" role="alert"></p>
 <ul class="trust"><li>Разовая оплата, без подписок</li><li>PDF через 1-2 минуты на странице и копия на почту</li><li>Вернем деньги, если прогноз не придет за сутки</li><li>Оплата картой или СБП через Robokassa, чек от самозанятой</li></ul>
@@ -154,18 +164,25 @@ JS = '''<script>
   var started = false;
   $('of').addEventListener('focusin', function () { if (!started) { started = true; goal('prognoz_form_start'); } });
   [].forEach.call(document.querySelectorAll('[data-goal]'), function (a) { a.addEventListener('click', function () { goal(a.getAttribute('data-goal')); }); });
-  var gift = false;
+  var gift = false, bundle = false;
+  function setBundle(on) {
+    bundle = on; $('bx').checked = on; $('bxl').classList.toggle('on', on);
+    $('go').textContent = on ? 'Оплатить %d ₽' : (gift ? $('go').getAttribute('data-gp') : 'Оплатить %d ₽');
+  }
+  $('bx').addEventListener('change', function () { setBundle(this.checked); if (this.checked) goal('prognoz_bundle'); });
+  if (/[?&]nabor=1(&|$)/.test(location.search) || location.hash === '#nabor') setBundle(true);
   function giftMode() {
     gift = true;
     $('nml').innerHTML = 'Имя того, кому дарите <span style="font-weight:400">(будет на обложке)</span>';
     $('em').previousElementSibling.textContent = 'Ваша почта: пришлем PDF вам';
-    $('go').textContent = $('go').getAttribute('data-gp');
+    if (!bundle) $('go').textContent = $('go').getAttribute('data-gp');
   }
   if (/[?&]gift=1(&|$)/.test(location.search) || location.hash === '#podarok') giftMode();
   [].forEach.call(document.querySelectorAll('a[href="#order"]'), function (a) {
     a.addEventListener('click', function (e) {
       e.preventDefault();
       if (a.hasAttribute('data-gift')) giftMode();
+      if (a.hasAttribute('data-bundle')) setBundle(true);
       $('of').scrollIntoView({ behavior: 'smooth', block: 'start' });
       setTimeout(function () { try { $(a.hasAttribute('data-gift') ? 'nm' : 'dt').focus({ preventScroll: true }); } catch (er) {} }, 500);
     });
@@ -187,13 +204,13 @@ JS = '''<script>
     if (!$('ok2').checked) { $('err').textContent = 'Отметьте согласие на обработку персональных данных'; return; }
     $('go').disabled = true;
     try { if (window.ym) ym(114224190, 'reachGoal', 'prognoz_order'); } catch (er) {} try { (window._tmr = window._tmr || []).push({ type: 'reachGoal', id: 3830857, goal: 'prognoz_order' }); } catch (er) {}
-    fetch('/api/order', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ consent: true, offer: true, gift: gift, marketing: $('ok3').checked, email: em, person: { name: $('nm').value.trim(), date: d, time: tm || null, cityId: city } }) })
+    fetch('/api/order', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ consent: true, offer: true, gift: gift, bundle: bundle, marketing: $('ok3').checked, email: em, person: { name: $('nm').value.trim(), date: d, time: tm || null, cityId: city } }) })
       .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || 'Ошибка, попробуйте еще раз'); return j; }); })
       .then(function (j) { location.href = j.url; })
       .catch(function (er) { $('err').textContent = er.message; $('go').disabled = false; });
   });
 })();
-</script>''' % MOSCOW
+</script>''' % (MOSCOW, BUNDLE_PRICE, PRICE)
 
 SAMPLE = os.path.exists(os.path.join(P, 'prognoz-2027', 'primer.pdf'))
 sample_html = ''
@@ -218,6 +235,10 @@ body = (
     f'</ul></details><div class="price"><b>{PRICE} ₽</b><span>PDF, около 15 страниц, сразу после оплаты + подробный гороскоп на январь</span></div>'
     '<p class="cmp">Разбор года на личной консультации у астролога стоит в разы дороже.</p></div>'
     + FORM + '</div>'
+    + '<div class="bnd glass" id="nabor"><div class="cv"><img src="/prognoz-2027/primer-1.webp" alt="Обложка прогноза на 2027 год" width="595" height="842" loading="lazy"><img src="/img/produkty/rasshifrovka-natalnoy-karty-1.webp" alt="Обложка расшифровки натальной карты" width="595" height="842" loading="lazy"></div>'
+    '<div><span class="tg">Набор</span><h2>Прогноз на 2027 год <em>и расшифровка карты</em></h2>'
+    '<p>Прогноз покажет, что ждет вас в 2027 году, а расшифровка объяснит, почему: ваш характер, сильные стороны, стиль в любви и в деньгах. Два PDF по одним данным рождения, оба сразу после оплаты, плюс подробный гороскоп на январь.</p></div>'
+    f'<div class="act"><div class="pr"><b>{BUNDLE_PRICE} ₽</b><s>{f"{PRICE + NATAL_PRICE:,}".replace(",", "\u00a0")} ₽</s></div><a class="btn-buy" href="#order" data-bundle data-goal="prognoz_bundle">Выбрать набор</a></div></div>'
     + sample_html +
     '<div class="gift glass" id="podarok"><div><h2>Прогноз на 2027 год <em>в подарок</em></h2>'
     '<p>Личный подарок к Новому году для мамы, подруги или партнера. Укажите данные рождения того, кому дарите, и его имя для обложки. PDF придет на вашу почту: его можно переслать или распечатать.</p></div>'
@@ -249,6 +270,7 @@ THANKS = '''<main>
 <div id="pb" style="margin:6px 0 18px"><div style="display:flex;justify-content:space-between;font-size:14px;color:#5E5675;margin-bottom:6px"><span id="pst">Рассчитываем натальную карту и транзиты 2027 года</span><b id="pct" style="color:#5B44BD">5%</b></div><div style="height:12px;border-radius:999px;background:rgba(110,86,207,.15);overflow:hidden"><div id="pbar" style="height:100%;width:5%;border-radius:999px;background:linear-gradient(90deg,#6E56CF,#9A6BF0 60%,#F2768A);transition:width .8s ease"></div></div></div>
 <p id="dl" hidden><a id="dla" class="btn" href="#" style="display:inline-block;padding:16px 28px;border-radius:999px;background:linear-gradient(135deg,#6E56CF,#9A6BF0 60%,#F2768A);color:#fff;font-weight:700;text-decoration:none">Скачать прогноз (PDF)</a></p>
 <p id="dl2" hidden><a id="dla2" href="#" style="display:inline-block;padding:14px 26px;border-radius:999px;border:2px solid #6E56CF;color:#5B44BD;font-weight:700;text-decoration:none">Скачать подробный гороскоп на <span id="mn">январь</span> (PDF)</a></p>
+<p id="dl3" hidden><a id="dla3" href="#" style="display:inline-block;padding:14px 26px;border-radius:999px;border:2px solid #6E56CF;color:#5B44BD;font-weight:700;text-decoration:none">Скачать расшифровку натальной карты (PDF)</a></p>
 <p id="note">Сохраните файлы себе на телефон или компьютер. Копию мы также отправим на почту, которую вы указали.</p>
 <p>Если что-то пошло не так, напишите нам на <a href="mailto:info@lunarius.ru">info@lunarius.ru</a>: укажите почту и время оплаты, мы пришлем прогноз.</p>
 </div>
@@ -299,6 +321,11 @@ THANKS = '''<main>
             $('dl2').hidden = false;
             $('msg').textContent = 'Нажмите кнопки, чтобы скачать личный прогноз на 2027 год и подробный гороскоп на ' + j.month + ' с календарем удачных дней.';
           }
+          if (j.natal) {
+            $('dla3').href = '/api/prognoz-file?' + new URLSearchParams(Object.assign({ part: 'natal' }, q)).toString();
+            $('dl3').hidden = false;
+            $('msg').textContent = 'Нажмите кнопки, чтобы скачать личный прогноз на 2027 год, расшифровку натальной карты' + (j.month ? ' и подробный гороскоп на ' + j.month : '') + '.';
+          }
         } else if (j.status === 'denied') {
           clearInterval(tick); $('pb').hidden = true;
           $('msg').textContent = 'Не удалось проверить оплату. Напишите нам на info@lunarius.ru, мы пришлем прогноз.';
@@ -337,7 +364,7 @@ OFERTA = [
         '2.5. Вместе с прогнозом на 2027 год Исполнитель бесплатно предоставляет Заказчику подарок: персональный подробный гороскоп на один месяц в электронном виде (файл PDF), составленный по тем же данным. При заказе до 20 января 2027 года включительно это гороскоп на январь 2027 года. Подарок не увеличивает стоимость услуги, на него распространяются пункты 2.3 и 2.4.',
     ]),
     ('3. Стоимость и порядок оплаты', [
-        f'3.1. Стоимость услуг: прогноз на 2027 год: {PRICE} (четыреста девяносто) рублей; разбор совместимости пары: 590 (пятьсот девяносто) рублей; расшифровка натальной карты: 790 (семьсот девяносто) рублей; подбор удачных дат: 490 (четыреста девяносто) рублей; гороскоп на месяц по подписке: 290 (двести девяносто) рублей за каждый месяц; гороскоп на 12 месяцев: 1 990 (одна тысяча девятьсот девяносто) рублей. НДС не облагается в связи с применением Исполнителем налога на профессиональный доход.',
+        f'3.1. Стоимость услуг: прогноз на 2027 год: {PRICE} (четыреста девяносто) рублей; разбор совместимости пары: 590 (пятьсот девяносто) рублей; расшифровка натальной карты: 790 (семьсот девяносто) рублей; набор «прогноз на 2027 год и расшифровка натальной карты»: {BUNDLE_PRICE} (девятьсот девяносто) рублей; подбор удачных дат: 490 (четыреста девяносто) рублей; гороскоп на месяц по подписке: 290 (двести девяносто) рублей за каждый месяц; гороскоп на 12 месяцев: 1 990 (одна тысяча девятьсот девяносто) рублей. НДС не облагается в связи с применением Исполнителем налога на профессиональный доход.',
         '3.2. Оплата производится полностью до оказания услуги через платежный сервис Robokassa (ООО «Робокасса») банковской картой, через СБП или другим доступным в сервисе способом. Подписка оплачивается банковской картой.',
         '3.3. Чек формируется в приложении «Мой налог» (в том числе автоматически через сервис Robokassa) и направляется Заказчику на адрес электронной почты, указанный при заказе, в сроки, установленные законодательством для плательщиков налога на профессиональный доход.',
     ]),
