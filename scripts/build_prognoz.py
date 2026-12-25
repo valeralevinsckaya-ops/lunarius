@@ -140,7 +140,7 @@ FORM = f'''<form class="of glass" id="of" novalidate>
 <label for="em">Почта для прогноза</label><input type="email" id="em" autocomplete="email" placeholder="name@example.ru">
 <label class="ck"><input type="checkbox" id="ok2" checked><span>Я соглашаюсь с <a href="/privacy#policy" target="_blank">Политикой конфиденциальности</a> и даю <a href="/privacy#consent" target="_blank">согласие на обработку персональных данных</a></span></label>
 <label class="ck"><input type="checkbox" id="ok3"><span>Хочу получать на почту новости, полезные материалы и предложения Lunarius и даю <a href="/privacy#marketing" target="_blank">согласие на получение рассылок</a> (по желанию, отписаться можно в любой момент)</span></label>
-<label class="bx" id="bxl"><input type="checkbox" id="bx"><span><b>Добавить расшифровку натальной карты</b>Второй PDF по тем же данным: характер, таланты, отношения и деньги. Набор за <span class="pp">{BUNDLE_PRICE} ₽</span> вместо <s>{f"{PRICE + NATAL_PRICE:,}".replace(",", "\u00a0")} ₽</s></span></label>
+<label class="bx" id="bxl"><input type="checkbox" id="bx"><span><b>Добавьте расшифровку натальной карты</b>Второй PDF по той же дате рождения: характер, таланты, отношения и деньги. Набор за <span class="pp">{BUNDLE_PRICE} ₽</span> вместо <s>{f"{PRICE + NATAL_PRICE:,}".replace(",", "\u00a0")} ₽</s></span></label>
 <button type="submit" id="go" data-gp="Оплатить {GIFT_PRICE} ₽">Оплатить {PRICE} ₽</button><p class="ofr" style="font-size:13px;line-height:1.4;color:#6B6480;margin:8px 0 0;text-align:center">Нажимая «Оплатить», вы принимаете условия <a href="/oferta" target="_blank">публичной оферты</a></p>
 <p class="err" id="err" role="alert"></p>
 <ul class="trust"><li>Разовая оплата, без подписок</li><li>PDF через 1-2 минуты на странице и копия на почту</li><li>Вернем деньги, если прогноз не придет за сутки</li><li>Оплата картой или СБП через Robokassa, чек от самозанятой</li></ul>
@@ -237,7 +237,7 @@ body = (
     + FORM + '</div>'
     + '<div class="bnd glass" id="nabor"><div class="cv"><img src="/prognoz-2027/primer-1.webp" alt="Обложка прогноза на 2027 год" width="595" height="842" loading="lazy"><img src="/img/produkty/rasshifrovka-natalnoy-karty-1.webp" alt="Обложка расшифровки натальной карты" width="595" height="842" loading="lazy"></div>'
     '<div><span class="tg">Набор</span><h2>Прогноз на 2027 год <em>и расшифровка карты</em></h2>'
-    '<p>Прогноз покажет, что ждет вас в 2027 году, а расшифровка объяснит, почему: ваш характер, сильные стороны, стиль в любви и в деньгах. Два PDF по одним данным рождения, оба сразу после оплаты, плюс подробный гороскоп на январь.</p></div>'
+    '<p>Прогноз покажет, что ждет в 2027 году, а расшифровка объяснит, почему: характер, сильные стороны, стиль в любви и в деньгах. Оба PDF строятся по одной дате рождения и приходят сразу после оплаты. В подарок подробный гороскоп на январь.</p></div>'
     f'<div class="act"><div class="pr"><b>{BUNDLE_PRICE} ₽</b><s>{f"{PRICE + NATAL_PRICE:,}".replace(",", "\u00a0")} ₽</s></div><a class="btn-buy" href="#order" data-bundle data-goal="prognoz_bundle">Выбрать набор</a></div></div>'
     + sample_html +
     '<div class="gift glass" id="podarok"><div><h2>Прогноз на 2027 год <em>в подарок</em></h2>'
