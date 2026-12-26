@@ -45,6 +45,7 @@ GROUPS = [
         ('Подбор удачной даты', '/podbor-daty', 'hl'),
         ('Лунный календарь стрижек', '/kalendar-strizhek'),
         ('Календарь затмений 2027', '/kalendar-zatmeniy-2027'),
+        ('Ретроградный Меркурий 2027', '/retrogradnyy-merkuriy-2027'),
     ]),
 ]
 

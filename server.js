@@ -270,7 +270,8 @@ function sectionIndex(req, res, next) {
   res.sendFile(path.join(PUBLIC, req.path.slice(1), 'index.html'), { maxAge: '1h' }, (err) => { if (err) next(); });
 }
 // --- статья о домах заменена разделом /doma
-const MOVED = { '/blog/doma-v-natalnoy-karte': '/doma' };
+// раздел гороскопов на 2027 год без общей страницы: ведем на статью о годе
+const MOVED = { '/blog/doma-v-natalnoy-karte': '/doma', '/goroskop-na-2027-god': '/blog/god-ognennoy-kozy-2027' };
 app.use((req, res, next) => (MOVED[req.path] ? res.redirect(301, MOVED[req.path]) : next()));
 app.use(sectionIndex);
 app.use('/fonts', express.static(path.join(PUBLIC, 'fonts'), { maxAge: '365d', immutable: true })); // свои шрифты Oswald и Manrope
