@@ -166,7 +166,7 @@ def sign_page(slug):
     )
     ld = [
         {'@context': 'https://schema.org', '@type': 'Article', 'headline': h1, 'description': desc, 'inLanguage': 'ru',
-         'datePublished': '2026-12-24', 'dateModified': '2026-12-24', 'author': {'@type': 'Organization', 'name': 'Lunarius'},
+         'datePublished': '2026-12-24T12:00:00+03:00', 'dateModified': '2026-12-24T12:00:00+03:00', 'author': {'@type': 'Organization', 'name': 'Lunarius', 'url': 'https://lunarius.ru/'},
          'publisher': {'@type': 'Organization', 'name': 'Lunarius', 'url': SITE}, 'mainEntityOfPage': SITE + path, 'image': f'{SITE}/img/{img}.webp'},
         {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq]},
         {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [

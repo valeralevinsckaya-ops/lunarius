@@ -18,7 +18,7 @@ BASE = '/goroskop-na-2027-god'
 ART = '/blog/god-ognennoy-kozy-2027'
 MERC = '/retrogradnyy-merkuriy-2027'
 ECL = '/kalendar-zatmeniy-2027'
-PUB = '2026-12-26'
+PUB = '2026-12-27T13:20:00+03:00'
 IDX = {s[0]: i for i, s in enumerate(D.SIGNS)}
 START, END = '<!--meta:start-->', '<!--meta:end-->'
 LEO, VIRGO, ARIES, GEMINI, AQUA = 4, 5, 0, 2, 10
@@ -127,7 +127,7 @@ def faq_ld(faq):
 
 def article_ld(h1, desc, path, image='/og-image.jpg'):
     return {'@context': 'https://schema.org', '@type': 'Article', 'headline': h1, 'description': desc, 'inLanguage': 'ru',
-            'datePublished': PUB, 'dateModified': PUB, 'author': {'@type': 'Organization', 'name': 'Lunarius'},
+            'datePublished': PUB, 'dateModified': PUB, 'author': {'@type': 'Organization', 'name': 'Lunarius', 'url': 'https://lunarius.ru/'},
             'publisher': {'@type': 'Organization', 'name': 'Lunarius', 'url': SITE}, 'mainEntityOfPage': SITE + path, 'image': SITE + image}
 
 
