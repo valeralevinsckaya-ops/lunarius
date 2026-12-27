@@ -58,11 +58,40 @@
   }
 
   // переход к платному разбору пары: подробное описание связей теперь только в PDF
+  // стили плашек платного разбора: стеклянный выпуклый блок, как блок набора на страницах продуктов
+  function upCss() {
+    if (document.getElementById('r-up-css')) return;
+    var st = document.createElement('style'); st.id = 'r-up-css';
+    st.textContent = '.r-up{margin:22px 0 10px;padding:26px 30px;border-radius:28px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px 30px;align-items:center;color:#2A2340;background:linear-gradient(135deg,rgba(255,255,255,.82) 0%,rgba(255,255,255,.56) 55%,rgba(255,255,255,.72) 100%);backdrop-filter:blur(30px) saturate(170%);-webkit-backdrop-filter:blur(30px) saturate(170%);border:1.5px solid rgba(255,255,255,.98);box-shadow:inset 0 1px 0 #fff,inset 0 24px 48px rgba(255,255,255,.3),0 36px 80px rgba(62,44,143,.2),0 4px 10px rgba(62,44,143,.08)}' +
+      '.r-up .cv{display:flex;align-items:center}.r-up .cv img{width:104px;height:auto;border-radius:10px;background:#fff;box-shadow:0 14px 30px rgba(62,44,143,.24)}.r-up .cv img+img{margin-left:-30px;transform:rotate(5deg) translateY(6px)}' +
+      '.r-up .tg{display:inline-block;padding:5px 12px;border-radius:999px;background:rgba(110,86,207,.14);color:#5B44BD;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin:0 0 10px}' +
+      '.r-up h3{margin:0 0 8px;font-family:Oswald,"Oswald Fallback",sans-serif;font-size:26px;font-weight:500;text-transform:uppercase;line-height:1.12}.r-up h3 em{font-style:normal;color:#6E56CF;background:none;-webkit-text-fill-color:currentColor}' +
+      '.r-up p{margin:0;font-size:15.5px;line-height:1.5;color:#4A4166}.r-up .sm{margin-top:8px;font-size:13px;color:#6B6380}' +
+      '.r-up .act{text-align:center}.r-up .pr{display:block;margin:0 0 10px;font-family:Oswald,"Oswald Fallback",sans-serif;font-size:42px;font-weight:600;color:#5B44BD;line-height:1;white-space:nowrap}' +
+      '.r-up .buy{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;border-radius:999px;background:linear-gradient(135deg,#6E56CF,#9A6BF0 60%,#F2768A);color:#fff;font-weight:700;font-size:16px;text-decoration:none;white-space:nowrap;box-shadow:0 12px 28px rgba(110,86,207,.35);transition:transform .15s,box-shadow .15s}.r-up .buy:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(110,86,207,.42)}' +
+      '.r-up.is-top{grid-template-columns:auto minmax(0,1fr) auto;padding:22px 28px}.r-up.is-top .cv img{width:84px}.r-up.is-top h3{font-size:24px}' +
+      '@media (max-width:980px){.r-up,.r-up.is-top{grid-template-columns:auto minmax(0,1fr)}.r-up .act{grid-column:1/-1;display:flex;align-items:center;gap:16px;text-align:left}.r-up .pr{margin:0;font-size:34px}.r-up .buy{flex:1}}' +
+      '@media (max-width:640px){.r-up,.r-up.is-top{grid-template-columns:1fr;padding:22px 20px;border-radius:24px}.r-up .cv img,.r-up.is-top .cv img{width:92px}.r-up h3,.r-up.is-top h3{font-size:23px}.r-up.is-top .cv{display:none}.r-up .act{flex-direction:column;align-items:stretch;gap:10px}}';
+    document.head.appendChild(st);
+  }
+  function upBox(o) {
+    return '<div class="r-up' + (o.top ? ' is-top' : '') + '"><div class="cv">' + o.img.map(function (x) { return '<img src="' + x + '" alt="" width="595" height="842" loading="lazy">'; }).join('') + '</div>' +
+      '<div>' + (o.tag ? '<span class="tg">' + o.tag + '</span>' : '') + '<h3>' + o.title + '</h3><p>' + o.text + '</p>' + (o.small ? '<p class="sm">' + o.small + '</p>' : '') + '</div>' +
+      '<div class="act"><span class="pr">' + o.price + '</span><a class="buy" href="' + o.href + '" id="' + o.id + '">' + o.btn + '</a></div></div>';
+  }
+  // переход к платному разбору пары: подробное описание связей теперь только в PDF
   function upsell() {
-    return '<div class="r-up" style="margin:20px 0 8px;padding:24px 28px;border-radius:24px;background:linear-gradient(135deg,#6E56CF,#9A6BF0 60%,#F2768A);color:#fff;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">' +
-      '<div style="max-width:640px"><b style="display:block;font-family:Oswald,sans-serif;font-size:24px;font-weight:500;text-transform:uppercase;line-height:1.15">Что значит каждая связь для вашей пары</b>' +
-      '<span style="display:block;margin-top:6px;font-size:15px;line-height:1.5">В PDF-разборе: что каждый из вас приносит в пару, как вы это ощущаете, советы по каждой связи, разделы о любви, быте и конфликтах. Около 10 страниц.</span></div>' +
-      '<a href="/sovmestimost-pary" id="r-up-btn" style="display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:999px;background:#2A2340;color:#FBF8F3;text-decoration:none;font-weight:700;white-space:nowrap">Подробный разбор за 590 ₽</a></div>';
+    return upBox({ id: 'r-up-btn', href: '/sovmestimost-pary', img: ['/img/produkty/sovmestimost-pary-1.webp', '/img/produkty/sovmestimost-pary-3.webp'], tag: 'Разбор пары в PDF',
+      title: 'Что значит <em>каждая связь</em> для вашей пары',
+      text: 'Что каждый из вас приносит в пару, как вы это ощущаете, советы по каждой связи, разделы о любви, быте и конфликтах. Около 10 страниц.',
+      small: 'Даты, время и города подставятся в форму сами.', price: '590 ₽', btn: 'Получить разбор' });
+  }
+  // короткое предложение разбора сразу под оценкой: до него доходят все, кто посчитал пару
+  function upsellTop(r) {
+    return upBox({ top: true, id: 'r-up-btn2', href: '/sovmestimost-pary', img: ['/img/produkty/sovmestimost-pary-1.webp'],
+      title: 'Почему у вас <em>' + fmt(r.trend.score) + '</em>?',
+      text: 'Оценка складывается из связей между вашими картами. В разборе около 10 страниц: какие связи усиливают пару, какие создают напряжение и что с этим делать в любви, быту и конфликтах.',
+      price: '590 ₽', btn: 'Подробный разбор' });
   }
   function render(r) {
     setGauge(r.trend.score, r.trend.zone);
@@ -80,7 +109,7 @@
           '<p class="r-signs">' + signs(x.signs) + '</p></div>';
       }).join('') +
       '<div class="r-card r-trend"><span class="r-who">Общая тенденция</span><span class="r-score" style="color:' + color(r.trend.score) + '">' + fmt(r.trend.score) + '</span><strong class="r-zone">' + esc(r.trend.zone) + '</strong><p class="r-text">' + esc(r.trend.text) + '</p>' + (r.summary ? '<p class="r-text r-summary">' + esc(r.summary) + '</p>' : '') + '</div></div>' +
-      shareBar() +
+      upsellTop(r) + shareBar() +
       (r.compare ? '<h3 class="r-sub">Ваши знаки и знаки партнера</h3><div class="r-spheres">' + r.compare.map(function (c) {
         var col = c.relation === 'hard' ? '#E8762E' : '#5B44BD';
         return '<div class="r-sphere"><div class="r-sphere-top" style="font-size:18px"><span>' + esc(c.title) + '</span></div><p class="r-cmp">У вас <b style="color:' + col + '">' + esc(c.a) + '</b>, у партнера <b style="color:' + col + '">' + esc(c.b) + '</b></p><p>' + esc(c.text) + '</p></div>';
@@ -99,11 +128,12 @@
         return '<div class="r-card"><span class="r-who">' + esc(o.title) + '</span>' + o.items.map(function (i) { return '<p class="r-text"><b>' + esc(i.planet) + ' в ' + i.house + ' доме.</b> ' + esc(i.text) + '</p>'; }).join('') + '</div>';
       }).join('') + '</div>' : '') +
       (r.note ? '<p class="r-note">' + esc(r.note) + '</p>' : '');
+    upCss();
     var box = $('result');
     box.innerHTML = html; box.hidden = false;
     box.scrollIntoView({ behavior: 'smooth', block: 'start' });
     setupShare(r);
-    var ub = $('r-up-btn'); if (ub) ub.addEventListener('click', function () { try { ym(114224190, 'reachGoal', 'pair_upsell'); } catch (e) {} });
+    ['r-up-btn', 'r-up-btn2'].forEach(function (id) { var ub = $(id); if (ub) ub.addEventListener('click', function () { try { ym(114224190, 'reachGoal', 'pair_upsell', { place: id === 'r-up-btn2' ? 'top' : 'bottom' }); } catch (e) {} }); });
     box.querySelectorAll('.r-chip[data-asp]').forEach(function (ch) {
       ch.addEventListener('click', function () {
         var key = ch.getAttribute('data-asp'), card = null;

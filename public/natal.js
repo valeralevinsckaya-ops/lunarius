@@ -137,6 +137,33 @@
     return s;
   }
 
+  // плашки платной расшифровки внутри результата: стеклянный выпуклый блок, как блок набора на страницах продуктов
+  function upCss() {
+    if (document.getElementById('r-up-css')) return;
+    var st = document.createElement('style'); st.id = 'r-up-css';
+    st.textContent = '.r-up{margin:22px 0 10px;padding:26px 30px;border-radius:28px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px 30px;align-items:center;color:#2A2340;background:linear-gradient(135deg,rgba(255,255,255,.82) 0%,rgba(255,255,255,.56) 55%,rgba(255,255,255,.72) 100%);backdrop-filter:blur(30px) saturate(170%);-webkit-backdrop-filter:blur(30px) saturate(170%);border:1.5px solid rgba(255,255,255,.98);box-shadow:inset 0 1px 0 #fff,inset 0 24px 48px rgba(255,255,255,.3),0 36px 80px rgba(62,44,143,.2),0 4px 10px rgba(62,44,143,.08)}' +
+      '.r-up .cv{display:flex;align-items:center}.r-up .cv img{width:104px;height:auto;border-radius:10px;background:#fff;box-shadow:0 14px 30px rgba(62,44,143,.24)}.r-up .cv img+img{margin-left:-30px;transform:rotate(5deg) translateY(6px)}' +
+      '.r-up .tg{display:inline-block;padding:5px 12px;border-radius:999px;background:rgba(110,86,207,.14);color:#5B44BD;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin:0 0 10px}' +
+      '.r-up h3{margin:0 0 8px;font-family:Oswald,"Oswald Fallback",sans-serif;font-size:26px;font-weight:500;text-transform:uppercase;line-height:1.12}.r-up h3 em{font-style:normal;color:#6E56CF;background:none;-webkit-text-fill-color:currentColor}' +
+      '.r-up p{margin:0;font-size:15.5px;line-height:1.5;color:#4A4166}.r-up .sm{margin-top:8px;font-size:13px;color:#6B6380}' +
+      '.r-up .act{text-align:center}.r-up .pr{display:block;margin:0 0 10px;font-family:Oswald,"Oswald Fallback",sans-serif;font-size:42px;font-weight:600;color:#5B44BD;line-height:1;white-space:nowrap}' +
+      '.r-up .buy{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;border-radius:999px;background:linear-gradient(135deg,#6E56CF,#9A6BF0 60%,#F2768A);color:#fff;font-weight:700;font-size:16px;text-decoration:none;white-space:nowrap;box-shadow:0 12px 28px rgba(110,86,207,.35);transition:transform .15s,box-shadow .15s}.r-up .buy:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(110,86,207,.42)}' +
+      '.r-up.is-top{grid-template-columns:auto minmax(0,1fr) auto;padding:22px 28px}.r-up.is-top .cv img{width:84px}.r-up.is-top h3{font-size:24px}' +
+      '@media (max-width:980px){.r-up,.r-up.is-top{grid-template-columns:auto minmax(0,1fr)}.r-up .act{grid-column:1/-1;display:flex;align-items:center;gap:16px;text-align:left}.r-up .pr{margin:0;font-size:34px}.r-up .buy{flex:1}}' +
+      '@media (max-width:640px){.r-up,.r-up.is-top{grid-template-columns:1fr;padding:22px 20px;border-radius:24px}.r-up .cv img,.r-up.is-top .cv img{width:92px}.r-up h3,.r-up.is-top h3{font-size:23px}.r-up.is-top .cv{display:none}.r-up .act{flex-direction:column;align-items:stretch;gap:10px}}';
+    document.head.appendChild(st);
+  }
+  function upsell(r, top) {
+    var img = ['/img/produkty/rasshifrovka-natalnoy-karty-1.webp', '/img/produkty/rasshifrovka-natalnoy-karty-2.webp'];
+    var title = top ? 'Что карта говорит о <em>любви, деньгах и призвании</em>' : 'Соберем карту в <em>один связный разбор</em>';
+    var text = top
+      ? 'Выше короткие описания планет. В личном разборе около 12 страниц: характер, любовь, деньги, призвание, дом и семья, в каждой сфере советы, что делать. Строится по вашей карте: Солнце в знаке ' + esc(r.big3.sun.sign) + ', Луна в знаке ' + esc(r.big3.moon.sign) + '.'
+      : 'Планеты, дома и аспекты выше описаны по отдельности. В PDF они сведены в личный текст: сильные стороны и над чем работать, какой партнер вам подходит, ваш денежный стиль, профессии и главное в 2027 году. Около 12 страниц, файл через 2 минуты после оплаты.';
+    return '<div class="r-up' + (top ? ' is-top' : '') + '"><div class="cv">' + (top ? img.slice(0, 1) : img).map(function (x) { return '<img src="' + x + '" alt="" width="595" height="842" loading="lazy">'; }).join('') + '</div>' +
+      '<div>' + (top ? '' : '<span class="tg">Расшифровка в PDF</span>') + '<h3>' + title + '</h3><p>' + text + '</p><p class="sm">Дата, время и город подставятся в форму сами.</p></div>' +
+      '<div class="act"><span class="pr">790 ₽</span><a class="buy r-up-btn" href="/rasshifrovka-natalnoy-karty" data-place="' + (top ? 'top' : 'bottom') + '">' + (top ? 'Полная расшифровка' : 'Получить расшифровку') + '</a></div></div>';
+  }
+
   function render(r) {
     var html = '<h2 class="r-h">' + 'Ваша натальная карта' + '</h2>';
     // большая тройка
@@ -151,6 +178,7 @@
     }
     html += '</div>';
     if (r.portrait && r.portrait.length) html += '<h3 class="r-sub">Портрет по карте</h3><div class="card portrait">' + r.portrait.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + '</div>';
+    html += upsell(r, true);
     // колесо и планеты
     var lonOf = {}; r.planets.forEach(function (p) { lonOf[p.name] = p.lon; });
     if (r.big3.asc) { lonOf['Асцендент'] = r.wheel.asc; lonOf['Середина неба'] = r.wheel.mc; }
@@ -173,8 +201,11 @@
     html += '<h3 class="r-sub">Аспекты</h3><div class="g2">' + r.aspects.map(function (a) {
       return '<div class="card asp ' + (a.nature === 'harmony' ? 'is-h' : a.nature === 'tension' ? 'is-t' : 'is-c') + '"><strong>' + esc(a.a) + ' ' + esc(a.type) + ' ' + esc(a.b) + '<span class="orb">орбис ' + a.orb.toFixed(1) + '°</span></strong><p>' + esc(a.text) + '</p>' + (a.more ? '<p class="amore">' + esc(a.more) + '</p>' : '') + '</div>';
     }).join('') + '</div>';
+    html += upsell(r, false);
     html += '<p class="note">' + esc(r.note) + ' Орбисы: соединение 8°, трин и оппозиция 7°, квадрат 6°, секстиль 5°, для Солнца и Луны на 1,5° шире. Чем меньше орбис, тем сильнее аспект.</p>';
+    upCss();
     var box = $('result'); box.innerHTML = html; box.hidden = false;
+    box.querySelectorAll('.r-up-btn').forEach(function (u) { u.addEventListener('click', function () { try { ym(114224190, 'reachGoal', 'natal_upsell', { place: u.getAttribute('data-place') }); } catch (e) {} }); });
     box.scrollIntoView({ behavior: 'smooth', block: 'start' });
     // блок расшифровки рядом с колесом: высота как у колеса, прокручивается отдельно
     var ps = $('pscroll'), wc = box.querySelector('.wheel-card');
@@ -198,6 +229,8 @@
     var p = { name: '', date: $('d1').value, time: ($('tu1') && $('tu1').checked) ? null : ($('t1').value || null), cityId: cityId };
     if (!p.date) return showError('Укажите дату рождения');
     if (p.cityId == null) return showError('Выберите город рождения из списка подсказок');
+    // данные остаются только в этой вкладке браузера, чтобы форма платной расшифровки заполнилась сама
+    try { var sv = JSON.parse(sessionStorage.getItem('lnPair') || 'null') || {}; sv.a = { date: p.date, time: p.time, tu: !!($('tu1') && $('tu1').checked), cityId: p.cityId, city: $('c1').value }; sessionStorage.setItem('lnPair', JSON.stringify(sv)); } catch (e) {}
     if (!$('agree').checked) return showError('Отметьте согласие на обработку персональных данных');
     btn.disabled = true; var old = btn.textContent; btn.textContent = 'Считаем...';
     fetch('/api/natal', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ person: p, consent: true }) })
