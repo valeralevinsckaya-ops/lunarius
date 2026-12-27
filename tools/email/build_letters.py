@@ -3,8 +3,8 @@ BASE=sys.argv[1]
 OUT=sys.argv[2]
 G="background:#6E56CF;background-image:linear-gradient(135deg,#6E56CF,#9A6BF0 60%,#F2768A)"
 N="background:#2A2340;background-image:linear-gradient(160deg,#2A2340,#4A3A8C 70%,#6E56CF)"
-H=f"background-color:#2A2340;background-image:url({BASE}email-header-v1.jpg);background-position:center top;background-size:600px auto;background-repeat:no-repeat"
-FT=f"background-color:#2A2340;background-image:url({BASE}email-footer-v1.jpg);background-position:center center;background-size:600px auto;background-repeat:no-repeat"
+H=f"background-color:#2A2340;background-image:url({BASE}email-header-v2.jpg);background-position:center top;background-size:600px auto;background-repeat:no-repeat"
+FT=f"background-color:#2A2340;background-image:url({BASE}email-footer-v2.jpg);background-position:center center;background-size:600px auto;background-repeat:no-repeat"
 V="background:#6A35E8;background-image:linear-gradient(135deg,#5B2EE6 0%,#A03CF0 52%,#FF5E8A 100%)"
 S="background:#F3ECFF;background-image:linear-gradient(135deg,#F3ECFF,#FDEEF1)"
 F="font-family:Arial,Helvetica,sans-serif"
@@ -16,10 +16,10 @@ def tag(t,bg,col): return f'<table {T} align="center" style="margin:0 auto 16px"
 def shell(tagtext,title,sub,body,foot):
     return (f'<table width="100%" {T} style="background:#FBF8F3"><tr><td align="center" style="padding:24px 12px">'
     f'<table width="600" {T} style="width:100%;max-width:600px;background:#ffffff;border-radius:24px;overflow:hidden">'
-    f'<tr><td align="center" style="{H};padding:44px 26px 30px"><p style="margin:0 0 8px;{F};font-size:22px;line-height:1;color:#F2768A">&#9790;</p><p style="margin:0 0 46px;{F};font-size:15px;font-weight:bold;letter-spacing:6px;color:#ffffff">LUNARIUS</p><table width="100%" {T}><tr><td align="center" style="{V};border:1px solid #C3A8FF;border-radius:22px;padding:34px 24px 34px">'
-    + tag(tagtext,'#ffffff','#5B44BD') +
-    f'<p style="margin:0 0 18px;{F};font-size:33px;line-height:1.15;font-weight:bold;color:#ffffff">{title}</p>'
-    f'<table {T} align="center"><tr><td style="background:#3A1CA6;border-radius:999px;padding:9px 20px;{F};font-size:15px;line-height:1.3;font-weight:bold;color:#ffffff">{sub}</td></tr></table></td></tr></table></td></tr>'
+    f'<tr><td align="center" style="{H};padding:44px 40px 52px"><p style="margin:0 0 8px;{F};font-size:22px;line-height:1;color:#F2768A">&#9790;</p><p style="margin:0 0 44px;{F};font-size:15px;font-weight:bold;letter-spacing:6px;color:#ffffff">LUNARIUS</p>'
+    f'<p style="margin:0 0 14px;{F};font-size:12px;font-weight:bold;letter-spacing:3px;color:#F2768A">{tagtext}</p>'
+    f'<p style="margin:0 0 14px;{F};font-size:34px;line-height:1.15;font-weight:bold;color:#ffffff">{title}</p>'
+    f'<p style="margin:0;{F};font-size:16px;line-height:1.4;color:#E4DCFF">{sub}</p></td></tr>'
     f'<tr><td style="padding:30px 32px 8px;{F};font-size:16px;line-height:1.6;color:#2A2340">{body}</td></tr>'
     f'<tr><td align="center" style="{FT};padding:38px 32px 40px;{F};font-size:12px;line-height:1.6;color:#CFC6EE"><p style="margin:0 0 6px;font-size:13px;font-weight:bold;letter-spacing:4px;color:#ffffff">LUNARIUS</p><p style="margin:0">{foot}</p></td></tr>'
     f'</table></td></tr></table>')
