@@ -240,100 +240,103 @@ OTHER_RETRO = [
     ('Венера', 'в 2027 году назад не идет', '', 'Год без ретроградной Венеры: для свадеб и перемен во внешности нет долгих запретных периодов.'),
 ]
 
-MERC_CSS = '''<style>
-.mr-hero{padding:44px 48px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px;align-items:center;overflow:hidden}
-.mr-hero h1{margin:0 0 16px;font-family:'Oswald','Oswald Fallback',sans-serif;font-weight:600;font-size:60px;line-height:1;text-transform:uppercase}
-.mr-hero h1 em{font-style:normal;color:#6E56CF}
-.mr-hero p{margin:0;font-size:17px;max-width:620px}
-.mr-hero .mr-now{display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;padding:8px 16px;border-radius:999px;background:#fff;border:1px solid #E4DDF5;font-size:14px;line-height:1.3;font-weight:700}
-.mr-now i{flex:none;width:10px;height:10px;border-radius:50%;background:#2FA36B;box-shadow:0 0 0 4px rgba(47,163,107,.2)}
-.mr-now.r i{background:#E0506A;box-shadow:0 0 0 4px rgba(224,80,106,.2)}.mr-now.s i{background:#E7A63B;box-shadow:0 0 0 4px rgba(231,166,59,.2)}
-.mr-pl{position:relative;width:260px;height:260px;margin:0 auto}
-.mr-pl .orb{position:absolute;inset:0;border-radius:50%;border:1.5px dashed rgba(110,86,207,.4)}
-.mr-pl .sun{position:absolute;left:50%;top:50%;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE7B0,#F7B25A 55%,#F2768A);box-shadow:0 0 60px rgba(247,178,90,.7)}
-.mr-pl .me{position:absolute;inset:0;animation:mr-spin 14s linear infinite reverse}
-.mr-pl .me:after{content:'';position:absolute;left:50%;top:-15px;width:30px;height:30px;margin-left:-15px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#D9CCFB,#6E56CF 65%,#3E2C8F);box-shadow:0 6px 18px rgba(62,44,143,.45)}
-@keyframes mr-spin{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.mr-pl .me{animation:none}}
-.mr-tl{padding:30px 34px}
-.mr-tl .bar{position:relative;height:54px;border-radius:16px;background:rgba(255,255,255,.7);overflow:hidden}
-.mr-tl .bar u{position:absolute;top:0;bottom:0;background:rgba(110,86,207,.16)}
-.mr-tl .bar b{position:absolute;top:0;bottom:0;background:linear-gradient(135deg,#6E56CF,#F2768A);display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:800}
-.mr-tl .bar s{position:absolute;top:0;bottom:0;width:1px;background:rgba(42,35,64,.1)}
-.mr-tl .bar em{position:absolute;top:-2px;bottom:-2px;width:3px;margin-left:-1px;background:#2A2340;border-radius:2px;display:none}
-.mr-tl .ms{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));margin:8px 0 0;font-size:12px;font-weight:700;color:#6B6380;text-align:center}
-.mr-tl .lg{display:flex;flex-wrap:wrap;gap:8px 20px;margin:14px 0 0;font-size:13px;color:#5E5675}
-.mr-tl .lg span{display:inline-flex;align-items:center;gap:7px}.mr-tl .lg i{display:inline-block;width:16px;height:12px;border-radius:4px}
-.mr-c{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.mr-c article{padding:28px 28px 26px;display:flex;flex-direction:column}
-.mr-c .no{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#6E56CF;margin:0 0 10px}
-.mr-c h3{margin:0 0 6px;font-family:'Oswald','Oswald Fallback',sans-serif;font-weight:600;font-size:30px;line-height:1.05;text-transform:uppercase}
-.mr-c .sg{font-weight:700;color:#5B44BD;margin:0 0 12px}
-.mr-c p{margin:0 0 12px;font-size:15px}
-.mr-c dl{margin:auto 0 0;display:grid;gap:8px;font-size:14px}
-.mr-c dl div{padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.7)}
-.mr-c dt{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#6B6380;margin:0 0 2px}.mr-c dd{margin:0}
-.mr-dd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.mr-dd div{padding:24px 28px;border-radius:28px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.9)}
-.mr-dd b{display:block;font-family:'Oswald','Oswald Fallback',sans-serif;font-weight:600;font-size:22px;text-transform:uppercase;margin:0 0 10px}
-.mr-dd ul{margin:0;padding-left:20px;font-size:15.5px;line-height:1.7}
-.mr-sg{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
-.mr-sg button{font:inherit;font-size:14px;font-weight:700;padding:9px 16px;border-radius:999px;border:1px solid #DDD3F2;background:#fff;color:#2A2340;cursor:pointer}
-.mr-sg button[aria-pressed=true]{background:#6E56CF;border-color:#6E56CF;color:#fff}
-.mr-sp{display:none}.mr-sp.on{display:block}
-.mr-sp h3{margin:0 0 12px;font-family:'Oswald','Oswald Fallback',sans-serif;font-weight:600;font-size:24px;text-transform:uppercase}
-.mr-sp ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.mr-sp li{display:grid;grid-template-columns:170px minmax(0,1fr);gap:14px;padding:12px 16px;border-radius:18px;background:rgba(255,255,255,.62);font-size:15px}
-.mr-sp li b{color:#5B44BD}
-.mr-sp p{margin:14px 0 0;font-size:15px}
-.mr-t{overflow:auto}.mr-t table{border-collapse:collapse;width:100%;font-size:15px}
-.mr-t th,.mr-t td{padding:12px 14px;border-bottom:1px solid rgba(110,86,207,.16);text-align:left;vertical-align:top}
-.mr-t th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#6B6380}.mr-t td:first-child{font-weight:800;color:#5B44BD;white-space:nowrap}
-@media (max-width:1000px){.mr-c{grid-template-columns:1fr}.mr-hero{grid-template-columns:1fr}.mr-pl{width:180px;height:180px;order:-1}.mr-pl .sun{width:64px;height:64px;margin:-32px 0 0 -32px}}
-@media (max-width:760px){.mr-hero .mr-now{font-size:13px;padding:7px 12px;gap:8px;margin-bottom:14px}.mr-tl .ms{font-size:10px}.mr-t table,.mr-t tbody,.mr-t tr,.mr-t td{display:block;width:100%}.mr-t tr:first-child{display:none}.mr-t tr{padding:12px 0;border-bottom:1px solid rgba(110,86,207,.16)}.mr-t td{padding:2px 0;border:0}.mr-hero{padding:26px 20px}.mr-hero h1{font-size:36px}.mr-tl{padding:20px 16px}.mr-tl .bar b{font-size:0}.mr-dd{grid-template-columns:1fr}.mr-dd div{padding:20px}.mr-sp li{grid-template-columns:1fr;gap:2px}.mr-c article{padding:22px 20px}}
+MERC_CSS = """<style>
+.hw{position:relative;z-index:6;width:100%;max-width:1248px;margin:0 auto;padding:0 24px;animation:quiet .6s .08s both}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:28px 0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#2A2340}
+.logo b{font-family:'Oswald','Oswald Fallback',sans-serif;font-size:26px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;line-height:1;display:block}
+.logo span{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#5B44BD;margin-top:4px;display:block}
+.blk{padding:64px 18px 0}.blk.first{padding-top:30px}.in{max-width:1080px;margin:0 auto}
+.mrest{background:radial-gradient(900px 600px at 0% 12%,rgba(197,178,247,.5),transparent 60%),radial-gradient(900px 600px at 100% 30%,rgba(242,180,120,.4),transparent 60%),radial-gradient(900px 700px at 0% 62%,rgba(242,118,138,.16),transparent 60%),radial-gradient(900px 600px at 100% 88%,rgba(197,178,247,.4),transparent 60%),#FBF8F3;padding-bottom:80px}
+h2{font-family:'Oswald','Oswald Fallback',sans-serif;font-weight:600;text-transform:uppercase;font-size:clamp(30px,4.4vw,56px);line-height:1.05;margin:0 0 12px}
+h2 em{font-style:normal;color:#6E56CF}
+.sub{color:#5E5675;font-size:17px;line-height:1.6;max-width:680px;margin:0 0 26px}
+.list{position:relative;display:grid;gap:16px}
+.list::before{content:"";position:absolute;left:43px;top:30px;bottom:30px;width:1px;background:linear-gradient(180deg,rgba(110,86,207,0),rgba(110,86,207,.45) 12%,rgba(242,118,138,.45) 88%,rgba(242,118,138,0))}
+.pcard{position:relative;display:grid;grid-template-columns:86px 210px 1fr;gap:22px;align-items:start;padding:26px 28px 26px 0;border-radius:26px;background:linear-gradient(135deg,rgba(255,255,255,.82),rgba(255,255,255,.55) 55%,rgba(255,255,255,.7));border:1.5px solid rgba(255,255,255,.98);box-shadow:0 20px 60px rgba(110,86,207,.10);transition:box-shadow .3s}
+.pcard:hover{box-shadow:0 26px 70px rgba(110,86,207,.2)}
+.pcard .ico{justify-self:center;width:54px;height:54px;border-radius:50%;position:relative;z-index:1;margin-top:4px}
+.ico.k1{background:radial-gradient(circle at 35% 30%,#fff,#C9C4FF 45%,#7C7FE8);box-shadow:0 0 26px 6px rgba(124,127,232,.45)}
+.ico.k2{background:radial-gradient(circle at 35% 30%,#fff,#FFD3A1 45%,#F2A25A);box-shadow:0 0 26px 6px rgba(242,162,90,.5)}
+.ico.k3{background:radial-gradient(circle at 35% 30%,#fff,#FFB3BF 45%,#F2768A);box-shadow:0 0 26px 6px rgba(242,118,138,.5)}
+.when .d{font-family:'Oswald','Oswald Fallback',sans-serif;font-weight:600;font-size:32px;line-height:1.05;text-transform:uppercase}
+.when .t{margin-top:8px;font-size:14px;color:#5E5675}
+.tag{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#6E56CF;margin-bottom:6px}
+.pcard h3{margin:0 0 8px;font-size:20px;font-weight:800}
+.pcard p{margin:0;font-size:15.5px;line-height:1.6;color:#4A4363}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.meta span{font-size:13px;padding:6px 11px;border-radius:10px;background:rgba(110,86,207,.09);color:#5E5675}
+.pcard .yn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pcard .yn p{padding:12px 14px;border-radius:14px;font-size:14.5px;background:rgba(46,156,107,.1)}
+.pcard .yn p+p{background:rgba(242,118,138,.13)}
+.pcard .yn b{display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#2E9C6B;margin-bottom:2px}.pcard .yn p+p b{color:#D9506A}
+.signs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.signs button{font:600 14px Manrope,'Manrope Fallback',sans-serif;color:#2A2340;background:rgba(255,255,255,.7);border:1.5px solid #fff;box-shadow:0 4px 14px rgba(110,86,207,.08);border-radius:999px;padding:9px 15px;cursor:pointer;transition:all .2s}
+.signs button:hover{background:#fff}
+.signs button[aria-pressed=true]{color:#fff;background:linear-gradient(90deg,#F2768A,#FF9C7A);border-color:transparent;box-shadow:0 8px 22px rgba(242,118,138,.45)}
+.sp{display:none}.sp.on{display:block}
+.sp h3{margin:0 0 14px;font-family:'Oswald','Oswald Fallback',sans-serif;font-weight:500;font-size:24px;text-transform:uppercase;color:#5B44BD}
+.sp ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.sp li{padding:20px 22px;border-radius:22px;background:linear-gradient(135deg,rgba(255,255,255,.82),rgba(255,255,255,.6));border:1.5px solid #fff;box-shadow:0 16px 44px rgba(110,86,207,.1);font-size:15px;line-height:1.6;color:#4A4363}
+.sp li b{display:block;font-family:'Oswald','Oswald Fallback',sans-serif;font-weight:600;font-size:22px;text-transform:uppercase;color:#2A2340;margin-bottom:8px}
+.sp p{margin:16px 0 0;font-size:15.5px;color:#5E5675}.sp p a,.also a{color:#5B44BD;text-decoration:underline}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.do{padding:26px 28px;border-radius:24px;background:rgba(255,255,255,.7);border:1.5px solid #fff;box-shadow:0 16px 44px rgba(110,86,207,.08)}
+.do b{display:block;font-family:'Oswald','Oswald Fallback',sans-serif;font-weight:500;font-size:22px;text-transform:uppercase;margin-bottom:10px}
+.do.yes b{color:#2E9C6B}.do.no b{color:#D9506A}
+.do ul{margin:0;padding-left:20px;font-size:15.5px;line-height:1.7;color:#4A4363}
+.pl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pl div{padding:20px 22px;border-radius:22px;background:rgba(255,255,255,.7);border:1.5px solid #fff;box-shadow:0 12px 34px rgba(110,86,207,.08)}
+.pl div:last-child{grid-column:1/-1}
+.pl b{display:block;font-family:'Oswald','Oswald Fallback',sans-serif;font-weight:600;font-size:24px;text-transform:uppercase}
+.pl small{display:block;font-size:13px;font-weight:800;color:#6E56CF;margin:4px 0 8px}
+.pl span{font-size:15px;line-height:1.55;color:#4A4363}
+.sec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 40px;padding:34px 40px;border-radius:28px;background:linear-gradient(135deg,rgba(255,255,255,.82),rgba(255,255,255,.55) 55%,rgba(255,255,255,.7));border:1.5px solid rgba(255,255,255,.98);box-shadow:0 20px 60px rgba(110,86,207,.10)}
+.sec h3{margin:0 0 8px;font-family:'Oswald','Oswald Fallback',sans-serif;font-weight:500;font-size:22px;text-transform:uppercase;letter-spacing:.02em;color:#5B44BD}
+.sec p{margin:0;font-size:15.5px;line-height:1.65;color:#4A4363}
+.faq details{border-radius:18px;background:rgba(255,255,255,.72);border:1.5px solid #fff;padding:0 22px;margin-bottom:10px}
+.faq summary{cursor:pointer;list-style:none;padding:18px 28px 18px 0;font-weight:800;font-size:17px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:0;top:12px;font-size:26px;font-weight:400;color:#6E56CF;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{margin:0 0 18px;font-size:15.5px;line-height:1.65;color:#4A4363}
+.also{margin:28px 0 0;font-size:15px;line-height:1.8;color:#5E5675}
+.box{max-width:880px;margin:0 auto;padding:48px 28px;border-radius:32px;text-align:center;position:relative;overflow:hidden;background:radial-gradient(80% 120% at 50% 120%,rgba(242,118,138,.45) 0%,rgba(197,178,247,.5) 45%,rgba(197,178,247,0) 80%),rgba(255,255,255,.7);border:1.5px solid #fff;box-shadow:0 30px 80px rgba(110,86,207,.14)}
+.box p{color:#5E5675;font-size:17px;line-height:1.6;max-width:580px;margin:0 auto 26px}
+.ec-foot{background:#FBF8F3;padding:0 24px 60px}
+footer{max-width:1200px;margin:0 auto;padding:28px 0 0;border-top:1px solid rgba(110,86,207,.2);font-size:13px;color:#6B6380;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+footer a{text-decoration:underline}
+@media (max-width:860px){header{padding:18px 0}.blk{padding-top:48px}.list::before{display:none}.pcard{grid-template-columns:54px 1fr;padding:20px;gap:14px 16px}.pcard .body{grid-column:1/-1}.when .d{font-size:26px}.pcard .yn,.sp ul,.two,.pl,.sec{grid-template-columns:1fr}.sec{padding:24px 20px}.box{padding:36px 20px}}
 </style>
-<noscript><style>.mr-sp{display:block;margin:0 0 24px}.mr-sg,.mr-now{display:none}</style></noscript>'''
-
-
-def yfrac(s):
-    d = datetime.datetime.fromisoformat(s)
-    return (d - datetime.datetime(2027, 1, 1)).total_seconds() / (365 * 86400) * 100
+<noscript><style>.sp{display:block;margin:0 0 24px}.signs{display:none}</style></noscript>"""
 
 
 def mercury_page():
     path = MERC
     rel = 'retrogradnyy-merkuriy-2027.html'
     title = 'Ретроградный Меркурий 2027: даты, периоды, что делать'
-    h1 = 'Ретроградный Меркурий 2027'
     desc = 'Ретроградный Меркурий в 2027 году: 9 февраля - 3 марта, 10 июня - 4 июля, 7 - 28 октября. Точное время по Москве, теневые периоды, влияние на знаки.'
-    bands = ''
-    for m in MERCURY:
-        a, b, c, d = yfrac(m['pre']), yfrac(m['r']), yfrac(m['d']), yfrac(m['post'] + 'T23:59')
-        bands += f'<u style="left:{a:.2f}%;width:{d - a:.2f}%"></u><b style="left:{b:.2f}%;width:{c - b:.2f}%">{m["n"]}</b>'
-    ticks = ''.join(f'<s style="left:{yfrac(f"2027-{k:02d}-01"):.2f}%"></s>' for k in range(2, 13))
-    ms = ''.join(f'<span>{x}</span>' for x in ['Янв', 'Фев', 'Мар', 'Апр', 'Май', 'Июн', 'Июл', 'Авг', 'Сен', 'Окт', 'Ноя', 'Дек'])
-    fmt = lambda s: f'{int(s[8:10])} {["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"][int(s[5:7]) - 1]}'
+    mg = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря']
+    fmt = lambda s: f'{int(s[8:10])} {mg[int(s[5:7]) - 1]}'
     cards = ''.join(
-        f'<article class="glass"><p class="no">Период {m["n"]} · {m["days"]} {"день" if m["days"] == 21 else "дня"}</p><h3>{m["dates"]}</h3><p class="sg">{m["signs"]}: {m["tone"].lower()}</p>'
-        f'<p>{m["text"]}</p><dl>'
-        f'<div><dt>Разворот назад</dt><dd>{fmt(m["r"])}, {m["r"][11:]} по Москве</dd></div>'
-        f'<div><dt>Разворот вперед</dt><dd>{fmt(m["d"])}, {m["d"][11:]} по Москве</dd></div>'
-        f'<div><dt>Путь</dt><dd>{m["deg"]}</dd></div>'
-        f'<div><dt>Тень до и после</dt><dd>с {fmt(m["pre"])} по {fmt(m["post"])}</dd></div>'
-        f'<div><dt>Полезно</dt><dd>{m["do"]}</dd></div><div><dt>Отложить</dt><dd>{m["dont"]}</dd></div></dl></article>'
+        f'<article class="pcard"><div class="ico k{m["n"]}"></div><div class="when"><div class="d">{m["dates"]}</div><div class="t">{m["days"]} {"день" if m["days"] == 21 else "дня"} · {m["signs"]}</div></div>'
+        f'<div class="body"><span class="tag">Период {m["n"]}</span><h3>{m["tone"]}</h3><p>{m["text"]}</p>'
+        f'<div class="meta"><span>Разворот назад: {fmt(m["r"])}, {m["r"][11:]} мск</span><span>Разворот вперед: {fmt(m["d"])}, {m["d"][11:]} мск</span>'
+        f'<span>Путь: {m["deg"]}</span><span>Тень: с {fmt(m["pre"])} по {fmt(m["post"])}</span></div>'
+        f'<div class="yn"><p><b>Полезно</b>{m["do"]}</p><p><b>Отложить</b>{m["dont"]}</p></div></div></article>'
         for m in MERCURY)
     btns = ''.join(f'<button type="button" data-s="{s[0]}" aria-pressed="{"true" if k == 0 else "false"}">{s[1]}</button>' for k, s in enumerate(D.SIGNS))
+    cap = lambda x: x[0].upper() + x[1:]
     panels = ''
     for k, s in enumerate(D.SIGNS):
         rows = ''
         for m in MERCURY:
-            h1_, h2_ = house(k, m['s'][0]), house(k, m['s'][1])
-            cap = lambda x: x[0].upper() + x[1:]
-            rows += (f'<li><b>{m["dates"]}</b><span>{h1_} дом, сфера {D.HOUSE[h1_ - 1]}. {cap(D.RETRO[h1_ - 1])}. '
-                     f'Затем {h2_} дом, сфера {D.HOUSE[h2_ - 1]}: {D.RETRO[h2_ - 1]}.</span></li>')
-        panels += (f'<div class="mr-sp{" on" if k == 0 else ""}" data-s="{s[0]}"><h3>{s[1]}: ретроградный Меркурий в 2027 году</h3><ul>{rows}</ul>'
+            a, b = house(k, m['s'][0]), house(k, m['s'][1])
+            rows += (f'<li><b>{m["dates"]}</b>{a} дом, сфера {D.HOUSE[a - 1]}. {cap(D.RETRO[a - 1])}. '
+                     f'Затем {b} дом, сфера {D.HOUSE[b - 1]}: {D.RETRO[b - 1]}.</li>')
+        panels += (f'<div class="sp{" on" if k == 0 else ""}" data-s="{s[0]}"><h3>{s[1]}: ретроградный Меркурий в 2027 году</h3><ul>{rows}</ul>'
                    f'<p>Весь год для знака: <a href="{BASE}/{s[0]}">гороскоп на 2027 год для {s[2]}</a>.</p></div>')
-    other = ''.join(f'<tr><td>{a}</td><td>{b}{", " + c if c else ""}</td><td>{d}</td></tr>' for a, b, c, d in OTHER_RETRO)
+    other = ''.join(f'<div><b>{a}</b><small>{b}{", " + c if c else ""}</small><span>{d}</span></div>' for a, b, c, d in OTHER_RETRO)
     faq = [
         ('Когда ретроградный Меркурий в 2027 году?',
          'В 2027 году три периода: с 9 февраля по 3 марта в Рыбах и Водолее, с 10 июня по 4 июля в Раке и Близнецах, с 7 по 28 октября в Скорпионе и Весах. Всего 67 дней.'),
@@ -346,58 +349,77 @@ def mercury_page():
         ('Когда следующий ретроградный Меркурий после 2027 года?',
          'Первый период 2028 года начнется 24 января и закончится 14 февраля. Меркурий пройдет его в Водолее.'),
     ]
-    periods_js = json.dumps([[m['pre'] + 'T00:00', m['r'], m['d'], m['post'] + 'T23:59', m['dates']] for m in MERCURY], ensure_ascii=False)
-    main = (
-        f'<p class="crumbs"><a href="/">Главная</a> · Ретроградный Меркурий 2027</p>'
-        '<section class="mr-hero glass"><div><p class="mr-now" id="mr-now" style="display:none"><i></i><span></span></p>'
-        '<h1>Ретроградный Меркурий <em>2027</em></h1>'
-        '<p>В 2027 году Меркурий идет назад три раза: в феврале, июне и октябре. В эти недели срываются договоренности, теряются письма и ломается техника. '
-        'Ниже точные даты по московскому времени, теневые периоды и влияние на каждый знак зодиака.</p></div>'
-        '<div class="mr-pl" aria-hidden="true"><div class="orb"></div><div class="sun"></div><div class="me"></div></div></section>'
-        '<h2 id="daty">Даты ретроградного Меркурия <em>в 2027 году</em></h2>'
-        f'<section class="mr-tl glass"><div class="bar">{ticks}{bands}<em id="mr-today"></em></div><div class="ms">{ms}</div>'
-        '<div class="lg"><span><i style="background:linear-gradient(135deg,#6E56CF,#F2768A)"></i>Меркурий идет назад</span>'
-        '<span><i style="background:rgba(110,86,207,.22)"></i>Теневой период</span><span id="mr-lg" style="display:none"><i style="background:#2A2340;width:3px"></i>Сегодня</span></div></section>'
-        f'<h2 id="periody">Три периода: <em>даты и время</em></h2><div class="mr-c">{cards}</div>'
-        '<h2 id="chto-delat">Что делать и <em>что отложить</em></h2><div class="mr-dd">'
-        '<div><b style="color:#1E7A4A">Полезно</b><ul><li>Доделывать начатое и возвращаться к брошенным делам.</li><li>Перечитывать договоры, сверять счета и расписание.</li>'
-        '<li>Чистить почту, архивы и память телефона.</li><li>Мириться, возвращать долги, встречаться со старыми друзьями.</li><li>Делать резервные копии важных файлов.</li></ul></div>'
-        '<div><b style="color:#B2384B">Лучше отложить</b><ul><li>Подписание договоров, сделки с жильем и кредиты.</li><li>Покупку телефона, компьютера и автомобиля.</li>'
-        '<li>Запуск проекта, сайта или рекламы.</li><li>Выход на новую работу, если дату можно сдвинуть.</li><li>Важные разговоры в переписке.</li></ul></div></div>'
-        + APL.banner('date', rel) +
-        '<h2 id="znaki">Влияние на <em>ваш знак</em></h2><section class="sec glass"><div class="wide">'
-        f'<div class="mr-sg" role="group" aria-label="Знак зодиака">{btns}</div>{panels}</div></section>'
-        '<h2 id="planety">Другие ретроградные планеты <em>2027 года</em></h2><section class="sec glass"><div class="wide mr-t"><table>'
-        f'<tr><th>Планета</th><th>Когда и где</th><th>Что значит</th></tr>{other}</table></div></section>'
-        '<h2 id="chto-eto">Что такое <em>ретроградный Меркурий</em></h2><section class="sec glass"><div class="wide">'
-        '<p>Меркурий обращается вокруг Солнца за 88 дней и три-четыре раза в год обгоняет Землю. В эти недели с Земли кажется, что планета замедляется, останавливается и идет по небу назад. '
-        'На деле Меркурий курса не меняет: это обман зрения, похожий на вид из окна поезда, который обгоняет соседний состав.</p>'
-        '<p style="margin-top:12px">В астрологии Меркурий отвечает за слова, документы, торговлю, дороги и технику. Когда он идет назад, эти сферы дают сбои. '
-        'Зато ретро период помогает исправлять ошибки: приставка «пере» работает на вас. Перечитать, переделать, пересмотреть, передоговориться.</p>'
-        '<p style="margin-top:12px">Сильнее других ретроградный Меркурий чувствуют Близнецы и Девы, которыми он управляет. В 2027 году к ним добавляются знаки, по которым он идет назад: '
-        'Рыбы, Водолей, Рак, Скорпион и Весы. Дни разворота, когда планета стоит на месте, считаются напряженнее всего периода: 9 февраля, 3 марта, 10 июня, 4 июля, 7 и 28 октября.</p>'
-        f'<p class="y27-l">Февральский период совпадает с затмениями 6 и 21 февраля: даты и время есть в <a href="{ECL}">календаре затмений 2027</a>. '
-        f'Общий прогноз года читайте в статье <a href="{ART}">«Год Огненной Козы 2027: что ждет знаки»</a>, а дни для стрижки в <a href="/kalendar-strizhek">лунном календаре стрижек</a>. '
-        'Как эти периоды пройдут по вашей карте, покажет <a href="/prognoz-2027">личный прогноз на 2027 год</a>.</p></div></section>'
-        '<h2 id="voprosy">Вопросы о ретроградном <em>Меркурии</em></h2><section id="faq" class="sec glass">'
-        + ''.join(f'<div class="wide"><h3>{q}</h3><p>{a}</p></div>' for q, a in faq) + '</section>'
-        + APL.cards('date') +
-        '<script>(function(){var P=' + periods_js + ';var now=new Date(),t=function(s){return new Date(s+":00+03:00")};'
-        'var y0=t("2027-01-01T00:00"),y1=t("2028-01-01T00:00");var el=document.getElementById("mr-now"),tx=el.querySelector("span"),cls="",msg="";'
-        'var days=function(a,b){return Math.max(1,Math.ceil((a-b)/864e5))};var w=function(n){var a=n%10,b=n%100;return n+" "+(a==1&&b!=11?"день":a>=2&&a<=4&&(b<10||b>=20)?"дня":"дней")};'
-        'for(var i=0;i<P.length;i++){var p=P[i];if(now>=t(p[1])&&now<t(p[2])){cls="r";msg="Меркурий ретроградный до "+p[4].split(" - ")[1];break}'
-        'if(now<t(p[1])){msg="Меркурий идет прямо. До ретро периода "+w(days(t(p[1]),now));if(now>=t(p[0])){cls="s";msg="Теневой период. До разворота "+w(days(t(p[1]),now))}break}'
-        'if(now>=t(p[2])&&now<=t(p[3])){cls="s";msg="Меркурий идет прямо, тень до "+p[3].slice(8,10).replace(/^0/,"")+"."+p[3].slice(5,7);break}}'
-        'if(!msg)msg="Периоды 2027 года завершены";if(cls)el.classList.add(cls);tx.textContent=msg;el.style.display="";'
-        'if(now>=y0&&now<y1){var m=document.getElementById("mr-today");m.style.left=((now-y0)/(y1-y0)*100)+"%";m.style.display="block";document.getElementById("mr-lg").style.display=""}'
-        'var bs=document.querySelectorAll(".mr-sg button"),ps=document.querySelectorAll(".mr-sp");[].forEach.call(bs,function(b){b.addEventListener("click",function(){'
-        '[].forEach.call(bs,function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});[].forEach.call(ps,function(x){x.classList.toggle("on",x.getAttribute("data-s")===b.getAttribute("data-s"))});'
-        'try{ym(114224190,"reachGoal","mercury_sign")}catch(e){}})})})();</script>'
+    goal = lambda g: f"onclick=\"try{{ym(114224190,'reachGoal','{g}')}}catch(e){{}}\""
+    rest = (
+        '<div class="mrest">'
+        '<section class="blk first" id="periody"><div class="in"><h2>Три периода: <em>даты и время</em></h2>'
+        '<p class="sub">Точное время разворотов по Москве, путь Меркурия по знакам и теневые дни до и после каждого периода.</p>'
+        f'<div class="list">{cards}</div></div></section>'
+        '<section class="blk" id="znaki"><div class="in"><h2>Влияние на <em>ваш знак</em></h2>'
+        '<p class="sub">Выберите знак зодиака и посмотрите, какие сферы жизни заденет каждый период. Дома считаются от знака Солнца.</p>'
+        f'<div class="signs" id="signs" role="group" aria-label="Знак зодиака">{btns}</div>{panels}</div></section>'
+        '<section class="blk" id="chto-delat"><div class="in"><h2>Что делать и <em>что отложить</em></h2><div class="two">'
+        '<div class="do yes"><b>Полезно</b><ul><li>доделывать начатое и возвращаться к брошенным делам</li><li>перечитывать договоры, сверять счета и расписание</li>'
+        '<li>чистить почту, архивы и память телефона</li><li>мириться, возвращать долги, встречаться со старыми друзьями</li><li>делать резервные копии важных файлов</li></ul></div>'
+        '<div class="do no"><b>Лучше отложить</b><ul><li>подписание договоров, сделки с жильем и кредиты</li><li>покупку телефона, компьютера и автомобиля</li>'
+        '<li>запуск проекта, сайта или рекламы</li><li>выход на новую работу, если дату можно сдвинуть</li><li>важные разговоры в переписке</li></ul></div></div></div></section>'
+        '<section class="blk"><div class="box"><h2>Дело выпадает на <em>ретро период?</em></h2>'
+        '<p>Свадьба, переезд, договор или собеседование: подберем 5 удачных дат по вашей натальной карте и обойдем дни, когда Меркурий идет назад.</p>'
+        f'<a class="btn btn--primary" href="/podbor-daty" {goal("mercury_date")}>Подобрать дату за 490 ₽</a></div></section>'
+        '<section class="blk" id="planety"><div class="in"><h2>Другие ретроградные планеты <em>2027 года</em></h2>'
+        f'<p class="sub">Меркурий не единственный, кто идет назад. Вот остальные планеты и их периоды.</p><div class="pl">{other}</div></div></section>'
+        '<section class="blk" id="chto-eto"><div class="in"><h2>Что такое <em>ретроградный Меркурий</em></h2><div class="sec">'
+        '<div><h3>Что происходит на небе</h3><p>Меркурий обращается вокруг Солнца за 88 дней и три-четыре раза в год обгоняет Землю. В эти недели с Земли кажется, что планета замедляется, останавливается и идет по небу назад. '
+        'На деле Меркурий курса не меняет: это обман зрения, похожий на вид из окна поезда, который обгоняет соседний состав.</p></div>'
+        '<div><h3>За что отвечает Меркурий</h3><p>В астрологии Меркурий отвечает за слова, документы, торговлю, дороги и технику. Когда он идет назад, эти сферы дают сбои. '
+        'Зато ретро период помогает исправлять ошибки: приставка «пере» работает на вас. Перечитать, переделать, пересмотреть, передоговориться.</p></div>'
+        '<div><h3>Кто чувствует сильнее</h3><p>Сильнее других ретроградный Меркурий чувствуют Близнецы и Девы, которыми он управляет. В 2027 году к ним добавляются знаки, по которым он идет назад: '
+        'Рыбы, Водолей, Рак, Скорпион и Весы.</p></div>'
+        '<div><h3>Дни разворота и тень</h3><p>Дни разворота, когда планета стоит на месте, считаются напряженнее всего периода: 9 февраля, 3 марта, 10 июня, 4 июля, 7 и 28 октября. '
+        'Две-три недели до и после разворота называют тенью: Меркурий идет по тем же градусам, и темы периода звучат фоном.</p></div></div></div></section>'
+        '<section class="blk" id="faq"><div class="in"><h2>Частые <em>вопросы</em></h2><div class="faq">'
+        + ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in faq) + '</div>'
+        f'<p class="also">Читайте также: <a href="{ECL}">календарь затмений 2027</a> (февральский период совпадает с затмениями 6 и 21 февраля), '
+        f'<a href="{ART}">год Огненной Козы 2027: что ждет знаки</a>, <a href="/kalendar-strizhek">лунный календарь стрижек</a>, <a href="/natal">натальная карта онлайн</a>.</p></div></section>'
+        '<section class="blk" id="cta"><div class="box"><h2>Как периоды пройдут <em>по вашей карте</em></h2>'
+        '<p>Личный прогноз на 2027 год показывает, в какие дома вашей натальной карты попадает каждый ретро период и какие дни года для вас удачны.</p>'
+        f'<a class="btn btn--primary" href="/prognoz-2027" {goal("mercury_prognoz")}>Заказать прогноз за 490 ₽</a></div></section>'
+        f'<section class="blk"><div class="in">{APL.cards("date")}</div></section>'
+        '</div>'
     )
-    ld = [article_ld(h1, desc, path), faq_ld(faq), crumbs_ld([('Главная', '/'), ('Ретроградный Меркурий 2027', path)])]
-    s = sign_shell(path, title, desc, main, ld, CSS + MERC_CSS)
-    s = re.sub(r'<script src="/js/znaki-video\.js[^"]*" defer></script>\n?', '', s)
-    return write(rel, s)
+    # первый экран: стили, разметка и скрипт из docs/mercury_hero.html (прототип, согласованный с владелицей 27.12)
+    src = open(os.path.join(ROOT, 'docs', 'mercury_hero.html'), encoding='utf-8').read()
+    root_css = re.search(r'<style>\n(/\* План.*?)</style>', src, re.S).group(1)
+    root_css = root_css.replace("'Oswald','Arial Narrow',sans-serif", "'Oswald','Oswald Fallback',sans-serif").replace("'Manrope',system-ui,sans-serif", "'Manrope','Manrope Fallback',sans-serif")
+    a, b = src.index('<style>\n.page{position:relative'), src.index('<style>\n.rest{')
+    hero = src[a:b]
+    hero = re.sub(r'<div class="nav">.*?</div></div>\n', '<div class="hw">{{HEADER}}</div>\n', hero, count=1, flags=re.S)
+    assert '{{HEADER}}' in hero
+    hero = hero.replace('<a class="btn btn--primary" href="#periody">', f'<a class="btn btn--primary" href="/prognoz-2027" {goal("mercury_prognoz")}>')
+    js = re.search(r'<script>\n(/\* Долгота.*?)</script>', src, re.S).group(1)
+    js += ("(function(){var bs=document.querySelectorAll('#signs button'),ps=document.querySelectorAll('.sp');[].forEach.call(bs,function(b){b.addEventListener('click',function(){"
+           "[].forEach.call(bs,function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});[].forEach.call(ps,function(x){x.classList.toggle('on',x.getAttribute('data-s')===b.getAttribute('data-s'))});"
+           "try{ym(114224190,'reachGoal','mercury_sign')}catch(e){}})})})();\n")
+    # шапка сайта: мета, шрифты, счетчик и меню из готовой страницы (как в build_eclipses.py)
+    tpl = open(os.path.join(P, 'elements', 'index.html'), encoding='utf-8').read()
+    tpl = re.sub(re.escape(START) + r'.*?' + re.escape(END) + r'\n?', '', tpl, flags=re.S)
+    tpl = re.sub(r'<script type="application/ld\+json">.*?</script>\n?', '', tpl, flags=re.S)
+    head = tpl[:tpl.index('</head>')]
+    keep = lambda m: m.group(0) if ('@font-face' in m.group(2) or 'ln-css' in m.group(1)) else ''
+    head = re.sub(r'<style([^>]*)>(.*?)</style>\n?', keep, head, flags=re.S)
+    head = re.sub(r'<meta (?:property="og:|name="twitter:)[^>]*>\n?', '', head)
+    head = re.sub(r'<title>.*?</title>', f'<title>{title}</title>', head, flags=re.S)
+    head = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{desc}">', head)
+    head = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{SITE}{path}">', head)
+    assert title in head and desc in head and path in head and 'metrika' in head and 'ln-css' in head
+    header = tpl[tpl.index('<header>'):tpl.index('</header>') + 9]
+    footer = re.search(r'<footer>.*?</footer>', tpl, re.S).group(0)
+    meta = (meta_block(title, desc, path, [crumbs_ld([('Главная', '/'), ('Ретроградный Меркурий 2027', path)])], 'website')
+            + '\n<script type="application/ld+json">' + json.dumps(faq_ld(faq), ensure_ascii=False) + '</script>\n')
+    page = (head.rstrip() + '\n<style>\n' + root_css + '</style>\n' + MERC_CSS + '\n' + meta + '</head>\n<body>\n<main>\n'
+            + hero.replace('{{HEADER}}', header) + rest + '</main>\n<div class="ec-foot">' + footer + '</div>\n<script>\n' + js + '</script>\n</body>\n</html>\n')
+    assert '{{' not in page and '/*LON*/' not in page
+    return write(rel, page)
 
 
 # ---------- статья о годе Козы ----------
