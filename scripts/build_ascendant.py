@@ -38,6 +38,25 @@ import glob, importlib, math
 DEEP = {}
 for _f in sorted(glob.glob(os.path.join(ROOT, 'docs', 'ascendant_deep_*.py'))):
     DEEP.update(importlib.import_module(os.path.basename(_f)[:-3]).D)
+from ascendant_v2 import V2
+WIN = json.load(open(os.path.join(ROOT, 'docs', 'asc_rise_windows.json'), encoding='utf-8'))
+MONTHS_ = ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь']
+def v2_blocks(i, s):
+    v = V2[s['slug']]; msk = WIN['Москва']; w = lambda c, m: WIN[c][m][i]
+    note = v['when_note'].format(msk=dur(rise_minutes(i)), spb=dur(rise_minutes(i, 59.94)), short=dur(rise_minutes(v['short_sign'])))
+    rows = ''.join(f'<tr><td>15 {MG_[m]}</td>' + ''.join(f'<td>{w(c, m)[0]}-{w(c, m)[1]}</td>' for c in WIN) + '</tr>' for m in range(12))
+    per = round(rise_minutes(i) / 30)
+    when = (f'<h2 id="vremya">Когда восходит <em>{s["name"]}</em>: время рождения</h2><p class="lead" style="margin:-6px 0 18px;max-width:820px">{note}</p>'
+            '<style>.tbl.rise td{white-space:nowrap}@media (max-width:640px){.tbl.rise{padding:14px 10px}.tbl.rise table{font-size:12.5px}.tbl.rise th,.tbl.rise td{padding:6px 4px}}</style>'
+            f'<div class="tbl rise glass"><table><tr><th>Дата</th>' + ''.join(f'<th>{c}</th>' for c in WIN) + f'</tr>{rows}</table>'
+            f'<p class="sm" style="margin:12px 0 0;font-size:13.5px;color:#6B6380">Часы, в которые Асцендент стоит {s["loc"]}: местное время по нынешнему поясу города, расчет на 2027 год. До 2011 года в России переводили стрелки, а пояса городов менялись, поэтому для вашего года рождения окно может сдвинуться на час или два. <a href="/ascendant">Калькулятор</a> учитывает пояс на дату рождения.</p></div>')
+    dec = (f'<h2 id="dekady">Три декады <em>Асцендента {s["loc"]}</em></h2>' + sec(v['decans'])[:-6] +
+           f'<div class="wide"><p>Декаду определяет градус Асцендента. В Москве Асцендент {s["loc"]} проходит 1° примерно за {per} мин, поэтому для декады нужно время рождения с точностью до получаса.</p></div></div>')
+    tq = (f'В какое время рождаются люди с Асцендентом {s["loc"]}?',
+          f'Зависит от месяца и города. В Москве в середине января {s["name"]} восходит с {msk[0][i][0]} до {msk[0][i][1]}, в середине апреля с {msk[3][i][0]} до {msk[3][i][1]}, '
+          f'в середине июля с {msk[6][i][0]} до {msk[6][i][1]}, в середине октября с {msk[9][i][0]} до {msk[9][i][1]}. Таблица по всем месяцам для Москвы, Санкт-Петербурга и Новосибирска есть на этой странице.')
+    return when, dec, tq
+MG_ = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря']
 def rise_minutes(i, lat=55.75):
     eps, phi = math.radians(23.44), math.radians(lat)
     def oa(lon):
@@ -72,6 +91,8 @@ def fill_defaults(i, s, x):
             (f'Какая планета управляет картой при Асценденте {s["loc"]}?', f'{s["ruler"]}. Знак и дом, где эта планета стоит в вашей натальной карте, показывают, куда уходит ваша главная энергия.'),
             (f'В какое время рождаются люди с Асцендентом {s["loc"]}?', f'Зависит от даты. Асцендент совпадает со знаком Солнца на восходе и дальше переходит в следующие знаки, в среднем раз в 2 часа. Асцендент {s["loc"]} получают: {when}. Время здесь приблизительное, знак покажет расчет по времени и городу.'),
             (f'Как узнать, есть ли у меня Асцендент {s["loc"]}?', 'Введите дату, точное время и город рождения в калькулятор на странице «Асцендент». Расчет бесплатный и занимает несколько секунд.')] if 'faq_full' not in x else []
+    if s['slug'] in V2 and 'faq_full' not in x:
+        ft = V2[s['slug']]['faq_tail']; faq = list(x.get('faq', [])) + [ft[0], ft[1], v2_blocks(i, s)[2], ft[2]]
     x['faq'] = x.get('faq_full', faq)
     return x
 def deep_asc(i, s, x):
@@ -80,6 +101,10 @@ def deep_asc(i, s, x):
     others = ', '.join(f'<a href="/ascendant/{o["slug"]}">{o["loc"]}</a>' for o in SIGNS if o is not s)
     toc = [('vneshnost', 'Внешность'), ('harakter', 'Характер'), ('zhenshchina', 'У женщины'), ('muzhchina', 'У мужчины'), ('lyubov', 'Любовь'),
            ('solnce', 'Со знаками Солнца'), ('rebenok', 'Ребенок'), ('rabota', 'Работа'), ('vozrast', 'С возрастом'), ('voprosy', 'Вопросы')]
+    v2 = V2.get(s['slug'])
+    if v2:
+        toc = toc[:2] + [('dekady', 'Декады')] + toc[2:-1] + [('vremya', 'Время рождения')] + toc[-1:]
+        v_when, v_dec, _ = v2_blocks(i, s)
     b = f'<p class="crumbs"><a href="/">Главная</a> · <a href="/ascendant">Асцендент</a> · {s["loc"][0].upper() + s["loc"][1:]}</p>'
     b += f'<section class="hero glass"><img src="/img/{s["img"]}.webp" alt="{name}"><div><h1 style="font-size:56px">{name}</h1>'
     b += (f'<div class="meta"><span>Стихия: <b><a href="/elements/{s["el"]}" style="color:{col};text-decoration:none">{s["element"]}</a></b></span>'
@@ -88,6 +113,7 @@ def deep_asc(i, s, x):
     b += '<nav class="toc glass" aria-label="Содержание"><b>На странице:</b> ' + ' '.join(f'<a href="#{a}">{t}</a>' for a, t in toc) + '</nav>'
     b += f'<h2 id="vneshnost">Внешность <em>и стиль</em></h2>' + sec(x['look'])[:-6] + f'<div class="wide"><h3>Как узнать человека с Асцендентом {s["loc"]}</h3>{ul(x["marks"])}</div></div>'
     b += f'<h2 id="harakter">Характер <em>и поведение</em></h2><div class="sec glass"><div class="wide"><p>{x["behave"][0]}</p>{P2}{x["behave"][1]}</p></div><div><h3>Сильные стороны</h3>{ul(x["plus"])}</div><div><h3>Слабые стороны</h3>{ul(x["minus"])}</div></div>'
+    if v2: b += v_dec
     b += f'<h2 id="zhenshchina">{name} <em>у женщины</em></h2>' + sec(x['woman'])
     b += f'<h2 id="muzhchina">{name} <em>у мужчины</em></h2>' + sec(x['man'])
     b += (f'<h2 id="lyubov">Любовь <em>и Десцендент</em></h2><div class="sec glass"><div><h3>Как любит</h3><p>{x["love"]}</p></div>'
@@ -95,14 +121,17 @@ def deep_asc(i, s, x):
     cards = ''
     for j, o in enumerate(SIGNS):
         k = (j - i) % 12
-        cards += (f'<div><h3>{o["name"]} с Асцендентом {s["loc"]}</h3><p class="sun-when">Рождение {BORN[k]}, Солнце в {k + 1} доме</p>'
+        cap = f'Солнце {o["loc"]} в {k + 1} доме, рождение {BORN[k]}' if v2 else f'Рождение {BORN[k]}, Солнце в {k + 1} доме'
+        cards += (f'<div><h3>{o["name"]} с Асцендентом {s["loc"]}</h3><p class="sun-when">{cap}</p>'
                   f'<p>{x["sun"][o["slug"]]}</p></div>')
-    b += (f'<h2 id="solnce">{name} <em>и знак Солнца</em></h2><p class="lead" style="margin:-6px 0 18px;max-width:820px">Асцендент показывает, каким вас видят, а Солнце, то есть знак зодиака по дате рождения, - кто вы внутри. '
-          f'Ниже 12 сочетаний: знак Солнца с Асцендентом {s["loc"]}. Время суток указано примерно, дом считается от Асцендента по целым знакам.</p><div class="sec glass">{cards}</div>')
+    sun_lead = v2['sun_lead'] if v2 else ('Асцендент показывает, каким вас видят, а Солнце, то есть знак зодиака по дате рождения, - кто вы внутри. '
+          f'Ниже 12 сочетаний: знак Солнца с Асцендентом {s["loc"]}. Время суток указано примерно, дом считается от Асцендента по целым знакам.')
+    b += f'<h2 id="solnce">{name} <em>и знак Солнца</em></h2><p class="lead" style="margin:-6px 0 18px;max-width:820px">{sun_lead}</p><div class="sec glass">{cards}</div>'
     b += f'<h2 id="rebenok">Ребенок с Асцендентом <em>{s["loc"]}</em></h2><div class="sec glass"><div class="wide"><p>{x["child"]}</p></div></div>'
     b += f'<h2 id="rabota">Работа <em>и деньги</em></h2>' + sec(x['work'])
     b += (f'<h2 id="vozrast">С возрастом <em>и советы</em></h2><div class="sec glass"><div><h3>Как меняется с годами</h3><p>{x["age"]}</p></div><div><h3>Три совета</h3>{ul(x["tips"])}</div>'
-          f'<div class="wide"><h3>Управитель карты</h3><p>Управитель восходящего знака считается управителем всей натальной карты. При Асценденте {s["loc"]} это {s["ruler"]}: знак и дом, в которых стоит эта планета, показывают, куда уходит ваша главная энергия. Найти ее положение можно в <a href="/natal">натальной карте</a>.</p></div></div>')
+          '<div class="wide"><h3>Управитель карты</h3><p>' + (v2['ruler_text'] if v2 else f'Управитель восходящего знака считается управителем всей натальной карты. При Асценденте {s["loc"]} это {s["ruler"]}: знак и дом, в которых стоит эта планета, показывают, куда уходит ваша главная энергия. Найти ее положение можно в <a href="/natal">натальной карте</a>.') + '</p></div></div>')
+    if v2: b += v_when
     b += f'<h2 id="voprosy">Частые <em>вопросы</em></h2><section id="faq" class="sec glass">' + ''.join(f'<div class="wide"><h3>{q}</h3><p>{a}</p></div>' for q, a in x['faq']) + '</section>'
     b += f'<div class="cta"><b>Не уверены в своем Асценденте?<br>Рассчитайте по дате, времени и городу</b><a href="/ascendant">Рассчитать Асцендент</a></div>'
     b += f'<p style="margin:16px 0 0;font-size:14px;color:#6B6380">Асцендент и знак зодиака по дате рождения - разные вещи. О Солнце {s["loc"]} читайте на странице <a href="/signs/{s["slug"]}">знака {s["name"]}</a>, а о парах знака - в <a href="/compat">таблице совместимости</a>. Статьи: <a href="/blog/ascendent">что такое Асцендент</a>, <a href="/doma">дома в натальной карте</a>, <a href="/blog/aspekty-v-natalnoy-karte">аспекты в натальной карте</a>. Асцендент в других знаках: {others}.</p>'
